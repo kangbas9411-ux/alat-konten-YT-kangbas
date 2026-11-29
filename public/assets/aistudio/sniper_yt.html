@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sniper YT - Kangbas Studio</title>
+  <style>
+    :root {
+      --bg: #050706;
+      --bg-elevated: #0c120e;
+      --card: #101913;
+      --card-2: #16231b;
+      --border: #23382a;
+      --border-red: rgba(225, 29, 46, 0.55);
+      --red: #e11d2e;
+      --red-dark: #b91c1c;
+      --red-soft: rgba(225, 29, 46, 0.16);
+      --gold: #4ade80;
+      --gold-soft: rgba(74, 222, 128, 0.14);
+      --green: #16a34a;
+      --green-soft: rgba(22, 163, 74, 0.18);
+      --text: #ffffff;
+      --text-muted: #bdd0c4;
+      --text-dim: #7f9a89;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 12px 84px;
+    }
+
+    /* Independent Google API Path Banner */
+    .path-banner {
+      background: linear-gradient(135deg, #0b1b12 0%, #1c090c 100%);
+      border: 1px solid rgba(22, 163, 74, 0.55);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .path-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .path-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .zero-kie-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .key-summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .key-status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .pill.ok {
+      border-color: rgba(34, 197, 94, 0.4);
+      background: var(--green-soft);
+      color: #86efac;
+    }
+
+    .pill.warn {
+      border-color: rgba(255, 213, 107, 0.45);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .pill.err {
+      border-color: var(--border-red);
+      background: var(--red-soft);
+      color: #fca5a5;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-red:hover {
+      background: var(--red-dark);
+    }
+
+    .btn-outline-red {
+      background: var(--red-soft);
+      border-color: var(--border-red);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* API Key Panel */
+    .key-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .key-panel.hidden {
+      display: none;
+    }
+
+    .key-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .key-block-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .key-block-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .key-help {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .field, textarea.field, select.field {
+      width: 100%;
+      background: #050806;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field:focus, textarea.field:focus, select.field:focus {
+      border-color: var(--green);
+    }
+
+    textarea.field {
+      min-height: 82px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .key-pool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .tabs-bar {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .tab-btn {
+        flex: 0 0 auto;
+        min-width: 104px;
+      }
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(100deg, #22c55e, #15803d);
+      color: #ffffff;
+      border-color: #22c55e;
+      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.35);
+    }
+
+    .tab-count {
+      background: rgba(0, 0, 0, 0.32);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Search & Filter Panel */
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-row .field {
+      flex: 1;
+      font-size: 14px;
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--red);
+      color: var(--text);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .filters-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Banners & Alerts */
+    .typo-banner {
+      background: var(--gold-soft);
+      border: 1px solid rgba(255, 213, 107, 0.45);
+      color: #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .error-banner {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .info-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Video Results Grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      cursor: pointer;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-vph {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 15, 19, 0.88);
+      border: 1px solid rgba(255, 213, 107, 0.65);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .thumb-dur {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.86);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
+    .thumb-dur.live {
+      background: var(--red);
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .video-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .channel-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: #121216;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    .stat-box.vph strong {
+      color: var(--gold);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .card-actions .btn-analyze {
+      flex: 1;
+    }
+
+    /* Competitor List */
+    .competitor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .competitor-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .competitor-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .competitor-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--card-2);
+      border: 1px solid var(--border-red);
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .loading-box {
+      text-align: center;
+      padding: 24px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      border-top-color: var(--red);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Analysis Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 900;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 720px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-sheet {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-red);
+      border-radius: 18px 18px 0 0;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .modal-sheet {
+        border-radius: 16px;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: -14px;
+      background: var(--bg-elevated);
+      padding: 6px 0 10px;
+      border-bottom: 1px solid var(--border);
+      z-index: 5;
+    }
+
+    .embed-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .embed-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .section-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h4 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-chip {
+      background: #101014;
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .transcript-pre {
+      background: #0d0d11;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #e4e4e7;
+    }
+
+    .mini-video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-video-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: #121216;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .mini-video-item img {
+      width: 96px;
+      height: 54px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #18181b;
+      border: 1px solid var(--red);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1200;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Independent API Path Banner -->
+    <div class="path-banner">
+      <div class="path-top-row">
+        <span class="path-badge">✓ Jalur API: Google (Gratis/Kuota Google)</span>
+        <span class="zero-kie-badge">🔒 0 Kredit Kie.ai Terpakai (Independen)</span>
+      </div>
+      <div class="key-summary-row">
+        <div class="key-status-pills">
+          <span id="ytKeySummaryPill" class="pill warn">YouTube Key: Belum diatur</span>
+          <span id="geminiKeySummaryPill" class="pill">Gemini Key: Opsional</span>
+        </div>
+        <button id="toggleKeyPanelBtn" type="button" class="btn btn-outline-red btn-sm">
+          🔑 Atur API Key Google
+        </button>
+      </div>
+    </div>
+
+    <!-- Dedicated API Keys Configuration -->
+    <section id="apiKeyPanel" class="key-panel">
+      <div class="panel-title">
+        <span>🔑 Pengaturan API Key Khusus Sniper YT</span>
+        <button id="closeKeyPanelBtn" type="button" class="btn btn-sm">Tutup</button>
+      </div>
+      <p class="key-help" style="margin-top:0">
+        Disimpan terpisah di <code>localStorage</code> perangkat khusus untuk Sniper YT. Sama sekali tidak menyentuh atau memotong kredit Kie.ai.
+      </p>
+
+      <!-- YouTube Data API v3 Keys -->
+      <div class="key-block">
+        <div class="key-block-header">
+          <span class="key-block-title">a) YouTube Data API v3 Key (Multi-Key &amp; Rotasi Otomatis)</span>
+          <button type="button" class="btn btn-sm" onclick="openExternal('https://console.cloud.google.com')">
+            Google Cloud Console ↗
+          </button>
+        </div>
+        <div class="key-help">
+          Tempel 1 atau lebih API Key YouTube v3 (1 key per baris). Jika kuota harian satu key habis, Sniper YT otomatis beralih ke key berikutnya.
+        </div>
+        <textarea id="ytKeysInput" class="field" placeholder="AIzaSy...key1&#10;AIzaSy...key2&#10;AIzaSy...key3"></textarea>
+        <div id="ytKeyPoolList" class="key-pool-list"></div>
+      </div>
+
+      <!-- Google Gemini API Key -->
+      <div class="key-block">
+        <div class="key-block-header">
+          <span class="key-block-title">b) Google Gemini API Key (Anti-Typo Cerdas &amp; Analisis Video)</span>
+          <button type="button" class="btn btn-sm" onclick="openExternal('https://aistudio.google.com')">
+            Google AI Studio ↗
+          </button>
+        </div>
+        <div class="key-help">
+          Opsional namun disarankan untuk koreksi typo tingkat lanjut dan ringkasan ide konten otomatis (gratis kuota Google AI Studio).
+        </div>
+        <div class="input-with-btn">
+          <input id="geminiKeyInput" type="password" class="field" placeholder="AIzaSy... (Google Gemini API Key)" />
+          <button id="toggleGeminiVisibilityBtn" type="button" class="btn btn-sm">Lihat</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button id="saveKeysBtn" type="button" class="btn btn-red" style="flex:1;">
+          💾 Simpan &amp; Aktifkan Key
+        </button>
+        <button id="resetQuotaStatusBtn" type="button" class="btn">
+          🔄 Reset Status Kuota
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Feature Tabs -->
+    <nav class="tabs-bar" aria-label="Menu Sniper YT">
+      <button type="button" class="tab-btn active" data-tab="riset">🔍 Riset</button>
+      <button type="button" class="tab-btn" data-tab="trending">🔥 Trending</button>
+      <button type="button" class="tab-btn" data-tab="live">🔴 Live</button>
+      <button type="button" class="tab-btn" data-tab="kompetitor">🎯 Bidik Kompetitor</button>
+      <button type="button" class="tab-btn" data-tab="favorit">
+        ⭐ Favorit <span id="favTabCount" class="tab-count">0</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: RISET -->
+    <section id="tab-riset" class="tab-section">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🔍 Riset Video &amp; VPH YouTube</span>
+          <span style="font-size:11px; color:var(--gold); font-weight:700;">Anti-Typo Aktif</span>
+        </div>
+        <div class="search-row">
+          <input id="searchQueryInput" type="text" class="field" placeholder="Masukkan kata kunci (typo tetap terbaca)..." />
+          <button id="runSearchBtn" type="button" class="btn btn-red">Bidik</button>
+        </div>
+        <div class="chips-row">
+          <button type="button" class="chip-btn" onclick="quickSearch('ceramah penenang hati')">Ceramah Penenang Hati</button>
+          <button type="button" class="chip-btn" onclick="quickSearch('tutorial masak praktis')">Tutorial Masak</button>
+          <button type="button" class="chip-btn" onclick="quickSearch('review gadget terbaru')">Review Gadget</button>
+          <button type="button" class="chip-btn" onclick="quickSearch('ide bisnis modal kecil')">Ide Bisnis</button>
+          <button type="button" class="chip-btn" onclick="quickSearch('murottal merdu al quran')">Murottal Merdu</button>
+        </div>
+        <div class="filters-grid">
+          <div>
+            <label class="filter-label" for="searchRegionSelect">Negara Target</label>
+            <select id="searchRegionSelect" class="field">
+              <option value="ID">🇮🇩 Indonesia (ID)</option>
+              <option value="MY">🇲🇾 Malaysia (MY)</option>
+              <option value="SG">🇸🇬 Singapura (SG)</option>
+              <option value="US">🇺🇸 Amerika Serikat (US)</option>
+              <option value="GB">🇬🇧 Inggris (GB)</option>
+              <option value="SA">🇸🇦 Arab Saudi (SA)</option>
+              <option value="JP">🇯🇵 Jepang (JP)</option>
+              <option value="KR">🇰🇷 Korea Selatan (KR)</option>
+              <option value="IN">🇮🇳 India (IN)</option>
+              <option value="">🌐 Global (Semua)</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="searchDurationSelect">Durasi / Format</label>
+            <select id="searchDurationSelect" class="field">
+              <option value="non_shorts">Non-Shorts (&gt; 60 dtk)</option>
+              <option value="all">Semua Durasi</option>
+              <option value="medium">Menengah (4–20 mnt)</option>
+              <option value="long">Panjang (&gt; 20 mnt)</option>
+              <option value="short">Singkat (&lt; 4 mnt)</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="searchTimeSelect">Waktu Upload</label>
+            <select id="searchTimeSelect" class="field">
+              <option value="any">Kapan Saja</option>
+              <option value="24h">24 Jam Terakhir</option>
+              <option value="7d" selected>7 Hari Terakhir</option>
+              <option value="30d">30 Hari Terakhir</option>
+              <option value="1y">1 Tahun Terakhir</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="searchSortSelect">Urutkan Hasil</label>
+            <select id="searchSortSelect" class="field">
+              <option value="vph">🔥 VPH Tertinggi</option>
+              <option value="views">👁️ Views Terbanyak</option>
+              <option value="date">🕒 Terbaru</option>
+              <option value="relevance">🎯 Relevansi YouTube</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="risetTypoBanner" class="typo-banner hidden"></div>
+      <div id="risetErrorBanner" class="error-banner hidden"></div>
+      <div id="risetLoading" class="loading-box hidden">
+        <div class="spinner"></div>
+        <div>Memindai YouTube via Jalur Google Mandiri...</div>
+      </div>
+      <div id="risetInfoBar" class="info-bar hidden"></div>
+      <div id="risetResults" class="results-grid">
+        <div class="empty-state">
+          Masukkan kata kunci di atas lalu tekan <strong>Bidik</strong> untuk meriset video ber-VPH tinggi.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRENDING -->
+    <section id="tab-trending" class="tab-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🔥 Video Trending Per Negara</span>
+        </div>
+        <div class="filters-grid">
+          <div>
+            <label class="filter-label" for="trendRegionSelect">Negara</label>
+            <select id="trendRegionSelect" class="field">
+              <option value="ID">🇮🇩 Indonesia (ID)</option>
+              <option value="MY">🇲🇾 Malaysia (MY)</option>
+              <option value="SG">🇸🇬 Singapura (SG)</option>
+              <option value="US">🇺🇸 Amerika Serikat (US)</option>
+              <option value="JP">🇯🇵 Jepang (JP)</option>
+              <option value="KR">🇰🇷 Korea Selatan (KR)</option>
+              <option value="SA">🇸🇦 Arab Saudi (SA)</option>
+              <option value="GB">🇬🇧 Inggris (GB)</option>
+              <option value="IN">🇮🇳 India (IN)</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="trendCategorySelect">Kategori</label>
+            <select id="trendCategorySelect" class="field">
+              <option value="0">Semua Kategori</option>
+              <option value="10">Musik</option>
+              <option value="20">Gaming</option>
+              <option value="24">Hiburan</option>
+              <option value="25">Berita &amp; Politik</option>
+              <option value="27">Edukasi</option>
+              <option value="28">Sains &amp; Teknologi</option>
+              <option value="22">Blog &amp; Orang</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="trendFilterSelect">Filter Format</label>
+            <select id="trendFilterSelect" class="field">
+              <option value="non_shorts">Non-Shorts (&gt; 60 dtk)</option>
+              <option value="all">Semua Format</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="trendSortSelect">Urutan</label>
+            <select id="trendSortSelect" class="field">
+              <option value="vph">🔥 VPH Tertinggi</option>
+              <option value="views">👁️ Views Terbanyak</option>
+              <option value="rank">🏆 Peringkat Trending</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px;">
+          <button id="loadTrendingBtn" type="button" class="btn btn-red" style="width:100%;">
+            🔥 Muat Video Trending
+          </button>
+        </div>
+      </div>
+
+      <div id="trendingErrorBanner" class="error-banner hidden"></div>
+      <div id="trendingLoading" class="loading-box hidden">
+        <div class="spinner"></div>
+        <div>Mengambil daftar Trending YouTube...</div>
+      </div>
+      <div id="trendingInfoBar" class="info-bar hidden"></div>
+      <div id="trendingResults" class="results-grid">
+        <div class="empty-state">Pilih negara &amp; tekan <strong>Muat Video Trending</strong>.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE -->
+    <section id="tab-live" class="tab-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🔴 Siaran Live Sedang Berlangsung</span>
+        </div>
+        <div class="search-row">
+          <input id="liveQueryInput" type="text" class="field" placeholder="Kata kunci live (kosongkan untuk umum)..." />
+          <button id="loadLiveBtn" type="button" class="btn btn-red">Cari Live</button>
+        </div>
+        <div class="filters-grid">
+          <div>
+            <label class="filter-label" for="liveRegionSelect">Negara</label>
+            <select id="liveRegionSelect" class="field">
+              <option value="ID">🇮🇩 Indonesia (ID)</option>
+              <option value="MY">🇲🇾 Malaysia (MY)</option>
+              <option value="US">🇺🇸 Amerika Serikat (US)</option>
+              <option value="SA">🇸🇦 Arab Saudi (SA)</option>
+              <option value="">🌐 Global</option>
+            </select>
+          </div>
+          <div>
+            <label class="filter-label" for="liveSortSelect">Urutkan</label>
+            <select id="liveSortSelect" class="field">
+              <option value="viewers">👥 Penonton Live Terbanyak</option>
+              <option value="vph">🔥 VPH Tertinggi</option>
+              <option value="date">🕒 Baru Mulai Live</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="liveErrorBanner" class="error-banner hidden"></div>
+      <div id="liveLoading" class="loading-box hidden">
+        <div class="spinner"></div>
+        <div>Mencari siaran Live YouTube aktif...</div>
+      </div>
+      <div id="liveInfoBar" class="info-bar hidden"></div>
+      <div id="liveResults" class="results-grid">
+        <div class="empty-state">Tekan <strong>Cari Live</strong> untuk memantau siaran live yang ramai penonton.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BIDIK KOMPETITOR -->
+    <section id="tab-kompetitor" class="tab-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>🎯 Bidik &amp; Pantau Channel Kompetitor</span>
+        </div>
+        <div class="search-row">
+          <input id="competitorInput" type="text" class="field" placeholder="@handle, URL channel, ID UC..., atau nama channel" />
+          <button id="scoutCompetitorBtn" type="button" class="btn btn-red">Bidik</button>
+        </div>
+        <div class="key-help" style="margin-bottom:0;">
+          Contoh: <code>@GadgetIn</code>, <code>https://youtube.com/@kangbas</code>, <code>UC...</code>, atau nama channel.
+        </div>
+        <div id="savedCompetitorsList" class="competitor-list"></div>
+      </div>
+
+      <div id="compErrorBanner" class="error-banner hidden"></div>
+      <div id="compLoading" class="loading-box hidden">
+        <div class="spinner"></div>
+        <div>Mengambil statistik &amp; video unggulan channel kompetitor...</div>
+      </div>
+      <div id="compActiveHeader" class="panel hidden"></div>
+      <div id="compResults" class="results-grid">
+        <div class="empty-state">Masukkan @handle atau link channel untuk membedah video terlaris kompetitor.</div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FAVORIT -->
+    <section id="tab-favorit" class="tab-section hidden">
+      <div class="panel">
+        <div class="panel-title">
+          <span>⭐ Video Riset Tersimpan</span>
+          <button id="copyAllFavsBtn" type="button" class="btn btn-sm">📋 Salin Semua</button>
+        </div>
+        <div class="filters-grid">
+          <div>
+            <label class="filter-label" for="favSearchInput">Cari di Favorit</label>
+            <input id="favSearchInput" type="text" class="field" placeholder="Filter judul / channel..." />
+          </div>
+          <div>
+            <label class="filter-label" for="favSortSelect">Urutan</label>
+            <select id="favSortSelect" class="field">
+              <option value="saved">🕒 Baru Disimpan</option>
+              <option value="vph">🔥 VPH Tertinggi</option>
+              <option value="views">👁️ Views Terbanyak</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="favResults" class="results-grid"></div>
+    </section>
+  </div>
+
+  <!-- ANALYSIS & PREVIEW MODAL -->
+  <div id="analysisModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <strong id="modalHeaderTitle" style="font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+          Analisis Video
+        </strong>
+        <button id="closeModalBtn" type="button" class="btn btn-sm">✕ Tutup</button>
+      </div>
+      <div id="modalBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Strict isolated localStorage keys ONLY for Sniper YT (Zero Kie.ai overlap)
+      var STORAGE_KEYS = {
+        YT_KEYS: 'sniper_yt_yt_keys_v1',
+        GEMINI_KEY: 'sniper_yt_gemini_key_v1',
+        FAVORITES: 'sniper_yt_favorites_v1',
+        COMPETITORS: 'sniper_yt_competitors_v1',
+        KEY_STATES: 'sniper_yt_key_states_v1'
+      };
+
+      var state = {
+        activeTab: 'riset',
+        ytKeys: [],
+        ytKeyPointer: 0,
+        keyStates: {}, // key -> { status: 'ready'|'active'|'quota'|'invalid', message: string, updatedAt: number }
+        geminiKey: '',
+        favorites: [],
+        competitors: [],
+        activeCompetitor: null,
+        lastRetryAction: {
+          riset: null,
+          trending: null,
+          live: null,
+          kompetitor: null
+        },
+        risetVideos: [],
+        trendingVideos: [],
+        liveVideos: [],
+        compVideos: [],
+        modalVideo: null,
+        modalTranscript: { text: '', srt: '', lang: '' }
+      };
+
+      var els = {
+        toggleKeyPanelBtn: document.getElementById('toggleKeyPanelBtn'),
+        closeKeyPanelBtn: document.getElementById('closeKeyPanelBtn'),
+        apiKeyPanel: document.getElementById('apiKeyPanel'),
+        ytKeysInput: document.getElementById('ytKeysInput'),
+        geminiKeyInput: document.getElementById('geminiKeyInput'),
+        toggleGeminiVisibilityBtn: document.getElementById('toggleGeminiVisibilityBtn'),
+        saveKeysBtn: document.getElementById('saveKeysBtn'),
+        resetQuotaStatusBtn: document.getElementById('resetQuotaStatusBtn'),
+        ytKeyPoolList: document.getElementById('ytKeyPoolList'),
+        ytKeySummaryPill: document.getElementById('ytKeySummaryPill'),
+        geminiKeySummaryPill: document.getElementById('geminiKeySummaryPill'),
+        favTabCount: document.getElementById('favTabCount'),
+
+        searchQueryInput: document.getElementById('searchQueryInput'),
+        runSearchBtn: document.getElementById('runSearchBtn'),
+        searchRegionSelect: document.getElementById('searchRegionSelect'),
+        searchDurationSelect: document.getElementById('searchDurationSelect'),
+        searchTimeSelect: document.getElementById('searchTimeSelect'),
+        searchSortSelect: document.getElementById('searchSortSelect'),
+        risetTypoBanner: document.getElementById('risetTypoBanner'),
+        risetErrorBanner: document.getElementById('risetErrorBanner'),
+        risetLoading: document.getElementById('risetLoading'),
+        risetInfoBar: document.getElementById('risetInfoBar'),
+        risetResults: document.getElementById('risetResults'),
+
+        trendRegionSelect: document.getElementById('trendRegionSelect'),
+        trendCategorySelect: document.getElementById('trendCategorySelect'),
+        trendFilterSelect: document.getElementById('trendFilterSelect'),
+        trendSortSelect: document.getElementById('trendSortSelect'),
+        loadTrendingBtn: document.getElementById('loadTrendingBtn'),
+        trendingErrorBanner: document.getElementById('trendingErrorBanner'),
+        trendingLoading: document.getElementById('trendingLoading'),
+        trendingInfoBar: document.getElementById('trendingInfoBar'),
+        trendingResults: document.getElementById('trendingResults'),
+
+        liveQueryInput: document.getElementById('liveQueryInput'),
+        liveRegionSelect: document.getElementById('liveRegionSelect'),
+        liveSortSelect: document.getElementById('liveSortSelect'),
+        loadLiveBtn: document.getElementById('loadLiveBtn'),
+        liveErrorBanner: document.getElementById('liveErrorBanner'),
+        liveLoading: document.getElementById('liveLoading'),
+        liveInfoBar: document.getElementById('liveInfoBar'),
+        liveResults: document.getElementById('liveResults'),
+
+        competitorInput: document.getElementById('competitorInput'),
+        scoutCompetitorBtn: document.getElementById('scoutCompetitorBtn'),
+        savedCompetitorsList: document.getElementById('savedCompetitorsList'),
+        compErrorBanner: document.getElementById('compErrorBanner'),
+        compLoading: document.getElementById('compLoading'),
+        compActiveHeader: document.getElementById('compActiveHeader'),
+        compResults: document.getElementById('compResults'),
+
+        favSearchInput: document.getElementById('favSearchInput'),
+        favSortSelect: document.getElementById('favSortSelect'),
+        copyAllFavsBtn: document.getElementById('copyAllFavsBtn'),
+        favResults: document.getElementById('favResults'),
+
+        analysisModal: document.getElementById('analysisModal'),
+        modalHeaderTitle: document.getElementById('modalHeaderTitle'),
+        modalBody: document.getElementById('modalBody'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 2300);
+      }
+
+      window.openExternal = function (url) {
+        try {
+          if (window.KangbasAndroid && typeof window.KangbasAndroid.openExternalUrl === 'function') {
+            window.KangbasAndroid.openExternalUrl(url);
+            return;
+          }
+        } catch (e) {}
+        window.open(url, '_blank', 'noopener,noreferrer');
+      };
+
+      function copyToClipboard(text, label) {
+        var str = String(text || '');
+        if (!str) {
+          showToast('Tidak ada teks untuk disalin.');
+          return;
+        }
+        try {
+          if (window.KangbasAndroid && typeof window.KangbasAndroid.copyText === 'function') {
+            window.KangbasAndroid.copyText(str);
+            showToast((label || 'Teks') + ' disalin!');
+            return;
+          }
+        } catch (e) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(function () {
+            showToast((label || 'Teks') + ' disalin!');
+          }).catch(function () {
+            fallbackCopy(str, label);
+          });
+        } else {
+          fallbackCopy(str, label);
+        }
+      }
+
+      function fallbackCopy(str, label) {
+        var ta = document.createElement('textarea');
+        ta.value = str;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast((label || 'Teks') + ' disalin!');
+        } catch (e) {
+          showToast('Gagal menyalin teks.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function maskKey(k) {
+        if (!k || k.length <= 10) return k || '';
+        return k.slice(0, 6) + '•••' + k.slice(-4);
+      }
+
+      function parseKeysInput(raw) {
+        var str = String(raw || '').trim();
+        if (!str) return [];
+        var seen = {};
+        var list = [];
+        function addTok(tok) {
+          var k = String(tok || '').trim();
+          if (k && !seen[k]) {
+            seen[k] = true;
+            list.push(k);
+          }
+        }
+        if (str.charAt(0) === '[') {
+          try {
+            var arr = JSON.parse(str);
+            if (Array.isArray(arr)) {
+              for (var j = 0; j < arr.length; j++) {
+                var item = typeof arr[j] === 'string' ? arr[j] : (arr[j] && (arr[j].key || arr[j].apiKey || ''));
+                parseKeysInput(item).forEach(addTok);
+              }
+              if (list.length) return list;
+            }
+          } catch (e) {}
+        }
+        var lines = str.split(/\r?\n/);
+        for (var i = 0; i < lines.length; i++) {
+          var cleaned = lines[i]
+            .trim()
+            .replace(/^\s*\d+[\.\)\-:]\s+/, '')
+            .replace(/^\s*[-*•]+\s+/, '')
+            .replace(/^\s*\[[^\]]+\]\s*/, '')
+            .replace(/\bbearer\s+/gi, ' ')
+            .replace(/^\s*[A-Za-z_][A-Za-z0-9_]*\s*[:=]\s*/, ' ');
+          var parts = cleaned.split(/[\s,;|\[\]{}()"'`]+/);
+          for (var p = 0; p < parts.length; p++) {
+            var tok = parts[p].trim();
+            if (
+              tok.length >= 18 &&
+              !/^https?:/i.test(tok) &&
+              tok.indexOf('://') === -1 &&
+              !/^\d+$/.test(tok) &&
+              /^[A-Za-z0-9][A-Za-z0-9._\-+/=]{17,}$/.test(tok)
+            ) {
+              addTok(tok);
+            }
+          }
+        }
+        return list;
+      }
+
+      function loadStorage() {
+        try {
+          state.ytKeys = parseKeysInput(localStorage.getItem(STORAGE_KEYS.YT_KEYS) || '');
+        } catch (e) { state.ytKeys = []; }
+        try {
+          state.geminiKey = (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '').trim();
+        } catch (e) { state.geminiKey = ''; }
+        try {
+          state.favorites = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '[]') || [];
+        } catch (e) { state.favorites = []; }
+        try {
+          state.competitors = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPETITORS) || '[]') || [];
+        } catch (e) { state.competitors = []; }
+        try {
+          state.keyStates = JSON.parse(localStorage.getItem(STORAGE_KEYS.KEY_STATES) || '{}') || {};
+        } catch (e) { state.keyStates = {}; }
+
+        els.ytKeysInput.value = state.ytKeys.join('\n');
+        els.geminiKeyInput.value = state.geminiKey;
+
+        // Auto-open key panel if no YouTube key stored yet
+        if (state.ytKeys.length === 0) {
+          els.apiKeyPanel.classList.remove('hidden');
+        } else {
+          els.apiKeyPanel.classList.add('hidden');
+        }
+      }
+
+      function persistKeyStates() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.KEY_STATES, JSON.stringify(state.keyStates));
+        } catch (e) {}
+      }
+
+      function updateKeyStatusUI() {
+        var total = state.ytKeys.length;
+        var exhausted = 0;
+        var invalid = 0;
+        var activeIdx = -1;
+
+        var poolHtml = '';
+        for (var i = 0; i < total; i++) {
+          var k = state.ytKeys[i];
+          var st = state.keyStates[k] || { status: 'ready', message: 'Siap' };
+          if (st.status === 'quota') exhausted++;
+          if (st.status === 'invalid') invalid++;
+          if (st.status === 'active' && activeIdx === -1) activeIdx = i;
+
+          var cls = 'pill';
+          var label = 'Siap';
+          if (st.status === 'active') { cls += ' ok'; label = 'Aktif'; }
+          else if (st.status === 'quota') { cls += ' warn'; label = 'Kuota Habis'; }
+          else if (st.status === 'invalid') { cls += ' err'; label = 'Key Error'; }
+
+          poolHtml += '<span class="' + cls + '">Key #' + (i + 1) + ' (' + escapeHtml(maskKey(k)) + '): ' + label + '</span>';
+        }
+        els.ytKeyPoolList.innerHTML = poolHtml || '<span class="pill warn">Belum ada YouTube Data API v3 Key</span>';
+
+        if (total === 0) {
+          els.ytKeySummaryPill.className = 'pill warn';
+          els.ytKeySummaryPill.textContent = 'YouTube Key: Belum diatur';
+        } else {
+          var usable = total - exhausted - invalid;
+          if (usable <= 0) {
+            els.ytKeySummaryPill.className = 'pill err';
+            els.ytKeySummaryPill.textContent = 'YouTube Key: ' + total + ' key (Kuota habis/Error)';
+          } else {
+            els.ytKeySummaryPill.className = 'pill ok';
+            var activeNum = activeIdx >= 0 ? (activeIdx + 1) : 1;
+            els.ytKeySummaryPill.textContent = 'YouTube Key #' + activeNum + '/' + total + ' Siap';
+          }
+        }
+
+        if (state.geminiKey) {
+          els.geminiKeySummaryPill.className = 'pill ok';
+          els.geminiKeySummaryPill.textContent = 'Gemini Key: Aktif (' + maskKey(state.geminiKey) + ')';
+        } else {
+          els.geminiKeySummaryPill.className = 'pill';
+          els.geminiKeySummaryPill.textContent = 'Gemini Key: Opsional (Anti-Typo Lokal Aktif)';
+        }
+
+        els.favTabCount.textContent = String(state.favorites.length);
+      }
+
+      function saveKeysFromInputs() {
+        var keys = parseKeysInput(els.ytKeysInput.value);
+        var gemParsed = parseKeysInput(els.geminiKeyInput.value);
+        var gemKey = gemParsed.length ? gemParsed[0] : els.geminiKeyInput.value.trim();
+
+        state.ytKeys = keys;
+        state.geminiKey = gemKey;
+        state.ytKeyPointer = 0;
+        els.ytKeysInput.value = keys.join('\n');
+        els.geminiKeyInput.value = gemKey;
+
+        // Clean stale key states & reset status on fresh save
+        var newStates = {};
+        for (var i = 0; i < keys.length; i++) {
+          newStates[keys[i]] = { status: 'ready', message: 'Siap', updatedAt: Date.now() };
+        }
+        state.keyStates = newStates;
+
+        localStorage.setItem(STORAGE_KEYS.YT_KEYS, keys.join('\n'));
+        localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, gemKey);
+        persistKeyStates();
+
+        updateKeyStatusUI();
+
+        if (keys.length === 0) {
+          showToast('YouTube API Key masih kosong. Masukkan minimal 1 key valid.');
+        } else {
+          showToast('Tersimpan! ' + keys.length + ' YouTube Key terdeteksi & siap digunakan.');
+          els.apiKeyPanel.classList.add('hidden');
+        }
+      }
+
+      // ================= SMART TYPO CORRECTION ENGINE =================
+      var COMMON_TYPO_TERMS = [
+        'tutorial', 'masak', 'masakan', 'resep', 'ceramah', 'kajian', 'ustadz', 'murottal',
+        'quran', 'mengaji', 'ngaji', 'sholawat', 'pengajian', 'tahajud', 'rezeki', 'istighfar',
+        'review', 'unboxing', 'gadget', 'smartphone', 'laptop', 'kamera', 'android', 'iphone',
+        'gaming', 'minecraft', 'roblox', 'mobile', 'legends', 'free', 'fire', 'pubg', 'valorant',
+        'podcast', 'bisnis', 'investasi', 'saham', 'crypto', 'keuangan', 'digital', 'marketing',
+        'youtube', 'shorts', 'konten', 'kreator', 'editing', 'capcut', 'premiere', 'desain',
+        'musik', 'karaoke', 'cover', 'lagu', 'akustik', 'lofi', 'relaksasi', 'tidur', 'hujan',
+        'olahraga', 'workout', 'diet', 'kesehatan', 'herbal', 'motivasi', 'sukses', 'belajar',
+        'inggris', 'bahasa', 'matematika', 'coding', 'pemrograman', 'python', 'javascript',
+        'indonesia', 'terbaru', 'viral', 'trending', 'pemula', 'lengkap', 'mudah', 'cepat',
+        'praktis', 'rumahan', 'sederhana', 'gratis', 'murah', 'terbaik', 'rekomendasi', 'tips',
+        'trik', 'cara', 'membuat', 'penenang', 'hati', 'jiwa', 'stres', 'susah', 'kunci',
+        'sejarah', 'dokumenter', 'misteri', 'fakta', 'unik', 'wisata', 'kuliner', 'vlog',
+        'otomotif', 'motor', 'mobil', 'modifikasi', 'pertanian', 'hidroponik', 'ternak', 'ikan'
+      ];
+
+      var EXACT_SHORTHAND_MAP = {
+        'yt': 'youtube', 'utube': 'youtube', 'yutub': 'youtube', 'youtub': 'youtube',
+        'tutrial': 'tutorial', 'tutoril': 'tutorial', 'ttr': 'tutorial', 'tutor': 'tutorial',
+        'msk': 'masak', 'msak': 'masak', 'makan': 'makanan', 'rsp': 'resep', 'resep2': 'resep',
+        'cermah': 'ceramah', 'ceramha': 'ceramah', 'crmh': 'ceramah', 'ustd': 'ustadz', 'ustad': 'ustadz',
+        'murotal': 'murottal', 'murrotal': 'murottal', 'qurn': 'quran', 'alquran': 'al quran',
+        'shlawat': 'sholawat', 'solawat': 'sholawat', 'shalawat': 'sholawat',
+        'rvw': 'review', 'revw': 'review', 'reviw': 'review', 'riview': 'review', 'unbx': 'unboxing',
+        'gdget': 'gadget', 'hp': 'hp', 'lptp': 'laptop', 'leptop': 'laptop',
+        'gming': 'gaming', 'geming': 'gaming', 'mncrft': 'minecraft', 'mlbb': 'mobile legends',
+        'pdcst': 'podcast', 'podcst': 'podcast', 'bsns': 'bisnis', 'bisns': 'bisnis',
+        'kntn': 'konten', 'kreatr': 'kreator', 'edting': 'editing', 'cpt': 'cepat', 'mdh': 'mudah',
+        'lngkp': 'lengkap', 'trbaru': 'terbaru', 'trbaik': 'terbaik', 'rekomen': 'rekomendasi',
+        'bgmn': 'bagaimana', 'gmn': 'gimana', 'dmn': 'dimana', 'smua': 'semua', 'utk': 'untuk',
+        'dgn': 'dengan', 'yg': 'yang', 'krn': 'karena', 'tdk': 'tidak', 'gk': 'tidak',
+        'bhs': 'bahasa', 'ingris': 'inggris', 'ingrs': 'inggris', 'kshatan': 'kesehatan',
+        'olhrga': 'olahraga', 'mtvsi': 'motivasi', 'bljr': 'belajar', 'bljar': 'belajar',
+        'klnar': 'kuliner', 'kulnr': 'kuliner', 'wsta': 'wisata', 'otmtf': 'otomotif',
+        'rzki': 'rezeki', 'rejeki': 'rezeki', 'pnenang': 'penenang', 'ht': 'hati'
+      };
+
+      function levenshtein(a, b) {
+        var m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        var dp = [];
+        for (var i = 0; i <= m; i++) {
+          dp[i] = [i];
+        }
+        for (var j = 0; j <= n; j++) {
+          dp[0][j] = j;
+        }
+        for (var i2 = 1; i2 <= m; i2++) {
+          for (var j2 = 1; j2 <= n; j2++) {
+            var cost = a[i2 - 1] === b[j2 - 1] ? 0 : 1;
+            var val = Math.min(
+              dp[i2 - 1][j2] + 1,
+              dp[i2][j2 - 1] + 1,
+              dp[i2 - 1][j2 - 1] + cost
+            );
+            // Damerau swap bonus
+            if (i2 > 1 && j2 > 1 && a[i2 - 1] === b[j2 - 2] && a[i2 - 2] === b[j2 - 1]) {
+              val = Math.min(val, dp[i2 - 2][j2 - 2] + cost);
+            }
+            dp[i2][j2] = val;
+          }
+        }
+        return dp[m][n];
+      }
+
+      function localFixTypo(rawQuery) {
+        var cleaned = String(rawQuery || '').trim().replace(/\s+/g, ' ');
+        if (!cleaned) return { corrected: '', changed: false };
+        var tokens = cleaned.split(' ');
+        var out = [];
+        var changed = false;
+
+        for (var i = 0; i < tokens.length; i++) {
+          var origToken = tokens[i];
+          var low = origToken.toLowerCase().replace(/(.)\1{2,}/g, '$1$1'); // trim excessive repeats
+          if (EXACT_SHORTHAND_MAP[low]) {
+            if (EXACT_SHORTHAND_MAP[low] !== origToken.toLowerCase()) changed = true;
+            out.push(EXACT_SHORTHAND_MAP[low]);
+            continue;
+          }
+          if (low.length <= 2 || /^\d+$/.test(low) || COMMON_TYPO_TERMS.indexOf(low) !== -1) {
+            out.push(origToken);
+            continue;
+          }
+          var bestWord = origToken;
+          var bestDist = 99;
+          var maxAllowed = low.length >= 6 ? 2 : 1;
+          for (var j = 0; j < COMMON_TYPO_TERMS.length; j++) {
+            var cand = COMMON_TYPO_TERMS[j];
+            if (Math.abs(cand.length - low.length) > maxAllowed) continue;
+            var d = levenshtein(low, cand);
+            if (d <= maxAllowed && d < bestDist) {
+              bestDist = d;
+              bestWord = cand;
+            }
+          }
+          if (bestDist > 0 && bestDist <= maxAllowed && bestWord.toLowerCase() !== origToken.toLowerCase()) {
+            changed = true;
+            out.push(bestWord);
+          } else {
+            out.push(origToken);
+          }
+        }
+
+        var finalStr = out.join(' ').trim();
+        return { corrected: finalStr, changed: changed && finalStr.toLowerCase() !== cleaned.toLowerCase() };
+      }
+
+      async function smartFixTypo(rawQuery) {
+        var localRes = localFixTypo(rawQuery);
+        var geminiKey = state.geminiKey;
+        var prompt = 'Perbaiki salah ketik (typo), huruf terbalik, atau singkatan pada kata kunci pencarian YouTube berikut ke ejaan bahasa Indonesia/Inggris yang natural dan akurat. Pertahankan maksud aslinya. Balas HANYA dengan string kata kunci hasil perbaikan tanpa tanda kutip atau penjelasan.\n\nInput: ' + rawQuery;
+
+        if (typeof window.KangbasNativeGemini === 'function') {
+          try {
+            var nativeOut = await Promise.race([
+              window.KangbasNativeGemini({ prompt: prompt, temperature: 0.1 }),
+              new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, 4000); })
+            ]);
+            var cleanNative = String(nativeOut || '').replace(/^["'`]+|["'`]+$/g, '').replace(/\n+/g, ' ').trim();
+            if (cleanNative && cleanNative.length <= 90) {
+              return { query: cleanNative, changed: cleanNative.toLowerCase() !== rawQuery.trim().toLowerCase(), source: 'gemini' };
+            }
+          } catch (e) {}
+        }
+
+        if (!geminiKey) {
+          return {
+            query: localRes.changed ? localRes.corrected : rawQuery.trim(),
+            changed: localRes.changed,
+            source: 'local'
+          };
+        }
+
+        // Fallback Gemini REST API (supports AIza... & AQ.... Vertex Express)
+        try {
+          var isAqTypo = geminiKey.indexOf('AQ.') === 0;
+          var encTypo = encodeURIComponent(geminiKey);
+          var typoEndpoints = isAqTypo
+            ? [
+                'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encTypo,
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encTypo
+              ]
+            : [
+                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encTypo,
+                'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encTypo
+              ];
+
+          for (var ei = 0; ei < typoEndpoints.length; ei++) {
+            var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timer = controller ? setTimeout(function () { controller.abort(); }, 4500) : null;
+            var resp = await fetch(typoEndpoints[ei], {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+              signal: controller ? controller.signal : undefined,
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { temperature: 0.1, maxOutputTokens: 48 }
+              })
+            });
+            if (timer) clearTimeout(timer);
+            if (resp.ok) {
+              var data = await resp.json();
+              var text = (((data || {}).candidates || [])[0] || {}).content;
+              var fixed = (text && text.parts && text.parts[0] && text.parts[0].text) ? text.parts[0].text.trim() : '';
+              fixed = fixed.replace(/^["'`]+|["'`]+$/g, '').replace(/\n+/g, ' ').trim();
+              if (fixed && fixed.length <= 90) {
+                var isDiff = fixed.toLowerCase() !== rawQuery.trim().toLowerCase();
+                return { query: fixed, changed: isDiff, source: 'gemini' };
+              }
+            }
+          }
+        } catch (e) {
+          // Fallback gracefully to local typo fixer
+        }
+
+        return {
+          query: localRes.changed ? localRes.corrected : rawQuery.trim(),
+          changed: localRes.changed,
+          source: 'local'
+        };
+      }
+
+      // ================= YOUTUBE DATA API v3 WITH KEY ROTATION =================
+      function isQuotaOrKeyFailure(status, errJson) {
+        var reason = '';
+        var msg = '';
+        try {
+          reason = errJson.error.errors[0].reason || '';
+          msg = errJson.error.message || '';
+        } catch (e) {}
+        var combined = (reason + ' ' + msg).toLowerCase();
+        if (status === 429 || combined.indexOf('quota') !== -1 || combined.indexOf('limit') !== -1) {
+          return { rotate: true, type: 'quota', msg: msg || 'Kuota harian YouTube API Key habis.' };
+        }
+        if (status === 400 || status === 401 || status === 403) {
+          if (combined.indexOf('key') !== -1 || combined.indexOf('invalid') !== -1 || combined.indexOf('forbidden') !== -1 || combined.indexOf('access') !== -1) {
+            return { rotate: true, type: 'invalid', msg: msg || 'API Key Google tidak valid atau YouTube Data API v3 belum diaktifkan.' };
+          }
+        }
+        return { rotate: false, type: 'other', msg: msg || ('HTTP ' + status) };
+      }
+
+      async function ytFetch(endpoint, paramsObj) {
+        if (!state.ytKeys.length) {
+          var noKeyErr = new Error('YouTube Data API v3 Key belum dimasukkan. Isi minimal 1 key Google terlebih dahulu.');
+          noKeyErr.code = 'NO_KEY';
+          throw noKeyErr;
+        }
+
+        var total = state.ytKeys.length;
+        var lastErrorMsg = '';
+        var triedCount = 0;
+
+        for (var offset = 0; offset < total; offset++) {
+          var idx = (state.ytKeyPointer + offset) % total;
+          var key = state.ytKeys[idx];
+          var existingState = state.keyStates[key];
+          if (existingState && (existingState.status === 'quota' || existingState.status === 'invalid')) {
+            continue;
+          }
+          triedCount++;
+          try {
+            var qs = new URLSearchParams();
+            for (var prop in paramsObj) {
+              if (Object.prototype.hasOwnProperty.call(paramsObj, prop) && paramsObj[prop] !== undefined && paramsObj[prop] !== '') {
+                qs.set(prop, String(paramsObj[prop]));
+              }
+            }
+            qs.set('key', key);
+
+            var url = 'https://www.googleapis.com/youtube/v3/' + endpoint + '?' + qs.toString();
+            var res = await fetch(url);
+            var json = await res.json().catch(function () { return {}; });
+
+            if (res.ok) {
+              // Mark this key active
+              for (var kIdx = 0; kIdx < total; kIdx++) {
+                var kOther = state.ytKeys[kIdx];
+                if (state.keyStates[kOther] && state.keyStates[kOther].status === 'active') {
+                  state.keyStates[kOther] = { status: 'ready', message: 'Siap', updatedAt: Date.now() };
+                }
+              }
+              state.keyStates[key] = { status: 'active', message: 'Aktif', updatedAt: Date.now() };
+              state.ytKeyPointer = idx;
+              persistKeyStates();
+              updateKeyStatusUI();
+              return json;
+            }
+
+            var check = isQuotaOrKeyFailure(res.status, json);
+            lastErrorMsg = check.msg;
+            if (check.rotate) {
+              state.keyStates[key] = {
+                status: check.type === 'quota' ? 'quota' : 'invalid',
+                message: check.msg,
+                updatedAt: Date.now()
+              };
+              persistKeyStates();
+              updateKeyStatusUI();
+              continue; // Rotate automatically to next key!
+            } else {
+              throw new Error(check.msg);
+            }
+          } catch (netErr) {
+            if (!lastErrorMsg) {
+              lastErrorMsg = (netErr && netErr.message) ? netErr.message : 'Koneksi ke server Google gagal.';
+            }
+            if (netErr && netErr.name === 'TypeError') {
+              // Network offline / connection error: fail fast instead of burning key status
+              throw new Error('Gagal terhubung ke API YouTube Google. Periksa koneksi internet lalu Coba Lagi.');
+            }
+          }
+        }
+
+        if (triedCount === 0) {
+          throw new Error('Semua YouTube API Key Anda berstatus Kuota Habis / Tidak Valid. Tambah key baru atau tekan "Reset Status Kuota" jika kuota sudah terisi ulang.');
+        }
+        throw new Error('Seluruh YouTube API Key gagal dipakai (' + (lastErrorMsg || 'Kuota habis / Key tidak valid') + ').');
+      }
+
+      // ================= VIDEO HELPERS =================
+      function parseIsoDurationSeconds(iso) {
+        if (!iso) return 0;
+        var m = String(iso).match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/i);
+        if (!m) return 0;
+        var h = parseInt(m[1] || '0', 10);
+        var min = parseInt(m[2] || '0', 10);
+        var s = parseInt(m[3] || '0', 10);
+        return h * 3600 + min * 60 + s;
+      }
+
+      function formatDuration(sec) {
+        if (!sec || sec <= 0) return '0:00';
+        var h = Math.floor(sec / 3600);
+        var m = Math.floor((sec % 3600) / 60);
+        var s = sec % 60;
+        var mm = h > 0 ? String(m).padStart(2, '0') : String(m);
+        var ss = String(s).padStart(2, '0');
+        return h > 0 ? (h + ':' + mm + ':' + ss) : (mm + ':' + ss);
+      }
+
+      function formatCompactNumber(num) {
+        var n = Number(num || 0);
+        if (n >= 1000000000) return (n / 1000000000).toFixed(1).replace(/\.0$/, '') + ' M';
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + ' Jt';
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + ' Rb';
+        return String(n);
+      }
+
+      function formatRelativeTime(isoDate) {
+        if (!isoDate) return '-';
+        var diffSec = Math.max(1, Math.floor((Date.now() - new Date(isoDate).getTime()) / 1000));
+        if (diffSec < 60) return diffSec + ' dtk lalu';
+        var min = Math.floor(diffSec / 60);
+        if (min < 60) return min + ' mnt lalu';
+        var hrs = Math.floor(min / 60);
+        if (hrs < 24) return hrs + ' jam lalu';
+        var days = Math.floor(hrs / 24);
+        if (days < 30) return days + ' hari lalu';
+        var months = Math.floor(days / 30);
+        if (months < 12) return months + ' bln lalu';
+        return Math.floor(months / 12) + ' thn lalu';
+      }
+
+      function normalizeVideoItem(v) {
+        var sn = v.snippet || {};
+        var st = v.statistics || {};
+        var cd = v.contentDetails || {};
+        var liveDet = v.liveStreamingDetails || {};
+        var thumbs = sn.thumbnails || {};
+        var thumb = (thumbs.high && thumbs.high.url) ||
+                    (thumbs.medium && thumbs.medium.url) ||
+                    (thumbs.default && thumbs.default.url) ||
+                    ('https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg');
+
+        var views = parseInt(st.viewCount || '0', 10);
+        var likes = parseInt(st.likeCount || '0', 10);
+        var comments = parseInt(st.commentCount || '0', 10);
+        var durSec = parseIsoDurationSeconds(cd.duration);
+        var pubMs = sn.publishedAt ? new Date(sn.publishedAt).getTime() : Date.now();
+        var hoursSince = Math.max(1, (Date.now() - pubMs) / 3600000);
+        var vph = Math.round(views / hoursSince);
+        var concurrent = liveDet.concurrentViewers ? parseInt(liveDet.concurrentViewers, 10) : 0;
+        var isLive = sn.liveBroadcastContent === 'live' || concurrent > 0;
+        var titleLower = String(sn.title || '').toLowerCase();
+        var descLower = String(sn.description || '').toLowerCase();
+        var tags = Array.isArray(sn.tags) ? sn.tags : [];
+        var hasShortsTag = titleLower.indexOf('#shorts') !== -1 ||
+          descLower.indexOf('#shorts') !== -1 ||
+          tags.some(function (t) { return String(t).toLowerCase() === 'shorts'; });
+        var isShort = (!isLive && durSec > 0 && durSec <= 61) || hasShortsTag;
+
+        return {
+          id: typeof v.id === 'string' ? v.id : (v.id && v.id.videoId ? v.id.videoId : ''),
+          title: sn.title || '(Tanpa Judul)',
+          description: sn.description || '',
+          channelId: sn.channelId || '',
+          channelTitle: sn.channelTitle || 'Channel',
+          publishedAt: sn.publishedAt || '',
+          publishedMs: pubMs,
+          thumbnail: thumb,
+          views: views,
+          likes: likes,
+          comments: comments,
+          vph: vph,
+          durationSec: durSec,
+          durationLabel: isLive ? 'LIVE' : formatDuration(durSec),
+          isLive: isLive,
+          concurrentViewers: concurrent,
+          isShort: isShort,
+          tags: tags,
+          url: 'https://www.youtube.com/watch?v=' + (typeof v.id === 'string' ? v.id : '')
+        };
+      }
+
+      async function enrichVideoIds(videoIds) {
+        var cleanIds = [];
+        var seen = {};
+        for (var i = 0; i < videoIds.length; i++) {
+          var id = videoIds[i];
+          if (id && !seen[id]) {
+            seen[id] = true;
+            cleanIds.push(id);
+          }
+        }
+        if (!cleanIds.length) return [];
+
+        var out = [];
+        for (var offset = 0; offset < cleanIds.length; offset += 50) {
+          var batch = cleanIds.slice(offset, offset + 50);
+          var data = await ytFetch('videos', {
+            part: 'snippet,statistics,contentDetails,liveStreamingDetails',
+            id: batch.join(',')
+          });
+          var items = data.items || [];
+          for (var j = 0; j < items.length; j++) {
+            out.push(normalizeVideoItem(items[j]));
+          }
+        }
+        return out;
+      }
+
+      function computePublishedAfter(rangeVal) {
+        if (!rangeVal || rangeVal === 'any') return '';
+        var ms = Date.now();
+        if (rangeVal === '24h') ms -= 24 * 3600 * 1000;
+        else if (rangeVal === '7d') ms -= 7 * 24 * 3600 * 1000;
+        else if (rangeVal === '30d') ms -= 30 * 24 * 3600 * 1000;
+        else if (rangeVal === '1y') ms -= 365 * 24 * 3600 * 1000;
+        return new Date(ms).toISOString();
+      }
+
+      function sortVideosList(list, sortMode) {
+        var arr = list.slice();
+        if (sortMode === 'vph') {
+          arr.sort(function (a, b) { return b.vph - a.vph; });
+        } else if (sortMode === 'views') {
+          arr.sort(function (a, b) { return b.views - a.views; });
+        } else if (sortMode === 'viewers') {
+          arr.sort(function (a, b) { return (b.concurrentViewers || b.vph) - (a.concurrentViewers || a.vph); });
+        } else if (sortMode === 'date') {
+          arr.sort(function (a, b) { return b.publishedMs - a.publishedMs; });
+        }
+        return arr;
+      }
+
+      function isFav(videoId) {
+        return state.favorites.some(function (f) { return f.id === videoId; });
+      }
+
+      window.toggleFavoriteVideo = function (videoId, sourceListName) {
+        var idx = state.favorites.findIndex(function (f) { return f.id === videoId; });
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+          localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+          updateKeyStatusUI();
+          refreshAllCardFavButtons();
+          if (state.activeTab === 'favorit') renderFavorites();
+          showToast('Dihapus dari Favorit.');
+          return;
+        }
+
+        var pools = [state.risetVideos, state.trendingVideos, state.liveVideos, state.compVideos];
+        if (state.modalVideo && state.modalVideo.id === videoId) pools.unshift([state.modalVideo]);
+        var found = null;
+        for (var p = 0; p < pools.length; p++) {
+          var hit = (pools[p] || []).find(function (v) { return v.id === videoId; });
+          if (hit) { found = hit; break; }
+        }
+        if (!found) return;
+        var copy = Object.assign({}, found, { savedAt: Date.now() });
+        state.favorites.unshift(copy);
+        localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+        updateKeyStatusUI();
+        refreshAllCardFavButtons();
+        if (state.activeTab === 'favorit') renderFavorites();
+        showToast('Disimpan ke Favorit!');
+      };
+
+      function refreshAllCardFavButtons() {
+        var btns = document.querySelectorAll('[data-fav-btn]');
+        for (var i = 0; i < btns.length; i++) {
+          var vid = btns[i].getAttribute('data-fav-btn');
+          var saved = isFav(vid);
+          btns[i].textContent = saved ? '★ Tersimpan' : '⭐ Simpan';
+          btns[i].classList.toggle('btn-outline-red', saved);
+        }
+      }
+
+      // ================= CARD & ERROR RENDERERS =================
+      function showSectionError(bannerEl, message, retryFn) {
+        bannerEl.classList.remove('hidden');
+        bannerEl.innerHTML =
+          '<div style="font-weight:700;">⚠️ Gagal Memuat Data Google/YouTube</div>' +
+          '<div style="font-size:12.5px;">' + escapeHtml(message) + '</div>' +
+          '<div class="error-actions">' +
+            '<button type="button" class="btn btn-red btn-sm" data-retry-btn="1">🔄 Coba Lagi</button>' +
+            '<button type="button" class="btn btn-sm" data-open-keys-btn="1">🔑 Pengaturan Key Google</button>' +
+          '</div>';
+
+        var retryBtn = bannerEl.querySelector('[data-retry-btn]');
+        if (retryBtn && retryFn) {
+          retryBtn.onclick = function () { retryFn(); };
+        }
+        var openKeysBtn = bannerEl.querySelector('[data-open-keys-btn]');
+        if (openKeysBtn) {
+          openKeysBtn.onclick = function () {
+            els.apiKeyPanel.classList.remove('hidden');
+            els.apiKeyPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+        }
+      }
+
+      function renderVideoGrid(containerEl, videos, contextKey) {
+        if (!videos || videos.length === 0) {
+          containerEl.innerHTML = '<div class="empty-state">Tidak ada video yang cocok dengan filter ini. Coba ubah filter durasi atau rentang waktu.</div>';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < videos.length; i++) {
+          var v = videos[i];
+          var favActive = isFav(v.id);
+          var vphDisplay = v.isLive && v.concurrentViewers > 0
+            ? (formatCompactNumber(v.concurrentViewers) + ' Nonton')
+            : (formatCompactNumber(v.vph) + ' VPH');
+          var durCls = v.isLive ? 'thumb-dur live' : 'thumb-dur';
+
+          html +=
+            '<article class="video-card">' +
+              '<div class="thumb-wrap" onclick="openVideoModal(\'' + escapeHtml(v.id) + '\', \'' + escapeHtml(contextKey) + '\')">' +
+                '<img src="' + escapeHtml(v.thumbnail) + '" alt="' + escapeHtml(v.title) + '" loading="lazy" />' +
+                '<span class="thumb-vph">🔥 ' + escapeHtml(vphDisplay) + '</span>' +
+                '<span class="' + durCls + '">' + escapeHtml(v.durationLabel) + '</span>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<h3 class="video-title">' + escapeHtml(v.title) + '</h3>' +
+                '<div class="channel-meta">' +
+                  '<strong style="color:#ffffff;">' + escapeHtml(v.channelTitle) + '</strong>' +
+                  '<span>•</span>' +
+                  '<span>' + escapeHtml(formatRelativeTime(v.publishedAt)) + '</span>' +
+                  (v.isShort ? '<span class="pill warn" style="padding:1px 6px;font-size:10px;">Shorts</span>' : '') +
+                '</div>' +
+                '<div class="stats-row">' +
+                  '<div class="stat-box vph"><strong>' + escapeHtml(formatCompactNumber(v.vph)) + '</strong><span>VPH/jam</span></div>' +
+                  '<div class="stat-box"><strong>' + escapeHtml(formatCompactNumber(v.views)) + '</strong><span>Views</span></div>' +
+                  '<div class="stat-box"><strong>' + escapeHtml(formatCompactNumber(v.likes)) + '</strong><span>Likes</span></div>' +
+                  '<div class="stat-box"><strong>' + escapeHtml(formatCompactNumber(v.comments)) + '</strong><span>Komen</span></div>' +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<button type="button" class="btn btn-red btn-sm btn-analyze" onclick="openVideoModal(\'' + escapeHtml(v.id) + '\', \'' + escapeHtml(contextKey) + '\')">▶ Putar &amp; Analisis</button>' +
+                  '<button type="button" class="btn btn-sm" onclick="copyVideoLink(\'' + escapeHtml(v.id) + '\')" title="Salin Link">📋</button>' +
+                  '<button type="button" class="btn btn-sm ' + (favActive ? 'btn-outline-red' : '') + '" data-fav-btn="' + escapeHtml(v.id) + '" onclick="toggleFavoriteVideo(\'' + escapeHtml(v.id) + '\', \'' + escapeHtml(contextKey) + '\')">' + (favActive ? '★ Tersimpan' : '⭐ Simpan') + '</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+        containerEl.innerHTML = html;
+      }
+
+      window.copyVideoLink = function (videoId) {
+        copyToClipboard('https://www.youtube.com/watch?v=' + videoId, 'Link video');
+      };
+
+      // ================= TAB 1: RISET =================
+      window.quickSearch = function (kw) {
+        els.searchQueryInput.value = kw;
+        runSearch(false);
+      };
+
+      async function runSearch(skipTypoFix) {
+        var rawQuery = els.searchQueryInput.value.trim();
+        if (!rawQuery) {
+          showToast('Masukkan kata kunci pencarian dulu.');
+          els.searchQueryInput.focus();
+          return;
+        }
+
+        els.risetErrorBanner.classList.add('hidden');
+        els.risetTypoBanner.classList.add('hidden');
+        els.risetInfoBar.classList.add('hidden');
+        els.risetLoading.classList.remove('hidden');
+        els.runSearchBtn.disabled = true;
+
+        state.lastRetryAction.riset = function () { runSearch(skipTypoFix); };
+
+        try {
+          var effectiveQuery = rawQuery;
+          if (!skipTypoFix) {
+            var fix = await smartFixTypo(rawQuery);
+            effectiveQuery = fix.query || rawQuery;
+            if (fix.changed) {
+              els.risetTypoBanner.classList.remove('hidden');
+              els.risetTypoBanner.innerHTML =
+                '<div>✨ <strong>Koreksi Typo (' + (fix.source === 'gemini' ? 'Gemini AI' : 'Smart Lokal') + '):</strong> ' +
+                '<span style="text-decoration:line-through;opacity:0.7;">' + escapeHtml(rawQuery) + '</span> → ' +
+                '<strong>' + escapeHtml(effectiveQuery) + '</strong></div>' +
+                '<button type="button" class="btn btn-sm" id="searchOrigBtn">Pakai kata asli</button>';
+              document.getElementById('searchOrigBtn').onclick = function () {
+                runSearch(true);
+              };
+            }
+          }
+
+          var regionCode = els.searchRegionSelect.value;
+          var durationMode = els.searchDurationSelect.value;
+          var timeRange = els.searchTimeSelect.value;
+          var sortMode = els.searchSortSelect.value;
+
+          var apiDuration = 'any';
+          if (durationMode === 'medium') apiDuration = 'medium';
+          else if (durationMode === 'long') apiDuration = 'long';
+          else if (durationMode === 'short') apiDuration = 'short';
+
+          var apiOrder = 'relevance';
+          if (sortMode === 'views') apiOrder = 'viewCount';
+          else if (sortMode === 'date') apiOrder = 'date';
+
+          var searchRes = await ytFetch('search', {
+            part: 'snippet',
+            type: 'video',
+            q: effectiveQuery,
+            maxResults: 35,
+            regionCode: regionCode || undefined,
+            videoDuration: apiDuration,
+            publishedAfter: computePublishedAfter(timeRange) || undefined,
+            order: apiOrder
+          });
+
+          var ids = (searchRes.items || [])
+            .map(function (it) { return it.id && it.id.videoId; })
+            .filter(Boolean);
+
+          var enriched = await enrichVideoIds(ids);
+
+          if (durationMode === 'non_shorts') {
+            enriched = enriched.filter(function (v) {
+              return !v.isShort && v.durationSec > 60;
+            });
+          } else if (durationMode === 'medium') {
+            enriched = enriched.filter(function (v) { return v.durationSec >= 240 && v.durationSec <= 1200; });
+          } else if (durationMode === 'long') {
+            enriched = enriched.filter(function (v) { return v.durationSec > 1200; });
+          }
+
+          enriched = sortVideosList(enriched, sortMode);
+          state.risetVideos = enriched;
+
+          els.risetInfoBar.classList.remove('hidden');
+          els.risetInfoBar.innerHTML =
+            '<span>Ditemukan <strong>' + enriched.length + ' video</strong> untuk "<strong>' + escapeHtml(effectiveQuery) + '</strong>"</span>' +
+            '<span>Filter: ' + escapeHtml(els.searchDurationSelect.options[els.searchDurationSelect.selectedIndex].text) + '</span>';
+
+          renderVideoGrid(els.risetResults, enriched, 'riset');
+        } catch (err) {
+          showSectionError(els.risetErrorBanner, err.message || 'Gagal mencari video YouTube.', function () {
+            runSearch(skipTypoFix);
+          });
+        } finally {
+          els.risetLoading.classList.add('hidden');
+          els.runSearchBtn.disabled = false;
+        }
+      }
+
+      // ================= TAB 2: TRENDING =================
+      async function loadTrending() {
+        els.trendingErrorBanner.classList.add('hidden');
+        els.trendingInfoBar.classList.add('hidden');
+        els.trendingLoading.classList.remove('hidden');
+        els.loadTrendingBtn.disabled = true;
+
+        state.lastRetryAction.trending = loadTrending;
+
+        try {
+          var regionCode = els.trendRegionSelect.value || 'ID';
+          var catId = els.trendCategorySelect.value;
+          var formatFilter = els.trendFilterSelect.value;
+          var sortMode = els.trendSortSelect.value;
+
+          var data = await ytFetch('videos', {
+            part: 'snippet,statistics,contentDetails,liveStreamingDetails',
+            chart: 'mostPopular',
+            regionCode: regionCode,
+            videoCategoryId: (catId && catId !== '0') ? catId : undefined,
+            maxResults: 35
+          });
+
+          var list = (data.items || []).map(normalizeVideoItem);
+          if (formatFilter === 'non_shorts') {
+            list = list.filter(function (v) { return !v.isShort && v.durationSec > 60; });
+          }
+          if (sortMode !== 'rank') {
+            list = sortVideosList(list, sortMode);
+          }
+
+          state.trendingVideos = list;
+          els.trendingInfoBar.classList.remove('hidden');
+          els.trendingInfoBar.innerHTML =
+            '<span>Trending Negara <strong>' + escapeHtml(regionCode) + '</strong>: <strong>' + list.length + ' video</strong></span>';
+          renderVideoGrid(els.trendingResults, list, 'trending');
+        } catch (err) {
+          showSectionError(els.trendingErrorBanner, err.message || 'Gagal mengambil video trending.', loadTrending);
+        } finally {
+          els.trendingLoading.classList.add('hidden');
+          els.loadTrendingBtn.disabled = false;
+        }
+      }
+
+      // ================= TAB 3: LIVE =================
+      async function loadLive() {
+        els.liveErrorBanner.classList.add('hidden');
+        els.liveInfoBar.classList.add('hidden');
+        els.liveLoading.classList.remove('hidden');
+        els.loadLiveBtn.disabled = true;
+
+        state.lastRetryAction.live = loadLive;
+
+        try {
+          var q = els.liveQueryInput.value.trim();
+          if (q) {
+            var fix = await smartFixTypo(q);
+            q = fix.query || q;
+          }
+          var regionCode = els.liveRegionSelect.value;
+          var sortMode = els.liveSortSelect.value;
+
+          var searchRes = await ytFetch('search', {
+            part: 'snippet',
+            type: 'video',
+            eventType: 'live',
+            q: q || undefined,
+            regionCode: regionCode || undefined,
+            maxResults: 25,
+            order: sortMode === 'date' ? 'date' : 'viewCount'
+          });
+
+          var ids = (searchRes.items || [])
+            .map(function (it) { return it.id && it.id.videoId; })
+            .filter(Boolean);
+          var list = await enrichVideoIds(ids);
+          list = sortVideosList(list, sortMode);
+          state.liveVideos = list;
+
+          els.liveInfoBar.classList.remove('hidden');
+          els.liveInfoBar.innerHTML =
+            '<span>Siaran Live aktif ditemukan: <strong>' + list.length + ' channel</strong></span>';
+          renderVideoGrid(els.liveResults, list, 'live');
+        } catch (err) {
+          showSectionError(els.liveErrorBanner, err.message || 'Gagal mencari siaran live.', loadLive);
+        } finally {
+          els.liveLoading.classList.add('hidden');
+          els.loadLiveBtn.disabled = false;
+        }
+      }
+
+      // ================= TAB 4: BIDIK KOMPETITOR =================
+      function extractChannelTarget(raw) {
+        var s = String(raw || '').trim();
+        if (!s) return null;
+        var ucMatch = s.match(/(?:youtube\.com\/channel\/)?(UC[a-zA-Z0-9_-]{20,})/);
+        if (ucMatch) return { type: 'id', value: ucMatch[1] };
+        var handleMatch = s.match(/(?:youtube\.com\/)?(@[a-zA-Z0-9._-]+)/);
+        if (handleMatch) return { type: 'handle', value: handleMatch[1] };
+        var cMatch = s.match(/youtube\.com\/(?:c|user)\/([a-zA-Z0-9._-]+)/);
+        if (cMatch) return { type: 'query', value: cMatch[1] };
+        return { type: 'query', value: s };
+      }
+
+      function renderSavedCompetitors() {
+        if (!state.competitors.length) {
+          els.savedCompetitorsList.innerHTML = '';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < state.competitors.length; i++) {
+          var c = state.competitors[i];
+          html +=
+            '<div class="competitor-card">' +
+              '<div class="competitor-left">' +
+                '<img class="competitor-avatar" src="' + escapeHtml(c.thumbnail || '') + '" alt="' + escapeHtml(c.title) + '" />' +
+                '<div style="min-width:0;">' +
+                  '<div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(c.title) + '</div>' +
+                  '<div style="font-size:11.5px; color:var(--text-muted);">' +
+                    escapeHtml(formatCompactNumber(c.subscribers)) + ' Subscriber • ' +
+                    escapeHtml(formatCompactNumber(c.videoCount)) + ' Video' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:6px;">' +
+                '<button type="button" class="btn btn-red btn-sm" onclick="scoutChannelById(\'' + escapeHtml(c.id) + '\')">Lihat Video</button>' +
+                '<button type="button" class="btn btn-sm" onclick="removeCompetitor(\'' + escapeHtml(c.id) + '\')">✕</button>' +
+              '</div>' +
+            '</div>';
+        }
+        els.savedCompetitorsList.innerHTML = html;
+      }
+
+      window.removeCompetitor = function (channelId) {
+        state.competitors = state.competitors.filter(function (c) { return c.id !== channelId; });
+        localStorage.setItem(STORAGE_KEYS.COMPETITORS, JSON.stringify(state.competitors));
+        renderSavedCompetitors();
+        showToast('Kompetitor dihapus.');
+      };
+
+      window.scoutChannelById = function (channelId) {
+        els.competitorInput.value = channelId;
+        scoutCompetitor();
+      };
+
+      async function scoutCompetitor() {
+        var raw = els.competitorInput.value.trim();
+        var target = extractChannelTarget(raw);
+        if (!target) {
+          showToast('Masukkan @handle, link channel, atau nama channel.');
+          return;
+        }
+
+        els.compErrorBanner.classList.add('hidden');
+        els.compLoading.classList.remove('hidden');
+        els.compActiveHeader.classList.add('hidden');
+        els.scoutCompetitorBtn.disabled = true;
+        state.lastRetryAction.kompetitor = scoutCompetitor;
+
+        try {
+          var chItem = null;
+          if (target.type === 'id') {
+            var chRes = await ytFetch('channels', {
+              part: 'snippet,statistics,contentDetails',
+              id: target.value
+            });
+            chItem = (chRes.items || [])[0];
+          } else if (target.type === 'handle') {
+            var hRes = await ytFetch('channels', {
+              part: 'snippet,statistics,contentDetails',
+              forHandle: target.value
+            });
+            chItem = (hRes.items || [])[0];
+          }
+
+          if (!chItem) {
+            var qRes = await ytFetch('search', {
+              part: 'snippet',
+              type: 'channel',
+              q: target.value,
+              maxResults: 1
+            });
+            var foundChId = qRes.items && qRes.items[0] && qRes.items[0].id && qRes.items[0].id.channelId;
+            if (foundChId) {
+              var chRes2 = await ytFetch('channels', {
+                part: 'snippet,statistics,contentDetails',
+                id: foundChId
+              });
+              chItem = (chRes2.items || [])[0];
+            }
+          }
+
+          if (!chItem) {
+            throw new Error('Channel kompetitor "' + raw + '" tidak ditemukan.');
+          }
+
+          var cSn = chItem.snippet || {};
+          var cSt = chItem.statistics || {};
+          var compInfo = {
+            id: chItem.id,
+            title: cSn.title || 'Channel',
+            handle: cSn.customUrl || '',
+            thumbnail: (cSn.thumbnails && (cSn.thumbnails.medium || cSn.thumbnails.default) && (cSn.thumbnails.medium || cSn.thumbnails.default).url) || '',
+            subscribers: parseInt(cSt.subscriberCount || '0', 10),
+            totalViews: parseInt(cSt.viewCount || '0', 10),
+            videoCount: parseInt(cSt.videoCount || '0', 10)
+          };
+
+          // Save / move to top
+          state.competitors = [compInfo].concat(
+            state.competitors.filter(function (c) { return c.id !== compInfo.id; })
+          ).slice(0, 12);
+          localStorage.setItem(STORAGE_KEYS.COMPETITORS, JSON.stringify(state.competitors));
+          renderSavedCompetitors();
+
+          // Fetch top videos of competitor
+          var vidsRes = await ytFetch('search', {
+            part: 'snippet',
+            channelId: compInfo.id,
+            type: 'video',
+            order: 'viewCount',
+            maxResults: 20
+          });
+          var vidIds = (vidsRes.items || []).map(function (it) { return it.id && it.id.videoId; }).filter(Boolean);
+          var enriched = await enrichVideoIds(vidIds);
+          enriched = sortVideosList(enriched, 'vph');
+          state.compVideos = enriched;
+          state.activeCompetitor = compInfo;
+
+          els.compActiveHeader.classList.remove('hidden');
+          els.compActiveHeader.innerHTML =
+            '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">' +
+              '<div class="competitor-left">' +
+                '<img class="competitor-avatar" src="' + escapeHtml(compInfo.thumbnail) + '" alt="' + escapeHtml(compInfo.title) + '" />' +
+                '<div>' +
+                  '<div style="font-size:15px; font-weight:800;">' + escapeHtml(compInfo.title) + ' ' +
+                    (compInfo.handle ? '<span style="color:var(--gold); font-size:12px;">' + escapeHtml(compInfo.handle) + '</span>' : '') +
+                  '</div>' +
+                  '<div style="font-size:12px; color:var(--text-muted);">' +
+                    escapeHtml(formatCompactNumber(compInfo.subscribers)) + ' Subscriber • ' +
+                    escapeHtml(formatCompactNumber(compInfo.totalViews)) + ' Total Views • ' +
+                    escapeHtml(formatCompactNumber(compInfo.videoCount)) + ' Video' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-sm" onclick="openExternal(\'https://www.youtube.com/channel/' + escapeHtml(compInfo.id) + '\')">Buka Channel ↗</button>' +
+            '</div>';
+
+          renderVideoGrid(els.compResults, enriched, 'kompetitor');
+        } catch (err) {
+          showSectionError(els.compErrorBanner, err.message || 'Gagal menganalisis kompetitor.', scoutCompetitor);
+        } finally {
+          els.compLoading.classList.add('hidden');
+          els.scoutCompetitorBtn.disabled = false;
+        }
+      }
+
+      // ================= TAB 5: FAVORIT =================
+      function renderFavorites() {
+        var q = els.favSearchInput.value.trim().toLowerCase();
+        var sortMode = els.favSortSelect.value;
+        var list = state.favorites.filter(function (v) {
+          if (!q) return true;
+          return (v.title || '').toLowerCase().indexOf(q) !== -1 ||
+                 (v.channelTitle || '').toLowerCase().indexOf(q) !== -1;
+        });
+        if (sortMode === 'vph') list.sort(function (a, b) { return b.vph - a.vph; });
+        else if (sortMode === 'views') list.sort(function (a, b) { return b.views - a.views; });
+        else list.sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
+
+        if (!list.length) {
+          els.favResults.innerHTML = '<div class="empty-state">Belum ada video disimpan ke Favorit. Tekan <strong>⭐ Simpan</strong> pada kartu video hasil riset.</div>';
+          return;
+        }
+        renderVideoGrid(els.favResults, list, 'favorit');
+      }
+
+      // ================= MODAL ANALYSIS, PREVIEW, TAGS, CHANNEL VIDEOS, TRANSCRIPT/SRT =================
+      function findVideoById(videoId) {
+        var pools = [state.risetVideos, state.trendingVideos, state.liveVideos, state.compVideos, state.favorites];
+        if (state.modalVideo && state.modalVideo.id === videoId) return state.modalVideo;
+        for (var i = 0; i < pools.length; i++) {
+          var hit = (pools[i] || []).find(function (v) { return v.id === videoId; });
+          if (hit) return hit;
+        }
+        return null;
+      }
+
+      function decodeXmlEntities(str) {
+        return String(str || '')
+          .replace(/&amp;/g, '&')
+          .replace(/&lt;/g, '<')
+          .replace(/&gt;/g, '>')
+          .replace(/&quot;/g, '"')
+          .replace(/&#39;/g, "'")
+          .replace(/&#(\d+);/g, function (_, dec) { return String.fromCharCode(parseInt(dec, 10)); })
+          .replace(/\n/g, ' ')
+          .trim();
+      }
+
+      function formatSrtTime(totalSeconds) {
+        var msTotal = Math.max(0, Math.round(totalSeconds * 1000));
+        var hrs = Math.floor(msTotal / 3600000);
+        var mins = Math.floor((msTotal % 3600000) / 60000);
+        var secs = Math.floor((msTotal % 60000) / 1000);
+        var ms = msTotal % 1000;
+        return String(hrs).padStart(2, '0') + ':' +
+          String(mins).padStart(2, '0') + ':' +
+          String(secs).padStart(2, '0') + ',' +
+          String(ms).padStart(3, '0');
+      }
+
+      async function loadTranscriptForModal(videoId) {
+        var box = document.getElementById('modalTranscriptBox');
+        if (!box) return;
+        box.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">⏳ Mengambil transkrip &amp; subtitle dari YouTube...</div>';
+
+        try {
+          var tracks = null;
+          var watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+          var proxyWatchUrl = '/youtube-proxy?url=' + encodeURIComponent(watchUrl);
+          var res = await fetch(proxyWatchUrl);
+          var html = res.ok ? await res.text() : '';
+
+          var marker = '"captionTracks":';
+          var idx = html ? html.indexOf(marker) : -1;
+          if (idx !== -1) {
+            var startArr = html.indexOf('[', idx + marker.length);
+            if (startArr !== -1) {
+              var depth = 0, endArr = -1, inStr = false, esc = false;
+              for (var i = startArr; i < html.length && i < startArr + 45000; i++) {
+                var ch = html[i];
+                if (esc) { esc = false; continue; }
+                if (ch === '\\') { esc = true; continue; }
+                if (ch === '"') { inStr = !inStr; continue; }
+                if (!inStr) {
+                  if (ch === '[') depth++;
+                  else if (ch === ']') {
+                    depth--;
+                    if (depth === 0) { endArr = i; break; }
+                  }
+                }
+              }
+              if (endArr !== -1) {
+                try { tracks = JSON.parse(html.substring(startArr, endArr + 1)); } catch (_) {}
+              }
+            }
+          }
+
+          // Fallback: YouTube Innertube Android client player API (reliable even when HTML omits captions)
+          if (!tracks || !tracks.length) {
+            try {
+              var playerRes = await fetch('https://www.youtube.com/youtubei/v1/player', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  context: {
+                    client: {
+                      clientName: 'ANDROID',
+                      clientVersion: '19.09.37',
+                      androidSdkVersion: 30,
+                      hl: 'id',
+                      gl: 'ID'
+                    }
+                  },
+                  videoId: videoId
+                })
+              });
+              if (playerRes.ok) {
+                var pData = await playerRes.json().catch(function () { return {}; });
+                var capList = pData && pData.captions && pData.captions.playerCaptionsTracklistRenderer && pData.captions.playerCaptionsTracklistRenderer.captionTracks;
+                if (Array.isArray(capList) && capList.length) {
+                  tracks = capList;
+                }
+              }
+            } catch (_) {}
+          }
+
+          if (!tracks || !tracks.length) {
+            box.innerHTML =
+              '<div style="color:var(--text-muted); font-size:12px;">Video ini tidak memiliki subtitle/transkrip otomatis dari YouTube.</div>';
+            return;
+          }
+
+          var chosen = tracks.find(function (t) { return /^id/i.test(t.languageCode || ''); }) ||
+                       tracks.find(function (t) { return /^en/i.test(t.languageCode || ''); }) ||
+                       tracks[0];
+
+          var trackUrl = chosen.baseUrl;
+          if (!trackUrl) throw new Error('URL subtitle tidak tersedia.');
+          var json3Url = trackUrl + (trackUrl.indexOf('?') !== -1 ? '&' : '?') + 'fmt=json3';
+          var trRes = await fetch('/youtube-proxy?url=' + encodeURIComponent(json3Url));
+          var segments = [];
+
+          if (trRes.ok) {
+            var rawBody = await trRes.text();
+            if (rawBody.trim().startsWith('{')) {
+              var json3 = JSON.parse(rawBody);
+              var events = json3.events || [];
+              for (var eIdx = 0; eIdx < events.length; eIdx++) {
+                var ev = events[eIdx];
+                if (!ev.segs) continue;
+                var lineTxt = ev.segs.map(function (sg) { return sg.utf8 || ''; }).join('').replace(/\n+/g, ' ').trim();
+                if (!lineTxt) continue;
+                var stSec = (ev.tStartMs || 0) / 1000;
+                var durSec = (ev.dDurationMs || 2500) / 1000;
+                segments.push({ start: stSec, dur: durSec, text: lineTxt });
+              }
+            }
+          }
+
+          if (!segments.length) {
+            // Fallback XML timedtext
+            var xmlRes = await fetch('/youtube-proxy?url=' + encodeURIComponent(trackUrl));
+            var xmlText = await xmlRes.text();
+            var regex = /<text[^>]*start="([^"]+)"(?:\s+dur="([^"]+)")?[^>]*>([\s\S]*?)<\/text>/g;
+            var match;
+            while ((match = regex.exec(xmlText)) !== null) {
+              var tText = decodeXmlEntities(match[3]);
+              if (tText) {
+                segments.push({
+                  start: parseFloat(match[1] || '0'),
+                  dur: parseFloat(match[2] || '2.5'),
+                  text: tText
+                });
+              }
+            }
+          }
+
+          if (!segments.length) {
+            box.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">Teks transkrip kosong.</div>';
+            return;
+          }
+
+          var plainLines = [];
+          var srtLines = [];
+          for (var sIdx = 0; sIdx < segments.length; sIdx++) {
+            var seg = segments[sIdx];
+            plainLines.push(seg.text);
+            srtLines.push(
+              (sIdx + 1) + '\n' +
+              formatSrtTime(seg.start) + ' --> ' + formatSrtTime(seg.start + Math.max(0.5, seg.dur)) + '\n' +
+              seg.text + '\n'
+            );
+          }
+
+          state.modalTranscript = {
+            text: plainLines.join(' '),
+            srt: srtLines.join('\n'),
+            lang: (chosen.name && chosen.name.simpleText) || chosen.languageCode || 'Auto'
+          };
+
+          box.innerHTML =
+            '<div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">' +
+              '<span class="pill ok">Bahasa: ' + escapeHtml(state.modalTranscript.lang) + '</span>' +
+              '<button type="button" class="btn btn-sm" id="copyPlainTranscriptBtn">📋 Salin Teks</button>' +
+              '<button type="button" class="btn btn-sm" id="copySrtTranscriptBtn">📋 Salin SRT</button>' +
+              '<button type="button" class="btn btn-red btn-sm" id="downloadSrtBtn">⬇ Unduh .SRT</button>' +
+            '</div>' +
+            '<pre class="transcript-pre">' + escapeHtml(state.modalTranscript.text) + '</pre>';
+
+          document.getElementById('copyPlainTranscriptBtn').onclick = function () {
+            copyToClipboard(state.modalTranscript.text, 'Transkrip');
+          };
+          document.getElementById('copySrtTranscriptBtn').onclick = function () {
+            copyToClipboard(state.modalTranscript.srt, 'Format SRT');
+          };
+          document.getElementById('downloadSrtBtn').onclick = function () {
+            downloadSrtFile(videoId, state.modalTranscript.srt);
+          };
+        } catch (err) {
+          box.innerHTML =
+            '<div style="color:#fca5a5; font-size:12px; margin-bottom:6px;">Gagal memuat transkrip: ' + escapeHtml(err.message || 'Error') + '</div>' +
+            '<button type="button" class="btn btn-sm" onclick="retryLoadTranscript(\'' + escapeHtml(videoId) + '\')">🔄 Coba Lagi</button>';
+        }
+      }
+
+      window.retryLoadTranscript = function (videoId) {
+        loadTranscriptForModal(videoId);
+      };
+
+      function downloadSrtFile(videoId, srtText) {
+        if (!srtText) return;
+        var blob = new Blob([srtText], { type: 'application/x-subrip;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'sniper_yt_' + videoId + '.srt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+        showToast('Mengunduh file .SRT...');
+      }
+
+      async function loadSameChannelVideos(channelId, currentVideoId) {
+        var box = document.getElementById('modalChannelVideosBox');
+        if (!box || !channelId) return;
+        box.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">⏳ Memuat video lain dari channel ini...</div>';
+        try {
+          var sRes = await ytFetch('search', {
+            part: 'snippet',
+            channelId: channelId,
+            type: 'video',
+            order: 'viewCount',
+            maxResults: 9
+          });
+          var ids = (sRes.items || [])
+            .map(function (it) { return it.id && it.id.videoId; })
+            .filter(function (id) { return id && id !== currentVideoId; })
+            .slice(0, 6);
+          var list = await enrichVideoIds(ids);
+          if (!list.length) {
+            box.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">Tidak ada video tambahan ditemukan.</div>';
+            return;
+          }
+          // Store inside compVideos lookup fallback or attach to map
+          window.__modalRelatedMap = window.__modalRelatedMap || {};
+          var html = '<div class="mini-video-list">';
+          for (var i = 0; i < list.length; i++) {
+            var rv = list[i];
+            window.__modalRelatedMap[rv.id] = rv;
+            html +=
+              '<div class="mini-video-item" onclick="openRelatedVideoModal(\'' + escapeHtml(rv.id) + '\')">' +
+                '<img src="' + escapeHtml(rv.thumbnail) + '" alt="' + escapeHtml(rv.title) + '" />' +
+                '<div style="min-width:0; flex:1;">' +
+                  '<div style="font-size:12.5px; font-weight:700; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">' + escapeHtml(rv.title) + '</div>' +
+                  '<div style="font-size:11px; color:var(--text-muted); margin-top:3px;">' +
+                    '<span style="color:var(--gold); font-weight:700;">🔥 ' + escapeHtml(formatCompactNumber(rv.vph)) + ' VPH</span> • ' +
+                    escapeHtml(formatCompactNumber(rv.views)) + ' Views • ' +
+                    escapeHtml(rv.durationLabel) +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+          }
+          html += '</div>';
+          box.innerHTML = html;
+        } catch (err) {
+          box.innerHTML = '<div style="color:#fca5a5; font-size:12px;">Gagal memuat video channel: ' + escapeHtml(err.message || 'Error') + '</div>';
+        }
+      }
+
+      window.openRelatedVideoModal = function (vid) {
+        var rv = window.__modalRelatedMap && window.__modalRelatedMap[vid];
+        if (rv) {
+          openVideoModalWithObject(rv);
+        }
+      };
+
+      window.analyzeVideoWithGemini = async function (videoId) {
+        var box = document.getElementById('modalGeminiBox');
+        var v = findVideoById(videoId);
+        if (!box || !v) return;
+        var hasNativeGemini = typeof window.KangbasNativeGemini === 'function';
+        if (!hasNativeGemini && !state.geminiKey) {
+          box.innerHTML = '<div style="color:var(--gold); font-size:12px;">Isi Google Gemini API Key di panel Pengaturan Key untuk memakai analisis AI.</div>';
+          return;
+        }
+        box.innerHTML = '<div style="color:var(--text-muted); font-size:12px;">✨ Gemini sedang menganalisis potensi topik &amp; angle konten...</div>';
+        try {
+          var prompt =
+            'Analisis video YouTube ini secara ringkas dalam Bahasa Indonesia untuk kreator:\n' +
+            'Judul: ' + v.title + '\n' +
+            'Channel: ' + v.channelTitle + '\n' +
+            'Views: ' + v.views + ' | VPH: ' + v.vph + ' | Durasi: ' + v.durationLabel + '\n' +
+            'Tags: ' + (v.tags || []).slice(0, 12).join(', ') + '\n\n' +
+            'Berikan 3 poin singkat:\n1. Kenapa judul/topik ini menarik klik (CTR)\n2. 3 ide judul turunan yang lebih kuat\n3. Rekomendasi target keyword/hook pembuka 5 detik pertama.';
+
+          var txt = '';
+          if (hasNativeGemini) {
+            try {
+              txt = String(await window.KangbasNativeGemini({ prompt: prompt, temperature: 0.4 }) || '').trim();
+            } catch (nativeErr) {
+              if (!state.geminiKey) throw nativeErr;
+            }
+          }
+          if (!txt && state.geminiKey) {
+            var isAq = state.geminiKey.indexOf('AQ.') === 0;
+            var encGem = encodeURIComponent(state.geminiKey);
+            var gemEndpoints = isAq
+              ? [
+                  'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encGem,
+                  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encGem
+                ]
+              : [
+                  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encGem,
+                  'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encGem
+                ];
+            var lastGemErr = 'Gagal menghubungi Gemini API';
+            for (var gi = 0; gi < gemEndpoints.length; gi++) {
+              var resp = await fetch(gemEndpoints[gi], {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiKey },
+                body: JSON.stringify({
+                  contents: [{ parts: [{ text: prompt }] }],
+                  generationConfig: { temperature: 0.4, maxOutputTokens: 450 }
+                })
+              });
+              if (resp.ok) {
+                var data = await resp.json();
+                var ans = (((((data || {}).candidates || [])[0] || {}).content || {}).parts || [])[0];
+                txt = (ans && ans.text) ? ans.text.trim() : '';
+                if (txt) break;
+              } else {
+                var errData = await resp.json().catch(function () { return {}; });
+                lastGemErr = (errData.error && errData.error.message) || ('HTTP ' + resp.status);
+              }
+            }
+            if (!txt) throw new Error(lastGemErr);
+          }
+          if (!txt) txt = 'Tidak ada respon.';
+          box.innerHTML =
+            '<div class="transcript-pre" style="margin-bottom:8px;">' + escapeHtml(txt) + '</div>' +
+            '<button type="button" class="btn btn-sm" id="copyGeminiResBtn">📋 Salin Analisis AI</button>';
+          document.getElementById('copyGeminiResBtn').onclick = function () {
+            copyToClipboard(txt, 'Analisis AI');
+          };
+        } catch (err) {
+          box.innerHTML = '<div style="color:#fca5a5; font-size:12px;">Error Gemini: ' + escapeHtml(err.message || 'Gagal') + '</div>';
+        }
+      };
+
+      window.openVideoModal = function (videoId) {
+        var v = findVideoById(videoId);
+        if (!v) return;
+        openVideoModalWithObject(v);
+      };
+
+      function openVideoModalWithObject(v) {
+        state.modalVideo = v;
+        els.modalHeaderTitle.textContent = v.title;
+
+        var er = v.views > 0 ? (((v.likes + v.comments) / v.views) * 100).toFixed(2) + '%' : '0%';
+        var tags = (v.tags && v.tags.length)
+          ? v.tags
+          : (v.title.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length >= 4; }).slice(0, 10));
+
+        var tagsHtml = '';
+        for (var i = 0; i < tags.length; i++) {
+          tagsHtml += '<button type="button" class="tag-chip" onclick="copySingleTag(\'' + escapeHtml(tags[i].replace(/'/g, '')) + '\')">' + escapeHtml(tags[i]) + '</button>';
+        }
+
+        var favSaved = isFav(v.id);
+
+        els.modalBody.innerHTML =
+          '<div class="embed-box">' +
+            '<iframe src="https://www.youtube.com/embed/' + encodeURIComponent(v.id) + '?rel=0&playsinline=1" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>' +
+          '</div>' +
+
+          '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+            '<button type="button" class="btn btn-red btn-sm" onclick="openExternal(\'' + escapeHtml(v.url) + '\')">▶ Buka di YouTube ↗</button>' +
+            '<button type="button" class="btn btn-sm" onclick="copyModalField(\'title\')">📋 Salin Judul</button>' +
+            '<button type="button" class="btn btn-sm" onclick="copyModalField(\'url\')">🔗 Salin Link</button>' +
+            '<button type="button" class="btn btn-sm ' + (favSaved ? 'btn-outline-red' : '') + '" data-fav-btn="' + escapeHtml(v.id) + '" onclick="toggleFavoriteVideo(\'' + escapeHtml(v.id) + '\', \'modal\')">' + (favSaved ? '★ Tersimpan' : '⭐ Simpan') + '</button>' +
+          '</div>' +
+
+          '<div class="section-box">' +
+            '<div class="section-head"><h4>📊 Statistik Performa</h4><span style="font-size:11.5px; color:var(--text-muted);">' + escapeHtml(formatRelativeTime(v.publishedAt)) + '</span></div>' +
+            '<div class="stats-row" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap:8px;">' +
+              '<div class="stat-box vph"><strong>' + escapeHtml(formatCompactNumber(v.vph)) + '</strong><span>VPH (Views/Jam)</span></div>' +
+              '<div class="stat-box"><strong>' + escapeHtml(formatCompactNumber(v.views)) + '</strong><span>Total Views</span></div>' +
+              '<div class="stat-box"><strong>' + escapeHtml(er) + '</strong><span>Engagement Rate</span></div>' +
+              '<div class="stat-box"><strong>' + escapeHtml(formatCompactNumber(v.likes)) + '</strong><span>Likes</span></div>' +
+              '<div class="stat-box"><strong>' + escapeHtml(formatCompactNumber(v.comments)) + '</strong><span>Komentar</span></div>' +
+              '<div class="stat-box"><strong>' + escapeHtml(v.durationLabel) + '</strong><span>Durasi</span></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="section-box">' +
+            '<div class="section-head">' +
+              '<h4>🏷️ Tags / Kata Kunci (' + tags.length + ')</h4>' +
+              '<button type="button" class="btn btn-sm" onclick="copyAllModalTags()">📋 Salin Semua Tag</button>' +
+            '</div>' +
+            '<div class="tags-wrap">' + (tagsHtml || '<span style="color:var(--text-muted); font-size:12px;">Uploader tidak menyertakan tag.</span>') + '</div>' +
+          '</div>' +
+
+          '<div class="section-box">' +
+            '<div class="section-head">' +
+              '<h4>✨ Riset Ide &amp; Hook (Google Gemini)</h4>' +
+              '<button type="button" class="btn btn-outline-red btn-sm" onclick="analyzeVideoWithGemini(\'' + escapeHtml(v.id) + '\')">Analisis AI</button>' +
+            '</div>' +
+            '<div id="modalGeminiBox"><span style="font-size:12px; color:var(--text-muted);">Tekan <strong>Analisis AI</strong> untuk bedah hook, CTR judul &amp; ide turunan otomatis memakai Google Gemini AI.</span></div>' +
+          '</div>' +
+
+          '<div class="section-box">' +
+            '<div class="section-head"><h4>📝 Transkrip &amp; Subtitle (.SRT)</h4></div>' +
+            '<div id="modalTranscriptBox"></div>' +
+          '</div>' +
+
+          '<div class="section-box">' +
+            '<div class="section-head">' +
+              '<h4>🎬 Video Top Lain dari ' + escapeHtml(v.channelTitle) + '</h4>' +
+              '<button type="button" class="btn btn-sm" onclick="scoutChannelFromModal(\'' + escapeHtml(v.channelId) + '\')">Bidik Channel</button>' +
+            '</div>' +
+            '<div id="modalChannelVideosBox"></div>' +
+          '</div>' +
+
+          '<div class="section-box">' +
+            '<div class="section-head">' +
+              '<h4>📄 Deskripsi Video</h4>' +
+              '<button type="button" class="btn btn-sm" onclick="copyModalField(\'description\')">📋 Salin Deskripsi</button>' +
+            '</div>' +
+            '<div class="transcript-pre">' + escapeHtml(v.description || '(Tidak ada deskripsi)') + '</div>' +
+          '</div>';
+
+        els.analysisModal.classList.add('open');
+        loadTranscriptForModal(v.id);
+        loadSameChannelVideos(v.channelId, v.id);
+      }
+
+      window.copySingleTag = function (t) {
+        copyToClipboard(t, 'Tag "' + t + '"');
+      };
+
+      window.copyAllModalTags = function () {
+        var v = state.modalVideo;
+        if (!v) return;
+        var list = (v.tags && v.tags.length) ? v.tags : [];
+        if (!list.length) {
+          showToast('Video ini tidak memiliki daftar tag.');
+          return;
+        }
+        copyToClipboard(list.join(', '), 'Semua tag');
+      };
+
+      window.copyModalField = function (field) {
+        var v = state.modalVideo;
+        if (!v) return;
+        if (field === 'title') copyToClipboard(v.title, 'Judul');
+        else if (field === 'url') copyToClipboard(v.url, 'Link video');
+        else if (field === 'description') copyToClipboard(v.description, 'Deskripsi');
+      };
+
+      window.scoutChannelFromModal = function (channelId) {
+        closeModal();
+        switchTab('kompetitor');
+        scoutChannelById(channelId);
+      };
+
+      function closeModal() {
+        els.analysisModal.classList.remove('open');
+        els.modalBody.innerHTML = ''; // stops iframe playback cleanly
+      }
+
+      // ================= TAB SWITCHING & EVENTS =================
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        var btns = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tabName);
+        }
+        var secs = document.querySelectorAll('.tab-section');
+        for (var j = 0; j < secs.length; j++) {
+          secs[j].classList.toggle('hidden', secs[j].id !== 'tab-' + tabName);
+        }
+        if (tabName === 'favorit') {
+          renderFavorites();
+        }
+      }
+
+      function initEvents() {
+        els.toggleKeyPanelBtn.onclick = function () {
+          els.apiKeyPanel.classList.toggle('hidden');
+        };
+        els.closeKeyPanelBtn.onclick = function () {
+          els.apiKeyPanel.classList.add('hidden');
+        };
+        els.toggleGeminiVisibilityBtn.onclick = function () {
+          var isPwd = els.geminiKeyInput.type === 'password';
+          els.geminiKeyInput.type = isPwd ? 'text' : 'password';
+          els.toggleGeminiVisibilityBtn.textContent = isPwd ? 'Sembunyi' : 'Lihat';
+        };
+        els.saveKeysBtn.onclick = saveKeysFromInputs;
+        els.resetQuotaStatusBtn.onclick = function () {
+          var newStates = {};
+          for (var i = 0; i < state.ytKeys.length; i++) {
+            newStates[state.ytKeys[i]] = { status: 'ready', message: 'Siap', updatedAt: Date.now() };
+          }
+          state.keyStates = newStates;
+          state.ytKeyPointer = 0;
+          persistKeyStates();
+          updateKeyStatusUI();
+          showToast('Status kuota seluruh key direset ke Siap.');
+        };
+
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].onclick = function () {
+            switchTab(this.getAttribute('data-tab'));
+          };
+        }
+
+        els.runSearchBtn.onclick = function () { runSearch(false); };
+        els.searchQueryInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') runSearch(false);
+        });
+        els.searchSortSelect.onchange = function () {
+          if (state.risetVideos.length) {
+            state.risetVideos = sortVideosList(state.risetVideos, els.searchSortSelect.value);
+            renderVideoGrid(els.risetResults, state.risetVideos, 'riset');
+          }
+        };
+
+        els.loadTrendingBtn.onclick = loadTrending;
+        els.trendSortSelect.onchange = function () {
+          if (state.trendingVideos.length && els.trendSortSelect.value !== 'rank') {
+            state.trendingVideos = sortVideosList(state.trendingVideos, els.trendSortSelect.value);
+            renderVideoGrid(els.trendingResults, state.trendingVideos, 'trending');
+          }
+        };
+
+        els.loadLiveBtn.onclick = loadLive;
+        els.liveQueryInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') loadLive();
+        });
+
+        els.scoutCompetitorBtn.onclick = scoutCompetitor;
+        els.competitorInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') scoutCompetitor();
+        });
+
+        els.favSearchInput.oninput = renderFavorites;
+        els.favSortSelect.onchange = renderFavorites;
+        els.copyAllFavsBtn.onclick = function () {
+          if (!state.favorites.length) {
+            showToast('Belum ada video favorit.');
+            return;
+          }
+          var txt = state.favorites.map(function (v, idx) {
+            return (idx + 1) + '. ' + v.title + ' (' + formatCompactNumber(v.vph) + ' VPH)\n   ' + v.url;
+          }).join('\n');
+          copyToClipboard(txt, 'Daftar Favorit');
+        };
+
+        els.closeModalBtn.onclick = closeModal;
+        els.analysisModal.onclick = function (e) {
+          if (e.target === els.analysisModal) closeModal();
+        };
+      }
+
+      loadStorage();
+      updateKeyStatusUI();
+      renderSavedCompetitors();
+      renderFavorites();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>

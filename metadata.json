@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix apljks web Kangbas.my.id",
+  "description": "Pusat alat AI dan sumber daya kreator konten digital untuk kangbas.my.id — Asisten SEO YouTube, Plan Konten, Gambarku AI, Kampung Music, Gudang Konten, dan Edukasi Kreator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

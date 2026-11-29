@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Kangbas Studio</string>
+    <string name="brand_domain">kangbas.my.id</string>
+    <string name="brand_tagline">Pusat Alat AI &amp; Edukasi Kreator Digital</string>
+    <string name="sign_in_with_google">Masuk dengan Google</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_tools">Alat AI</string>
+    <string name="nav_vault">Gudang</string>
+    <string name="nav_academy">Akademi</string>
+</resources>

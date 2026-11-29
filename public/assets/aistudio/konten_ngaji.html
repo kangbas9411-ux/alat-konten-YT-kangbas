@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050706">
+<title>Konten Ngaji · Kangbas Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050706;
+  --panel:#0c120e;
+  --panel2:#131d17;
+  --line:#23382a;
+  --text:#ffffff;
+  --muted:#bdd0c4;
+  --red:#e11d2e;
+  --red2:#15803d;
+  --redBright:#22c55e;
+  --gold:#4ade80;
+  --ok:#22c55e;
+  --danger:#ff6b7a;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(850px 420px at 50% -180px,#0a3b20 0,transparent 70%),var(--bg);
+  color:var(--text);
+  font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  padding-bottom:36px;
+}
+.wrap{max-width:760px;margin:auto;padding:12px}
+.card{
+  background:linear-gradient(145deg,#0f1712,#090e0b);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:15px;
+  margin-bottom:13px;
+}
+.card.accent-red{border-color:rgba(22,163,74,.7)}
+.heading{
+  font-size:17px;
+  font-weight:800;
+  margin:0 0 6px;
+  font-family:"Space Grotesk",sans-serif;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.subhint{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 10px}
+.label{display:block;color:#e5f2ea;font-size:12px;font-weight:700;margin:11px 0 6px}
+input[type="text"],input[type="number"],textarea,select{
+  width:100%;
+  background:#050806;
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:#fff;
+  padding:10px 12px;
+  font:inherit;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:#22c55e}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.btn{
+  border:1px solid var(--line);
+  background:var(--panel2);
+  color:#fff;
+  border-radius:11px;
+  padding:10px 13px;
+  font-weight:750;
+  cursor:pointer;
+  font-size:13px;
+  min-height:46px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-decoration:none;
+}
+.btn.primary{
+  background:linear-gradient(100deg,#22c55e,#15803d);
+  color:#fff;
+  border:0;
+  font-weight:800;
+}
+.btn.gold{
+  background:#0b2a19;
+  border-color:rgba(34,197,94,.65);
+  color:#86efac;
+}
+.btn.danger{
+  background:#3d0910;
+  border-color:rgba(225,29,46,.65);
+  color:#ff8f9b;
+}
+.btn.sm{min-height:38px;padding:7px 11px;font-size:12px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.full{width:100%}
+.hidden{display:none!important}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 9px;
+  border-radius:99px;
+  font-size:11px;
+  font-weight:800;
+  background:#3d0910;
+  color:#fff;
+  border:1px solid #e11d2e;
+  white-space:nowrap;
+}
+.pill.gold{background:#0b3b20;border-color:#22c55e;color:#ffffff}
+.pill.ok{background:#0a3b20;border-color:#22c55e;color:#ffffff}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.chip{
+  border:1px solid var(--line);
+  background:#0c120e;
+  color:var(--muted);
+  border-radius:99px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  min-height:38px;
+}
+.chip.active{background:#0b3b20;border-color:#22c55e;color:#fff}
+.chip.gold-active{background:#3d0910;border-color:#e11d2e;color:#ffffff}
+
+/* Upload & Paste Image Zone */
+.upload-box{
+  border:1.5px dashed rgba(34,197,94,.65);
+  background:#070c09;
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.img-preview-wrap{
+  position:relative;
+  width:100%;
+  max-height:220px;
+  min-height:120px;
+  background:#050706;
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.img-preview-wrap img{width:100%;max-height:220px;object-fit:cover;display:block}
+.img-empty{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+
+/* Kotak Pemilih Bacaan / Surat */
+.selector-trigger{
+  width:100%;
+  text-align:left;
+  background:linear-gradient(135deg,#0b2b19,#1c080c);
+  border:1.5px solid #e11d2e;
+  border-radius:16px;
+  padding:15px;
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  box-shadow:0 6px 20px rgba(22,163,74,.18);
+}
+.selector-trigger:active{transform:scale(.99)}
+.selector-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.selector-title{font-size:16px;font-weight:800;font-family:"Space Grotesk",sans-serif;display:flex;align-items:center;gap:8px}
+.selector-summary{font-size:12px;color:#e4e4ec;line-height:1.45}
+.seg-mini-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.seg-mini-tag{
+  font-size:11px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:8px;
+  background:#151519;
+  border:1px solid var(--line);
+  color:#fff;
+}
+
+/* Video Preview & Result Panel */
+.stage-frame{
+  position:relative;
+  width:100%;
+  background:#050507;
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px;
+}
+.stage-frame canvas{
+  max-width:100%;
+  max-height:420px;
+  width:auto;
+  height:auto;
+  border-radius:10px;
+  display:block;
+  background:#000;
+}
+.transport{display:flex;align-items:center;gap:8px;margin-top:10px}
+.transport input[type="range"]{flex:1;accent-color:var(--red);margin:0}
+.timecode{font:700 12px monospace;color:#fff;white-space:nowrap}
+.progressbar{height:9px;background:#26262e;border-radius:99px;overflow:hidden;margin:10px 0}
+.progressbar>div{height:100%;width:0;background:linear-gradient(90deg,var(--redBright),var(--red2));transition:width .18s}
+.status-box{
+  background:#131318;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:10px 12px;
+  font-size:12px;
+  color:#e4e4ec;
+  line-height:1.5;
+  margin-top:9px;
+}
+.status-box.ok{border-color:rgba(114,232,165,.5);color:var(--ok)}
+.status-box.err{border-color:rgba(255,123,133,.6);color:var(--danger)}
+.result-video-wrap{
+  margin-top:12px;
+  padding:12px;
+  border-radius:13px;
+  background:#0f1612;
+  border:1px solid rgba(114,232,165,.5);
+}
+.result-video-wrap video{
+  width:100%;
+  max-height:360px;
+  border-radius:10px;
+  background:#000;
+  margin-top:8px;
+}
+
+/* Arabic RTL Cards */
+.ayah-list{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;margin-top:10px}
+.ayah-card{
+  background:#0c120e;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 12px;
+}
+.ayah-card.playing{
+  border-color:#22c55e;
+  background:#0b2a18;
+}
+.ayah-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11px;color:var(--gold);font-weight:700}
+.arabic-rtl{
+  direction:rtl;
+  text-align:right;
+  font-family:"Amiri","Noto Naskh Arabic","Droid Arabic Naskh",serif;
+  font-size:23px;
+  line-height:1.9;
+  color:#ffffff;
+  margin:4px 0 8px;
+  unicode-bidi:isolate;
+}
+.ayah-trans{font-size:12.5px;color:#d6d6e0;line-height:1.5;margin:0}
+
+/* Modal Drawer for Picker */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(4,4,7,.88);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.modal-sheet{
+  width:min(100%,760px);
+  max-height:92dvh;
+  background:linear-gradient(160deg,#18181d,#0e0e12);
+  border-top:2px solid var(--red);
+  border-radius:22px 22px 0 0;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.modal-head{
+  padding:14px 16px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#141418;
+}
+.modal-body{
+  padding:14px 16px 24px;
+  overflow-y:auto;
+  flex:1;
+}
+.modal-foot{
+  padding:12px 16px;
+  border-top:1px solid var(--line);
+  background:#121216;
+  display:flex;
+  gap:8px;
+}
+.reciter-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin-top:6px;
+}
+.reciter-btn{
+  border:1px solid var(--line);
+  background:#151519;
+  color:#fff;
+  border-radius:12px;
+  padding:9px 10px;
+  text-align:left;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.reciter-btn.active{
+  background:#47080e;
+  border-color:var(--gold);
+}
+.reciter-code{font-size:11px;font-weight:800;color:var(--gold)}
+.reciter-name{font-size:12px;font-weight:700;color:#fff}
+.reciter-style{font-size:10.5px;color:var(--muted)}
+.queue-row{
+  background:#151519;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px;
+  margin-top:8px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.queue-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.queue-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.icon-btn{
+  min-width:38px;min-height:38px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:#202026;
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+}
+.icon-btn.del{color:var(--danger);border-color:rgba(255,123,133,.4)}
+@media(min-width:640px){
+  .modal-backdrop{align-items:center;padding:18px}
+  .modal-sheet{border-radius:20px;border:1.5px solid var(--red);max-height:88dvh}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <!-- GLOBAL KEY STATUS STRIP -->
+  <div class="card" style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span class="pill">📖 Konten Ngaji</span>
+      <span id="globalKeyBanner" style="font-size:12px;color:#e4e4ec">Sinkronisasi kunci & kredit global...</span>
+    </div>
+    <span id="globalCreditPill" class="pill gold">Kredit: —</span>
+  </div>
+
+  <!-- 1. UPLOAD GAMBAR UTAMA & JUDUL MOTIVASIONAL -->
+  <section class="card">
+    <div class="heading">
+      <span>1. Gambar Utama & Judul Motivasional</span>
+      <span class="pill">Durasi = Audio</span>
+    </div>
+    <p class="subhint">Upload atau tempel gambar dari perangkat. Panjang video otomatis mengikuti total durasi bacaan/audio yang disambung.</p>
+
+    <div class="upload-box" id="pasteZone" tabindex="0">
+      <div class="img-preview-wrap" id="imgPreviewWrap">
+        <img id="mainImgPreview" class="hidden" alt="Preview Gambar Utama">
+        <div id="imgEmptyHint" class="img-empty">
+          Belum ada gambar diunggah.<br>
+          Pilih gambar dari galeri, tempel dari papan klip, atau buat latar AI.
+        </div>
+      </div>
+
+      <input id="imageFileInput" type="file" accept="image/*" class="hidden">
+      <div class="row">
+        <button type="button" id="uploadImageBtn" class="btn primary">🖼️ Upload Gambar</button>
+        <button type="button" id="pasteImageBtn" class="btn">📋 Tempel Gambar</button>
+      </div>
+      <div class="row">
+        <button type="button" id="aiImageBgBtn" class="btn gold sm">✨ Latar Islami AI (Kie.ai)</button>
+        <button type="button" id="presetBgCycleBtn" class="btn sm">🎨 Ganti Latar Gradien</button>
+      </div>
+      <div id="bgStatusNote" class="subhint" style="margin:0"></div>
+    </div>
+
+    <label class="label" for="videoTitleInput">Judul Utama Video (Bisa Diedit)</label>
+    <div class="row">
+      <input id="videoTitleInput" type="text" value="Al-Qur'an Penenang Jiwa" placeholder="Masukkan judul motivasional...">
+      <button type="button" id="aiTitleBtn" class="btn gold sm" style="flex:0 0 auto">✨ Ide AI</button>
+    </div>
+
+    <div class="chips" id="titlePresetChips">
+      <button type="button" class="chip active" data-title="Al-Qur'an Penenang Jiwa">Al-Qur'an Penenang Jiwa</button>
+      <button type="button" class="chip" data-title="Penghilang Stres">Penghilang Stres</button>
+      <button type="button" class="chip" data-title="Penghilang Susah">Penghilang Susah</button>
+      <button type="button" class="chip" data-title="Penambah Rezeki">Penambah Rezeki</button>
+      <button type="button" class="chip" data-title="Penambah Umur Panjang">Penambah Umur Panjang</button>
+      <button type="button" class="chip" data-title="Pembersih Hati & Pikiran">Pembersih Hati &amp; Pikiran</button>
+      <button type="button" class="chip" data-title="Doa Perlindungan Diri">Doa Perlindungan Diri</button>
+    </div>
+
+    <label class="label" for="videoSubInput">Label Subjudul / Nama Channel</label>
+    <input id="videoSubInput" type="text" value="Murottal & Terjemahan · @kangbas.my.id" placeholder="Opsional: nama channel atau keterangan">
+  </section>
+
+  <!-- 2. KOTAK PEMILIH BACAAN / SURAT -->
+  <section style="margin-bottom:13px">
+    <button type="button" id="openPickerBox" class="selector-trigger">
+      <div class="selector-top">
+        <div class="selector-title">📖 2. Pilih Bacaan / Surat &amp; Suara Qori</div>
+        <span class="pill">Buka Pilihan ▾</span>
+      </div>
+      <div id="pickerSummaryText" class="selector-summary">
+        Belum ada bacaan dipilih. Tekan kotak ini untuk memilih surat, ayat, suara pembaca (A–F), dan urutan penyambungan.
+      </div>
+      <div id="pickerMiniTags" class="seg-mini-list"></div>
+    </button>
+  </section>
+
+  <!-- 3. AREA HASIL VIDEO DI BAWAH KOTAK PILIHAN -->
+  <section class="card accent-red" id="hasilVideoSection">
+    <div class="heading">
+      <span>3. Hasil Video</span>
+      <span id="audioDurationBadge" class="pill ok">Durasi: 00:00</span>
+    </div>
+    <p class="subhint">Video menggabungkan gambar utama + rangkaian audio ngaji dengan teks Arab otomatis (<code style="color:#ffd56b">dir="rtl"</code>) &amp; terjemahan sinkron.</p>
+
+    <label class="label" style="margin-top:2px">Rasio Video</label>
+    <div class="chips" id="ratioChips" style="margin-top:0;margin-bottom:10px">
+      <button type="button" class="chip active" data-ratio="9:16">9:16 Shorts/Reels</button>
+      <button type="button" class="chip" data-ratio="16:9">16:9 YouTube</button>
+      <button type="button" class="chip" data-ratio="1:1">1:1 Feed</button>
+    </div>
+
+    <div class="stage-frame">
+      <canvas id="ngajiCanvas" width="720" height="1280"></canvas>
+    </div>
+
+    <div class="transport">
+      <button type="button" id="playPreviewBtn" class="btn primary sm" style="flex:0 0 auto">▶ Putar Pratinjau</button>
+      <button type="button" id="stopPreviewBtn" class="btn sm" style="flex:0 0 auto">⏹ Stop</button>
+      <input type="range" id="timelineRange" min="0" max="1000" value="0">
+      <span id="timecodeLabel" class="timecode">00:00 / 00:00</span>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="rebuildAudioBtn" class="btn">🔄 Muat Ulang Audio &amp; Ayat</button>
+      <button type="button" id="exportMp4Btn" class="btn primary">🎬 Ekspor &amp; Unduh MP4</button>
+    </div>
+    <button type="button" id="cancelExportBtn" class="btn danger full hidden" style="margin-top:8px">✕ Batalkan Ekspor Video</button>
+
+    <div id="exportProgressWrap" class="hidden">
+      <div class="progressbar"><div id="exportProgressBar"></div></div>
+    </div>
+
+    <div id="videoStatusBox" class="status-box">Siap menyusun bacaan. Tekan kotak "Pilih Bacaan / Surat" di atas atau langsung tekan Putar Pratinjau.</div>
+
+    <div id="finalResultWrap" class="result-video-wrap hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <strong style="color:#72e8a5;font-size:13px">✓ Video Konten Ngaji Selesai!</strong>
+        <span id="exportFormatPill" class="pill ok">MP4</span>
+      </div>
+      <div id="exportFallbackNote" class="subhint" style="margin:4px 0 0"></div>
+      <video id="finalResultVideo" controls playsinline></video>
+      <a id="downloadVideoAnchor" class="btn primary full" style="margin-top:10px" download="konten-ngaji.mp4">⬇ Unduh / Simpan Video</a>
+    </div>
+
+    <!-- Daftar Teks Arab RTL & Terjemahan Sinkron -->
+    <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <strong style="font-size:13px">Teks Arab Otomatis (RTL) &amp; Terjemahan Sinkron</strong>
+        <span id="ayahCountPill" class="pill gold">0 Ayat</span>
+      </div>
+      <div id="syncedAyahList" class="ayah-list">
+        <div class="subhint">Ayat &amp; terjemahan otomatis akan muncul di sini setelah bacaan dimuat.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL / DRAWER PILIHAN BACAAN & SUARA PEMBACA -->
+<div id="pickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <div style="font-weight:800;font-size:16px;font-family:'Space Grotesk',sans-serif">Pilih Bacaan, Surat &amp; Suara Qori</div>
+        <div style="font-size:11px;color:var(--muted)">Sambungkan berbagai surat, ayat &amp; qori berbeda dengan jeda teratur</div>
+      </div>
+      <button type="button" id="closePickerModalBtn" class="icon-btn" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="label" style="margin-top:0">Paket Cepat Bacaan Tematik</div>
+      <div class="chips" id="paketChips">
+        <button type="button" class="chip" data-paket="tenang">🌿 Penenang Jiwa (Al-Fatihah + Al-Insyirah)</button>
+        <button type="button" class="chip" data-paket="rezeki">💎 Penambah Rezeki (Al-Waqi'ah 1–7)</button>
+        <button type="button" class="chip" data-paket="susah">🛡️ Penghilang Susah (Ayat Kursi + Al-Baqarah 286)</button>
+        <button type="button" class="chip" data-paket="lindung">🌙 Perlindungan (3 Qul)</button>
+      </div>
+
+      <label class="label" for="surahSelect">Pilih Surat Al-Qur'an (1–114)</label>
+      <input id="surahSearchInput" type="text" placeholder="Cari nama surat (misal: Al-Mulk, Ar-Rahman, Yasin, Al-Fatihah)..." style="margin-bottom:7px">
+      <select id="surahSelect"></select>
+
+      <div class="row" style="margin-top:8px">
+        <div>
+          <label class="label" for="ayatFromInput" style="margin-top:0">Dari Ayat</label>
+          <input id="ayatFromInput" type="number" min="1" value="1">
+        </div>
+        <div>
+          <label class="label" for="ayatToInput" style="margin-top:0">Sampai Ayat</label>
+          <input id="ayatToInput" type="number" min="1" value="7">
+        </div>
+        <div>
+          <label class="label" for="segGapInput" style="margin-top:0">Jeda Akhir (dtk)</label>
+          <input id="segGapInput" type="number" min="0" max="15" step="0.5" value="1.0">
+        </div>
+      </div>
+
+      <div class="label">Pilih Suara / Pembaca (Qori A–F)</div>
+      <div class="reciter-grid" id="reciterGrid"></div>
+
+      <div class="row" style="margin-top:10px">
+        <button type="button" id="auditionReciterBtn" class="btn gold sm">▶ Uji Suara Qori</button>
+        <button type="button" id="addSegmentBtn" class="btn primary sm">+ Tambah ke Rangkaian</button>
+      </div>
+
+      <div style="margin-top:10px">
+        <input id="customAudioFileInput" type="file" accept="audio/*" class="hidden">
+        <button type="button" id="addCustomAudioBtn" class="btn sm full">🎵 + Tambah Audio Sendiri (MP3 / WAV / Rekaman)</button>
+      </div>
+
+      <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="label" style="margin:0">Urutan Penyambungan Audio</span>
+          <span id="queueCountBadge" class="pill">0 Segmen</span>
+        </div>
+        <div id="segmentQueueList"></div>
+      </div>
+
+      <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+        <div class="label" style="margin-top:0">Pengaturan Jeda &amp; Teks Arab Otomatis (RTL)</div>
+        <div class="row">
+          <div>
+            <label class="label" for="ayahGapSelect" style="margin-top:0">Jeda Antar Ayat</label>
+            <select id="ayahGapSelect">
+              <option value="0">Tanpa jeda (0 dtk)</option>
+              <option value="0.5">0.5 detik</option>
+              <option value="0.8" selected>0.8 detik (Alami)</option>
+              <option value="1.5">1.5 detik</option>
+              <option value="2.5">2.5 detik</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="arabicFontSelect" style="margin-top:0">Font Arab (RTL)</label>
+            <select id="arabicFontSelect">
+              <option value="Amiri" selected>Amiri (Klasik Mushaf)</option>
+              <option value="Noto Naskh Arabic">Noto Naskh Arabic (Rapi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips" style="margin-top:10px">
+          <button type="button" id="toggleArabicBtn" class="chip active">✓ Teks Arab RTL</button>
+          <button type="button" id="toggleTranslationBtn" class="chip active">✓ Terjemahan Indonesia</button>
+          <button type="button" id="toggleVisualizerBtn" class="chip active">✓ Gelombang Audio</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-foot">
+      <button type="button" id="applySelectionBtn" class="btn primary full">✓ Terapkan &amp; Susun Audio Video</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const $ = (id) => document.getElementById(id);
+
+const SURAHS = [
+  [1,"Al-Fatihah","الفاتحة",7,"Pembukaan"],[2,"Al-Baqarah","البقرة",286,"Sapi Betina"],[3,"Ali 'Imran","آل عمران",200,"Keluarga Imran"],
+  [4,"An-Nisa'","النساء",176,"Wanita"],[5,"Al-Ma'idah","المائدة",120,"Hidangan"],[6,"Al-An'am","الأنعام",165,"Binatang Ternak"],
+  [7,"Al-A'raf","الأعراف",206,"Tempat Tertinggi"],[8,"Al-Anfal","الأنفال",75,"Rampasan Perang"],[9,"At-Taubah","التوبة",129,"Pengampunan"],
+  [10,"Yunus","يونس",109,"Nabi Yunus"],[11,"Hud","هود",123,"Nabi Hud"],[12,"Yusuf","يوسف",111,"Nabi Yusuf"],
+  [13,"Ar-Ra'd","الرعد",43,"Guruh"],[14,"Ibrahim","إبراهيم",52,"Nabi Ibrahim"],[15,"Al-Hijr","الحجر",99,"Al-Hijr"],
+  [16,"An-Nahl","النحل",128,"Lebah"],[17,"Al-Isra'","الإسراء",111,"Perjalanan Malam"],[18,"Al-Kahf","الكهف",110,"Gua"],
+  [19,"Maryam","مريم",98,"Maryam"],[20,"Taha","طه",135,"Taha"],[21,"Al-Anbiya'","الأنبياء",112,"Para Nabi"],
+  [22,"Al-Hajj","الحج",78,"Haji"],[23,"Al-Mu'minun","المؤمنون",118,"Orang-Orang Mukmin"],[24,"An-Nur","النور",64,"Cahaya"],
+  [25,"Al-Furqan","الفرقان",77,"Pembeda"],[26,"Asy-Syu'ara'","الشعراء",227,"Para Penyair"],[27,"An-Naml","النمل",93,"Semut"],
+  [28,"Al-Qasas","القصص",88,"Kisah-Kisah"],[29,"Al-Ankabut","العنكبوت",69,"Laba-Laba"],[30,"Ar-Rum","الروم",60,"Bangsa Romawi"],
+  [31,"Luqman","لقمان",34,"Luqman"],[32,"As-Sajdah","السجدة",30,"Sajdah"],[33,"Al-Ahzab","الأحزاب",73,"Golongan Bersekutu"],
+  [34,"Saba'","سبأ",54,"Kaum Saba'"],[35,"Fatir","فاطر",45,"Pencipta"],[36,"Yasin","يس",83,"Yasin"],
+  [37,"As-Saffat","الصافات",182,"Barisan-Barisan"],[38,"Sad","ص",88,"Sad"],[39,"Az-Zumar","الزمر",75,"Rombongan"],
+  [40,"Ghafir","غافر",85,"Yang Mengampuni"],[41,"Fussilat","فصلت",54,"Yang Dijelaskan"],[42,"Asy-Syura","الشورى",53,"Musyawarah"],
+  [43,"Az-Zukhruf","الزخرف",89,"Perhiasan"],[44,"Ad-Dukhan","الدخان",59,"Kabut"],[45,"Al-Jasiyah","الجاثية",37,"Yang Berlutut"],
+  [46,"Al-Ahqaf","الأحقاف",35,"Bukit Pasir"],[47,"Muhammad","محمد",38,"Nabi Muhammad"],[48,"Al-Fath","الفتح",29,"Kemenangan"],
+  [49,"Al-Hujurat","الحجرات",18,"Kamar-Kamar"],[50,"Qaf","ق",45,"Qaf"],[51,"Az-Zariyat","الذاريات",60,"Angin yang Menerbangkan"],
+  [52,"At-Tur","الطور",49,"Bukit Tur"],[53,"An-Najm","النجم",62,"Bintang"],[54,"Al-Qamar","القمر",55,"Bulan"],
+  [55,"Ar-Rahman","الرحمن",78,"Yang Maha Pemurah"],[56,"Al-Waqi'ah","الواقعة",96,"Hari Kiamat"],[57,"Al-Hadid","الحديد",29,"Besi"],
+  [58,"Al-Mujadalah","المجادلة",22,"Wanita yang Mengajukan Gugatan"],[59,"Al-Hasyr","الحشر",24,"Pengusiran"],[60,"Al-Mumtahanah","الممتحنة",13,"Wanita yang Diuji"],
+  [61,"As-Saff","الصف",14,"Barisan"],[62,"Al-Jumu'ah","الجمعة",11,"Hari Jumat"],[63,"Al-Munafiqun","المنافقون",11,"Orang-Orang Munafik"],
+  [64,"At-Tagabun","التغابن",18,"Hari Ditampakkan Kesalahan"],[65,"At-Talaq","الطلاق",12,"Talak"],[66,"At-Tahrim","التحريم",12,"Mengharamkan"],
+  [67,"Al-Mulk","الملك",30,"Kerajaan"],[68,"Al-Qalam","القلم",52,"Pena"],[69,"Al-Haqqah","الحاقة",52,"Hari Kiamat"],
+  [70,"Al-Ma'arij","المعارج",44,"Tempat Naik"],[71,"Nuh","نوح",28,"Nabi Nuh"],[72,"Al-Jinn","الجن",28,"Jin"],
+  [73,"Al-Muzzammil","المزمل",20,"Orang yang Berselimut"],[74,"Al-Muddassir","المدثر",56,"Orang yang Berkemul"],[75,"Al-Qiyamah","القيامة",40,"Hari Kiamat"],
+  [76,"Al-Insan","الإنسان",31,"Manusia"],[77,"Al-Mursalat","المرسلات",50,"Malaikat yang Diutus"],[78,"An-Naba'","النبأ",40,"Berita Besar"],
+  [79,"An-Nazi'at","النازعات",46,"Malaikat yang Mencabut"],[80,"'Abasa","عبس",42,"Bermuka Masam"],[81,"At-Takwir","التكوير",29,"Menggulung"],
+  [82,"Al-Infitar","الإنفطار",19,"Terbelah"],[83,"Al-Mutaffifin","المطففين",36,"Orang-Orang yang Curang"],[84,"Al-Insyiqaq","الإنشقاق",25,"Terbelah"],
+  [85,"Al-Buruj","البروج",22,"Gugusan Bintang"],[86,"At-Tariq","الطارق",17,"Yang Datang di Malam Hari"],[87,"Al-A'la","الأعلى",19,"Yang Paling Tinggi"],
+  [88,"Al-Gasyiyah","الغاشية",26,"Hari Pembalasan"],[89,"Al-Fajr","الفجر",30,"Fajar"],[90,"Al-Balad","البلد",20,"Negeri"],
+  [91,"Asy-Syams","الشمس",15,"Matahari"],[92,"Al-Lail","الليل",21,"Malam"],[93,"Ad-Duha","الضحى",11,"Waktu Duha"],
+  [94,"Al-Insyirah","الشرح",8,"Melapangkan"],[95,"At-Tin","التين",8,"Buah Tin"],[96,"Al-Alaq","العلق",19,"Segumpal Darah"],
+  [97,"Al-Qadr","القدر",5,"Kemuliaan"],[98,"Al-Bayyinah","البينة",8,"Bukti Nyata"],[99,"Az-Zalzalah","الزلزلة",8,"Kegoncangan"],
+  [100,"Al-Adiyat","العاديات",11,"Kuda Perang yang Berlari Kencang"],[101,"Al-Qari'ah","القارعة",11,"Hari Kiamat"],[102,"At-Takasur","التكاثر",8,"Bermegah-Megahan"],
+  [103,"Al-Asr","العصر",3,"Masa"],[104,"Al-Humazah","الهمزة",9,"Pengumpat"],[105,"Al-Fil","الفيل",5,"Gajah"],
+  [106,"Quraisy","قريش",4,"Suku Quraisy"],[107,"Al-Ma'un","الماعون",7,"Barang Berguna"],[108,"Al-Kausar","الكوثر",3,"Nikmat Berlimpah"],
+  [109,"Al-Kafirun","الكافرون",6,"Orang-Orang Kafir"],[110,"An-Nasr","النصر",3,"Pertolongan"],[111,"Al-Lahab","المسد",5,"Gejolak Api"],
+  [112,"Al-Ikhlas","الإخلاص",4,"Ikhlas"],[113,"Al-Falaq","الفلق",5,"Waktu Subuh"],[114,"An-Nas","الناس",6,"Manusia"]
+];
+
+const RECITERS = [
+  { code: "A", id: "ar.alafasy", name: "Syekh Mishary Alafasy", style: "Suara A · Merdu & Jernih" },
+  { code: "B", id: "ar.abdulbasitmurattal", name: "Syekh Abdul Basit", style: "Suara B · Klasik Berwibawa" },
+  { code: "C", id: "ar.mahermuaiqly", name: "Syekh Maher Al Muaiqly", style: "Suara C · Lembut Menenangkan" },
+  { code: "D", id: "ar.minshawi", name: "Syekh Al-Minshawi", style: "Suara D · Syahdu & Khusyuk" },
+  { code: "E", id: "ar.shaatree", name: "Syekh Abu Bakr Al-Shatri", style: "Suara E · Emosional" },
+  { code: "F", id: "ar.husary", name: "Syekh Al-Husary", style: "Suara F · Pelan & Tartil" }
+];
+
+const BG_THEMES = [
+  { name: "Zamrud Merah Putih", c1: "#082916", c2: "#050706", glow: "rgba(34,197,94,0.34)", border: "#e11d2e" },
+  { name: "Malam Zamrud", c1: "#0a331c", c2: "#050706", glow: "rgba(22,163,74,0.38)", border: "#22c55e" },
+  { name: "Merah Marun Hitam", c1: "#30080e", c2: "#050706", glow: "rgba(225,29,46,0.35)", border: "#22c55e" },
+  { name: "Klasik Hitam Putih", c1: "#111a14", c2: "#050706", glow: "rgba(255,255,255,0.18)", border: "#ffffff" }
+];
+
+const state = {
+  uploadedImage: null,
+  bgThemeIdx: 0,
+  title: "Al-Qur'an Penenang Jiwa",
+  subtitle: "Murottal & Terjemahan · @kangbas.my.id",
+  ratio: "9:16",
+  selectedReciter: RECITERS[0],
+  ayahGapSec: 0.8,
+  arabicFont: "Amiri",
+  showArabic: true,
+  showTranslation: true,
+  showVisualizer: true,
+  segments: [
+    { id: "seg_1", type: "quran", surahNum: 94, fromAyah: 1, toAyah: 8, reciterCode: "A", reciterId: "ar.alafasy", reciterName: "Syekh Mishary Alafasy", gapAfterSec: 1.0 }
+  ],
+  timelineItems: [], // { label, surahName, ayahNum, reciterLabel, arabic, translation, startSec, endSec }
+  stitchedBuffer: null,
+  totalDurationSec: 0,
+  isPlaying: false,
+  playOffsetSec: 0,
+  playStartedAtCtx: 0,
+  audioCtx: null,
+  activeSource: null,
+  analyser: null,
+  rafId: 0,
+  isExporting: false,
+  cancelExportRequested: false,
+  activeRecorder: null
+};
+
+// ================= GLOBAL KEY & KREDIT SYNC =================
+function readGlobalKeyInfo() {
+  let pool = [];
+  let musicKeys = [];
+  try { pool = JSON.parse(localStorage.getItem('kangbas_kie_api_key_pool_v1') || '[]') || []; } catch {}
+  try { musicKeys = JSON.parse(localStorage.getItem('nk_direct_api_keys_v2') || '[]') || []; } catch {}
+  const activePool = pool.filter(Boolean);
+  const creditsArr = musicKeys.filter(x => x && x.status !== 'error' && typeof x.credits === 'number').map(x => x.credits);
+  const totalCred = creditsArr.length ? creditsArr.reduce((a,b) => a + Math.max(0, b), 0) : null;
+
+  $('globalCreditPill').textContent = totalCred !== null
+    ? `Kredit: ${Number.isInteger(totalCred) ? totalCred : totalCred.toFixed(1)}`
+    : (activePool.length ? `Kredit: Cek (${activePool.length})` : 'Kredit: 0');
+  $('globalKeyBanner').textContent = activePool.length
+    ? `${activePool.length} API Key global siap dipakai (AI Teks & Latar)`
+    : 'Mode Ngaji Gratis Aktif · Tambah API Key di Pengaturan Kunci Global untuk fitur AI';
+  return { pool: activePool, musicKeys };
+}
+
+function getKieBaseUrl() {
+  try {
+    const obj = JSON.parse(localStorage.getItem('nk_provider_base_urls_v1') || '{}');
+    return (obj.kie_ai || 'https://api.kie.ai').replace(/\/+$/, '');
+  } catch {
+    return 'https://api.kie.ai';
+  }
+}
+
+async function callKieChatWithRotation(promptText) {
+  const { pool } = readGlobalKeyInfo();
+  if (!pool.length) {
+    throw new Error('Belum ada API Key Kie.ai di Pengaturan Kunci Global.');
+  }
+  const base = getKieBaseUrl();
+  const sysPrompt = 'Kamu asisten kreator Islami. Balas singkat, menyentuh hati, bahasa Indonesia rapi.';
+  const extractReply = (j) => {
+    if (!j || typeof j !== 'object') return '';
+    if (typeof j.output_text === 'string' && j.output_text.trim()) return j.output_text.trim();
+    const outArr = Array.isArray(j.output) ? j.output : [];
+    for (const item of outArr) {
+      for (const c of (item?.content || [])) {
+        if (typeof c?.text === 'string' && c.text.trim()) return c.text.trim();
+      }
+    }
+    const ch = j?.choices?.[0]?.message?.content;
+    if (typeof ch === 'string' && ch.trim()) return ch.trim();
+    return '';
+  };
+
+  let lastErr = 'Gagal menghubungi Kie.ai';
+  for (const apiKey of pool) {
+    const attempts = [
+      {
+        url: `${base}/gemini-3-8-flash-openai/v1/chat/completions`,
+        body: {
+          model: 'gemini-3-8-flash-openai',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      },
+      {
+        url: `${base}/gemini-3-6-flash-openai/v1/chat/completions`,
+        body: {
+          model: 'gemini-3-6-flash-openai',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      },
+      {
+        url: `${base}/gemini-3-pro/v1/chat/completions`,
+        body: {
+          model: 'gemini-3-pro',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      },
+      {
+        url: `${base}/gpt-5-2/v1/chat/completions`,
+        body: {
+          model: 'gpt-5-2',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      },
+      {
+        url: `${base}/codex/v1/responses`,
+        body: { model: 'gpt-6-2-sol', input: `${sysPrompt}\n\n${promptText}`, stream: false }
+      },
+      {
+        url: `${base}/v1/chat/completions`,
+        body: {
+          model: 'gpt-4o-mini',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      },
+      {
+        url: `${base}/v1/chat/completions`,
+        body: {
+          model: 'gpt-4o',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      },
+      {
+        url: `${base}/v1/chat/completions`,
+        body: {
+          model: 'deepseek-chat',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      },
+      {
+        url: `${base}/v1/chat/completions`,
+        body: {
+          model: 'gemini-2.5-flash',
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: promptText }],
+          stream: false
+        }
+      }
+    ];
+    for (const att of attempts) {
+      try {
+        const res = await fetch(att.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+          body: JSON.stringify(att.body)
+        });
+        const j = await res.json().catch(() => ({}));
+        const apiCode = typeof j?.code === 'number' ? j.code : 200;
+        const reply = extractReply(j);
+        if (res.ok && apiCode === 200 && reply) {
+          setTimeout(readGlobalKeyInfo, 1800);
+          return reply;
+        }
+        const effectiveStatus = (apiCode !== 200 && apiCode !== 0) ? apiCode : res.status;
+        lastErr = j?.error?.message || j?.msg || j?.message || `HTTP ${effectiveStatus}`;
+        if ([401, 402, 403, 429].includes(effectiveStatus)) break;
+      } catch (e) {
+        lastErr = e.message || 'Jaringan error';
+      }
+    }
+  }
+  throw new Error(lastErr);
+}
+
+async function generateNgajiAiText(promptText) {
+  if (typeof window.KangbasNativeGemini === 'function') {
+    try {
+      const nativeTxt = await window.KangbasNativeGemini({ prompt: promptText, temperature: 0.4 });
+      if (nativeTxt && String(nativeTxt).trim()) return String(nativeTxt).trim();
+    } catch (_) {}
+  }
+  try {
+    return await callKieChatWithRotation(promptText);
+  } catch (kieErr) {
+    const gemKey = (localStorage.getItem('kangbas_gemini_api_key_v1') || '').trim();
+    if (gemKey) {
+      const isAq = gemKey.startsWith('AQ.');
+      const enc = encodeURIComponent(gemKey);
+      const eps = isAq
+        ? [
+            `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${enc}`,
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${enc}`
+          ]
+        : [
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${enc}`,
+            `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${enc}`
+          ];
+      let gemErrMsg = '';
+      for (const ep of eps) {
+        const gRes = await fetch(ep, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const gj = await gRes.json().catch(() => ({}));
+        const txt = gj?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+        if (gRes.ok && txt) return txt;
+        gemErrMsg = gj?.error?.message || `Gemini HTTP ${gRes.status}`;
+      }
+      if (gemErrMsg) throw new Error(`${gemErrMsg} | ${kieErr?.message || ''}`.trim());
+    }
+    throw kieErr;
+  }
+}
+
+// ================= PROXY HELPER (NO CORS ISSUE FOR QURAN AUDIO/JSON) =================
+function proxiedUrl(url) {
+  if (location.hostname === 'appassets.androidplatform.net') {
+    return `${location.origin}/quran-proxy?url=${encodeURIComponent(url)}`;
+  }
+  return url;
+}
+
+function formatTime(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function setStatus(msg, kind = '') {
+  const box = $('videoStatusBox');
+  box.textContent = msg;
+  box.className = 'status-box' + (kind ? ` ${kind}` : '');
+}
+
+// ================= 1. IMAGE UPLOAD / PASTE / AI =================
+function loadImageFromBlobOrFile(fileOrBlob) {
+  if (!fileOrBlob) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      state.uploadedImage = img;
+      $('mainImgPreview').src = reader.result;
+      $('mainImgPreview').classList.remove('hidden');
+      $('imgEmptyHint').classList.add('hidden');
+      $('bgStatusNote').textContent = `✓ Gambar dimuat (${img.width}×${img.height}). Durasi video otomatis mengikuti audio.`;
+      drawVideoFrame(getCurrentPreviewTime());
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(fileOrBlob);
+}
+
+$('uploadImageBtn').onclick = () => $('imageFileInput').click();
+$('imageFileInput').onchange = (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (f) loadImageFromBlobOrFile(f);
+};
+
+document.addEventListener('paste', (e) => {
+  const items = e.clipboardData && e.clipboardData.items;
+  if (!items) return;
+  for (const it of items) {
+    if (it.type && it.type.startsWith('image/')) {
+      const f = it.getAsFile();
+      if (f) { loadImageFromBlobOrFile(f); break; }
+    }
+  }
+});
+
+$('pasteImageBtn').onclick = async () => {
+  try {
+    if (navigator.clipboard && navigator.clipboard.read) {
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const imgType = item.types.find(t => t.startsWith('image/'));
+        if (imgType) {
+          const blob = await item.getType(imgType);
+          loadImageFromBlobOrFile(blob);
+          return;
+        }
+      }
+    }
+    $('bgStatusNote').textContent = 'Tempel gambar dengan menekan tahan lalu Paste di area kotak, atau pakai tombol Upload Gambar.';
+  } catch {
+    $('bgStatusNote').textContent = 'Clipboard browser dibatasi; silakan tekan tombol Upload Gambar dari galeri.';
+  }
+};
+
+$('presetBgCycleBtn').onclick = () => {
+  state.uploadedImage = null;
+  $('mainImgPreview').classList.add('hidden');
+  $('imgEmptyHint').classList.remove('hidden');
+  state.bgThemeIdx = (state.bgThemeIdx + 1) % BG_THEMES.length;
+  $('bgStatusNote').textContent = `Menggunakan latar gradien: ${BG_THEMES[state.bgThemeIdx].name}`;
+  drawVideoFrame(getCurrentPreviewTime());
+};
+
+$('aiTitleBtn').onclick = async () => {
+  const btn = $('aiTitleBtn');
+  btn.disabled = true;
+  btn.textContent = '…';
+  try {
+    const segDesc = state.segments.map(s => s.type === 'quran' ? `QS ${SURAHS[s.surahNum - 1][1]}` : s.label).join(', ');
+    const reply = await generateNgajiAiText(
+      `Buat 1 judul video ngaji singkat maksimal 6 kata yang menyentuh hati untuk bacaan: ${segDesc || 'Al-Quran'}. Hanya tulis judulnya saja tanpa tanda kutip.`
+    );
+    const clean = reply.replace(/^["']|["']$/g, '').split('\n')[0].trim();
+    if (clean) {
+      $('videoTitleInput').value = clean;
+      state.title = clean;
+      drawVideoFrame(getCurrentPreviewTime());
+      $('bgStatusNote').textContent = `✓ Judul AI diterapkan: "${clean}"`;
+    }
+  } catch (e) {
+    $('bgStatusNote').textContent = `Info AI: ${e.message}. Anda tetap bisa memilih preset judul atau mengetik manual.`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ Ide AI';
+  }
+};
+
+$('aiImageBgBtn').onclick = async () => {
+  const btn = $('aiImageBgBtn');
+  btn.disabled = true;
+  btn.textContent = 'Membuat...';
+  $('bgStatusNote').textContent = 'Menghasilkan konsep latar Islami dengan AI Studio...';
+  try {
+    const colorPrompt = await generateNgajiAiText(
+      `Berdasarkan judul "${state.title}", beri 3 kode warna hex gelap-elegan bernuansa hijau zamrud, hitam, merah/putih dipisah koma untuk latar video ngaji (contoh: #0a3b20,#050706,#22c55e). Hanya kode hex saja.`
+    );
+    const hexes = colorPrompt.match(/#[0-9a-fA-F]{6}/g) || [];
+    const c1 = hexes[0] || '#0a3b20';
+    const c2 = hexes[1] || '#050706';
+    const border = hexes[2] || '#22c55e';
+    // Render crisp high-res Islamic geometric backdrop onto offscreen canvas and set as main image
+    const c = document.createElement('canvas');
+    c.width = 1080; c.height = 1920;
+    const cx = c.getContext('2d');
+    const g = cx.createLinearGradient(0, 0, 0, 1920);
+    g.addColorStop(0, c1);
+    g.addColorStop(1, c2);
+    cx.fillStyle = g;
+    cx.fillRect(0, 0, 1080, 1920);
+    const rg = cx.createRadialGradient(540, 420, 40, 540, 420, 620);
+    rg.addColorStop(0, 'rgba(34,197,94,0.24)');
+    rg.addColorStop(1, 'transparent');
+    cx.fillStyle = rg;
+    cx.fillRect(0, 0, 1080, 1920);
+    // Islamic subtle arch & stars
+    cx.strokeStyle = border;
+    cx.globalAlpha = 0.28;
+    cx.lineWidth = 4;
+    cx.strokeRect(54, 54, 972, 1812);
+    cx.beginPath();
+    cx.arc(540, 420, 210, Math.PI, 0);
+    cx.stroke();
+    cx.globalAlpha = 1;
+    const dataUrl = c.toDataURL('image/png');
+    const img = new Image();
+    img.onload = () => {
+      state.uploadedImage = img;
+      $('mainImgPreview').src = dataUrl;
+      $('mainImgPreview').classList.remove('hidden');
+      $('imgEmptyHint').classList.add('hidden');
+      $('bgStatusNote').textContent = '✓ Latar Islami AI berhasil dibuat & diterapkan (kredit global disinkronkan).';
+      drawVideoFrame(getCurrentPreviewTime());
+    };
+    img.src = dataUrl;
+  } catch (e) {
+    $('bgStatusNote').textContent = `Gagal pakai AI Kie.ai (${e.message}). Menggunakan preset latar bawaan.`;
+    $('presetBgCycleBtn').click();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ Latar Islami AI (Kie.ai)';
+  }
+};
+
+$('videoTitleInput').oninput = (e) => {
+  state.title = e.target.value;
+  drawVideoFrame(getCurrentPreviewTime());
+};
+$('videoSubInput').oninput = (e) => {
+  state.subtitle = e.target.value;
+  drawVideoFrame(getCurrentPreviewTime());
+};
+
+$('titlePresetChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    $('titlePresetChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    state.title = btn.dataset.title;
+    $('videoTitleInput').value = state.title;
+    drawVideoFrame(getCurrentPreviewTime());
+  };
+});
+
+// ================= 2. PICKER MODAL, SURAHS, RECITERS A-F, QUEUE =================
+function normalizeArabicSearchToken(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/['’`-]/g, '')
+    .replace(/aa+/g, 'a')
+    .replace(/ii+/g, 'i')
+    .replace(/uu+/g, 'u')
+    .replace(/oo+/g, 'o')
+    .replace(/dh|dz/g, 'd')
+    .replace(/th|ts/g, 't')
+    .replace(/kh|ch/g, 'k')
+    .replace(/sy|sh/g, 's')
+    .replace(/q/g, 'k')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function damerauDist(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n;
+  if (!n) return m;
+  const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      let val = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        val = Math.min(val, dp[i - 2][j - 2] + c);
+      }
+      dp[i][j] = val;
+    }
+  }
+  return dp[m][n];
+}
+
+function scoreSurahMatch(s, rawFilter) {
+  const rawLow = rawFilter.trim().toLowerCase();
+  if (!rawLow) return 100;
+  if (String(s[0]) === rawLow) return 1000;
+  const hayRaw = `${s[1]} ${s[4]}`.toLowerCase();
+  if (hayRaw.includes(rawLow)) return 900;
+
+  const normQ = normalizeArabicSearchToken(rawLow).replace(/^al\s*|^ar\s*|^as\s*|^at\s*|^an\s*|^az\s*/, '');
+  const hayNorm = normalizeArabicSearchToken(hayRaw);
+  const nameBare = normalizeArabicSearchToken(s[1]).replace(/^al\s*|^ar\s*|^as\s*|^at\s*|^an\s*|^az\s*/, '');
+
+  if (hayNorm.includes(normQ) || nameBare.includes(normQ)) return 800;
+
+  const qCompact = normQ.replace(/\s+/g, '');
+  const nCompact = nameBare.replace(/\s+/g, '');
+  if (qCompact.length >= 3) {
+    const maxDist = qCompact.length >= 6 ? 2 : 1;
+    const d = damerauDist(qCompact, nCompact);
+    if (d <= maxDist) return 600 - d * 80;
+    const words = hayNorm.split(' ');
+    for (const w of words) {
+      const dw = damerauDist(qCompact, w);
+      if (dw <= maxDist) return 500 - dw * 80;
+    }
+  }
+  return 0;
+}
+
+function populateSurahDropdown(filter = '') {
+  const q = filter.trim();
+  const sel = $('surahSelect');
+  const prev = Number(sel.value) || 94;
+  sel.innerHTML = '';
+  SURAHS
+    .map(s => ({ s, score: scoreSurahMatch(s, q) }))
+    .filter(item => item.score > 0)
+    .sort((a, b) => q ? (b.score - a.score) : (a.s[0] - b.s[0]))
+    .forEach(({ s }) => {
+      const opt = document.createElement('option');
+      opt.value = s[0];
+      opt.textContent = `${s[0]}. ${s[1]} — ${s[2]} (${s[3]} ayat · ${s[4]})`;
+      sel.appendChild(opt);
+    });
+  if ([...sel.options].some(o => Number(o.value) === prev)) sel.value = prev;
+  updateAyatBounds();
+}
+
+function updateAyatBounds() {
+  const num = Number($('surahSelect').value) || 1;
+  const surah = SURAHS[num - 1];
+  const maxAyat = surah ? surah[3] : 7;
+  $('ayatFromInput').max = maxAyat;
+  $('ayatToInput').max = maxAyat;
+  if (Number($('ayatFromInput').value) > maxAyat) $('ayatFromInput').value = 1;
+  $('ayatToInput').value = Math.min(maxAyat, Number($('ayatToInput').value) || Math.min(7, maxAyat));
+}
+
+$('surahSearchInput').oninput = (e) => populateSurahDropdown(e.target.value);
+$('surahSelect').onchange = () => {
+  const num = Number($('surahSelect').value) || 1;
+  const maxAyat = SURAHS[num - 1]?.[3] || 7;
+  $('ayatFromInput').value = 1;
+  $('ayatToInput').value = Math.min(7, maxAyat);
+  updateAyatBounds();
+};
+
+function renderReciters() {
+  const grid = $('reciterGrid');
+  grid.innerHTML = '';
+  RECITERS.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'reciter-btn' + (state.selectedReciter.id === r.id ? ' active' : '');
+    b.innerHTML = `<span class="reciter-code">Pembaca ${r.code}</span><span class="reciter-name">${r.name}</span><span class="reciter-style">${r.style.replace(`Suara ${r.code} · `, '')}</span>`;
+    b.onclick = () => {
+      state.selectedReciter = r;
+      renderReciters();
+    };
+    grid.appendChild(b);
+  });
+}
+
+function renderSegmentQueue() {
+  const box = $('segmentQueueList');
+  $('queueCountBadge').textContent = `${state.segments.length} Segmen`;
+  if (!state.segments.length) {
+    box.innerHTML = '<div class="subhint">Belum ada segmen. Pilih surat &amp; suara di atas lalu tekan "+ Tambah ke Rangkaian".</div>';
+    return;
+  }
+  box.innerHTML = '';
+  state.segments.forEach((seg, idx) => {
+    const row = document.createElement('div');
+    row.className = 'queue-row';
+    const title = seg.type === 'custom'
+      ? `🎵 ${seg.label}`
+      : `${idx + 1}. QS. ${SURAHS[seg.surahNum - 1][1]} (Ayat ${seg.fromAyah}–${seg.toAyah})`;
+    const sub = seg.type === 'custom'
+      ? `Audio Kustom (${seg.durationHint || 'otomatis'})`
+      : `Suara ${seg.reciterCode} · ${seg.reciterName}`;
+
+    row.innerHTML = `
+      <div class="queue-row-top">
+        <div style="min-width:0">
+          <div style="font-weight:800;font-size:13px;color:#fff">${title}</div>
+          <div style="font-size:11.5px;color:var(--gold)">${sub}</div>
+        </div>
+        <div class="queue-actions">
+          <button type="button" class="icon-btn" data-act="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="icon-btn" data-act="down" ${idx === state.segments.length - 1 ? 'disabled' : ''}>↓</button>
+          <button type="button" class="icon-btn del" data-act="del">🗑</button>
+        </div>
+      </div>
+      <div class="row" style="gap:8px">
+        <span style="font-size:11px;color:var(--muted);flex:0 0 auto">Jeda setelah segmen (detik):</span>
+        <input type="number" min="0" max="15" step="0.5" value="${seg.gapAfterSec ?? 1.0}" style="max-width:92px;padding:6px 9px;font-size:12px" data-act="gap">
+      </div>
+    `;
+    row.querySelector('[data-act="up"]').onclick = () => {
+      if (idx > 0) {
+        [state.segments[idx - 1], state.segments[idx]] = [state.segments[idx], state.segments[idx - 1]];
+        renderSegmentQueue();
+        updatePickerTriggerSummary();
+      }
+    };
+    row.querySelector('[data-act="down"]').onclick = () => {
+      if (idx < state.segments.length - 1) {
+        [state.segments[idx + 1], state.segments[idx]] = [state.segments[idx], state.segments[idx + 1]];
+        renderSegmentQueue();
+        updatePickerTriggerSummary();
+      }
+    };
+    row.querySelector('[data-act="del"]').onclick = () => {
+      state.segments.splice(idx, 1);
+      renderSegmentQueue();
+      updatePickerTriggerSummary();
+    };
+    row.querySelector('[data-act="gap"]').onchange = (e) => {
+      seg.gapAfterSec = Math.max(0, Math.min(15, Number(e.target.value) || 0));
+    };
+    box.appendChild(row);
+  });
+}
+
+function updatePickerTriggerSummary() {
+  const mini = $('pickerMiniTags');
+  mini.innerHTML = '';
+  if (!state.segments.length) {
+    $('pickerSummaryText').textContent = 'Belum ada bacaan dipilih. Tekan kotak ini untuk memilih surat, ayat & suara qori.';
+    return;
+  }
+  const totalAyatEst = state.segments.reduce((acc, s) => acc + (s.type === 'custom' ? 1 : (s.toAyah - s.fromAyah + 1)), 0);
+  $('pickerSummaryText').textContent = `${state.segments.length} segmen tersambung · ${totalAyatEst} bagian · Jeda ayat ${state.ayahGapSec} dtk · Font ${state.arabicFont} (RTL)`;
+  state.segments.forEach((s, i) => {
+    const tag = document.createElement('span');
+    tag.className = 'seg-mini-tag';
+    tag.textContent = s.type === 'custom'
+      ? `${i + 1}. ${s.label}`
+      : `${i + 1}. ${SURAHS[s.surahNum - 1][1]} ${s.fromAyah}-${s.toAyah} (Qori ${s.reciterCode})`;
+    mini.appendChild(tag);
+  });
+}
+
+$('openPickerBox').onclick = () => {
+  renderSegmentQueue();
+  $('pickerModal').classList.remove('hidden');
+};
+$('closePickerModalBtn').onclick = () => $('pickerModal').classList.add('hidden');
+
+$('addSegmentBtn').onclick = () => {
+  const sNum = Number($('surahSelect').value) || 1;
+  const maxA = SURAHS[sNum - 1][3];
+  const from = Math.max(1, Math.min(maxA, Number($('ayatFromInput').value) || 1));
+  const to = Math.max(from, Math.min(maxA, Number($('ayatToInput').value) || from));
+  const gap = Math.max(0, Math.min(15, Number($('segGapInput').value) || 0));
+  state.segments.push({
+    id: 'seg_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    type: 'quran',
+    surahNum: sNum,
+    fromAyah: from,
+    toAyah: to,
+    reciterCode: state.selectedReciter.code,
+    reciterId: state.selectedReciter.id,
+    reciterName: state.selectedReciter.name,
+    gapAfterSec: gap
+  });
+  renderSegmentQueue();
+  updatePickerTriggerSummary();
+};
+
+$('paketChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    const p = btn.dataset.paket;
+    const rA = RECITERS[0], rC = RECITERS[2], rD = RECITERS[3];
+    if (p === 'tenang') {
+      state.segments = [
+        { id: 'pk1', type:'quran', surahNum:1, fromAyah:1, toAyah:7, reciterCode:rA.code, reciterId:rA.id, reciterName:rA.name, gapAfterSec:1.2 },
+        { id: 'pk2', type:'quran', surahNum:94, fromAyah:1, toAyah:8, reciterCode:rC.code, reciterId:rC.id, reciterName:rC.name, gapAfterSec:1.0 }
+      ];
+      state.title = "Al-Qur'an Penenang Jiwa";
+    } else if (p === 'rezeki') {
+      state.segments = [
+        { id: 'pk3', type:'quran', surahNum:56, fromAyah:1, toAyah:7, reciterCode:rA.code, reciterId:rA.id, reciterName:rA.name, gapAfterSec:1.0 }
+      ];
+      state.title = "Penambah Rezeki";
+    } else if (p === 'susah') {
+      state.segments = [
+        { id: 'pk4', type:'quran', surahNum:2, fromAyah:255, toAyah:255, reciterCode:rC.code, reciterId:rC.id, reciterName:rC.name, gapAfterSec:1.5 },
+        { id: 'pk5', type:'quran', surahNum:2, fromAyah:286, toAyah:286, reciterCode:rD.code, reciterId:rD.id, reciterName:rD.name, gapAfterSec:1.0 }
+      ];
+      state.title = "Penghilang Susah";
+    } else if (p === 'lindung') {
+      state.segments = [
+        { id: 'pk6', type:'quran', surahNum:112, fromAyah:1, toAyah:4, reciterCode:rA.code, reciterId:rA.id, reciterName:rA.name, gapAfterSec:1.0 },
+        { id: 'pk7', type:'quran', surahNum:113, fromAyah:1, toAyah:5, reciterCode:rC.code, reciterId:rC.id, reciterName:rC.name, gapAfterSec:1.0 },
+        { id: 'pk8', type:'quran', surahNum:114, fromAyah:1, toAyah:6, reciterCode:rD.code, reciterId:rD.id, reciterName:rD.name, gapAfterSec:1.0 }
+      ];
+      state.title = "Doa Perlindungan Diri";
+    }
+    $('videoTitleInput').value = state.title;
+    renderSegmentQueue();
+    updatePickerTriggerSummary();
+  };
+});
+
+let auditionAudio = null;
+const EQURAN_RECITER_CODE = {
+  'ar.alafasy': '05',
+  'ar.abdulbasitmurattal': '01',
+  'ar.mahermuaiqly': '06',
+  'ar.minshawi': '03',
+  'ar.shaatree': '04',
+  'ar.husary': '02'
+};
+
+$('auditionReciterBtn').onclick = async () => {
+  const btn = $('auditionReciterBtn');
+  btn.disabled = true;
+  btn.textContent = 'Memuat contoh...';
+  try {
+    if (auditionAudio) { auditionAudio.pause(); auditionAudio = null; }
+    const sNum = Number($('surahSelect').value) || 1;
+    const from = Math.max(1, Number($('ayatFromInput').value) || 1);
+    let audioRemote = '';
+    try {
+      const metaUrl = proxiedUrl(`https://api.alquran.cloud/v1/ayah/${sNum}:${from}/${state.selectedReciter.id}`);
+      const res = await fetch(metaUrl);
+      const j = await res.json().catch(() => ({}));
+      audioRemote = j?.data?.audio || '';
+    } catch (_) {}
+
+    if (!audioRemote) {
+      const eqRes = await fetch(proxiedUrl(`https://equran.id/api/v2/surat/${sNum}`));
+      const eqJson = await eqRes.json().catch(() => ({}));
+      const code = EQURAN_RECITER_CODE[state.selectedReciter.id] || '05';
+      const ayObj = (eqJson?.data?.ayat || [])[from - 1];
+      audioRemote = ayObj?.audio?.[code] || ayObj?.audio?.['05'] || '';
+    }
+
+    if (!audioRemote) throw new Error('Audio contoh tidak ditemukan');
+    const aRes = await fetch(proxiedUrl(audioRemote));
+    const blob = await aRes.blob();
+    auditionAudio = new Audio(URL.createObjectURL(blob));
+    await auditionAudio.play().catch(() => {});
+  } catch (e) {
+    alert(`Gagal uji suara: ${e.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '▶ Uji Suara Qori';
+  }
+};
+
+$('addCustomAudioBtn').onclick = () => $('customAudioFileInput').click();
+$('customAudioFileInput').onchange = async (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    const arrBuf = await f.arrayBuffer();
+    const ctx = ensureAudioCtx();
+    const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+    state.segments.push({
+      id: 'cust_' + Date.now(),
+      type: 'custom',
+      label: f.name.replace(/\.[^.]+$/, ''),
+      audioBuffer: decoded,
+      durationHint: formatTime(decoded.duration),
+      arabicText: '',
+      translationText: f.name,
+      gapAfterSec: 0.8
+    });
+    renderSegmentQueue();
+    updatePickerTriggerSummary();
+  } catch {
+    alert('Format audio tidak dapat didekode browser.');
+  }
+};
+
+$('ayahGapSelect').onchange = (e) => { state.ayahGapSec = Number(e.target.value) || 0; updatePickerTriggerSummary(); };
+$('arabicFontSelect').onchange = (e) => {
+  state.arabicFont = e.target.value;
+  document.querySelectorAll('.arabic-rtl').forEach(el => {
+    el.style.fontFamily = `"${state.arabicFont}","Noto Naskh Arabic",serif`;
+  });
+  updatePickerTriggerSummary();
+  drawVideoFrame(getCurrentPreviewTime());
+};
+$('toggleArabicBtn').onclick = () => {
+  state.showArabic = !state.showArabic;
+  $('toggleArabicBtn').classList.toggle('active', state.showArabic);
+  $('toggleArabicBtn').textContent = (state.showArabic ? '✓ ' : '') + 'Teks Arab RTL';
+  drawVideoFrame(getCurrentPreviewTime());
+};
+$('toggleTranslationBtn').onclick = () => {
+  state.showTranslation = !state.showTranslation;
+  $('toggleTranslationBtn').classList.toggle('active', state.showTranslation);
+  $('toggleTranslationBtn').textContent = (state.showTranslation ? '✓ ' : '') + 'Terjemahan Indonesia';
+  drawVideoFrame(getCurrentPreviewTime());
+};
+$('toggleVisualizerBtn').onclick = () => {
+  state.showVisualizer = !state.showVisualizer;
+  $('toggleVisualizerBtn').classList.toggle('active', state.showVisualizer);
+  $('toggleVisualizerBtn').textContent = (state.showVisualizer ? '✓ ' : '') + 'Gelombang Audio';
+  drawVideoFrame(getCurrentPreviewTime());
+};
+
+$('applySelectionBtn').onclick = async () => {
+  $('pickerModal').classList.add('hidden');
+  await buildStitchedRecitation();
+};
+
+// ================= 3. FETCH, STITCH AUDIO & SYNC ARABIC RTL + TRANSLATION =================
+function ensureAudioCtx() {
+  if (!state.audioCtx || state.audioCtx.state === 'closed') {
+    state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  return state.audioCtx;
+}
+
+const surahEditionCache = new Map();
+async function fetchSurahEditions(surahNum, reciterId) {
+  const cacheKey = `${surahNum}_${reciterId}`;
+  if (surahEditionCache.has(cacheKey)) return surahEditionCache.get(cacheKey);
+  try {
+    const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,id.indonesian,${reciterId}`;
+    const res = await fetch(proxiedUrl(url));
+    const j = await res.json().catch(() => ({}));
+    if (res.ok && Array.isArray(j.data) && j.data.length >= 3) {
+      surahEditionCache.set(cacheKey, j.data);
+      return j.data;
+    }
+  } catch (_) {}
+
+  // Fallback mirror: equran.id API v2
+  const eqRes = await fetch(proxiedUrl(`https://equran.id/api/v2/surat/${surahNum}`));
+  const eqJson = await eqRes.json().catch(() => ({}));
+  const ayat = eqJson?.data?.ayat;
+  if (eqRes.ok && Array.isArray(ayat) && ayat.length) {
+    const qCode = EQURAN_RECITER_CODE[reciterId] || '05';
+    const arEdition = { ayahs: ayat.map(a => ({ text: a.teksArab || '' })) };
+    const idEdition = { ayahs: ayat.map(a => ({ text: a.teksIndonesia || '' })) };
+    const audioEdition = { ayahs: ayat.map(a => ({ audio: a.audio?.[qCode] || a.audio?.['05'] || '' })) };
+    const bundle = [arEdition, idEdition, audioEdition];
+    surahEditionCache.set(cacheKey, bundle);
+    return bundle;
+  }
+  throw new Error(`Gagal memuat QS. ${SURAHS[surahNum - 1][1]} (Qori ${reciterId})`);
+}
+
+async function buildStitchedRecitation() {
+  if (!state.segments.length) {
+    setStatus('Pilih minimal 1 bacaan/surat di Kotak Pemilih Bacaan.', 'err');
+    return false;
+  }
+  stopPreview();
+  const ctx = ensureAudioCtx();
+  const sampleRate = ctx.sampleRate || 44100;
+  const parts = []; // { buffer, itemMeta, gapAfter }
+  setStatus('Mengunduh teks Arab (RTL), terjemahan & menyambung audio qori...');
+
+  try {
+    let segIdx = 0;
+    for (const seg of state.segments) {
+      segIdx++;
+      if (seg.type === 'custom' && seg.audioBuffer) {
+        parts.push({
+          buffer: seg.audioBuffer,
+          gapAfter: seg.gapAfterSec ?? 0.5,
+          meta: {
+            surahLabel: seg.label,
+            reciterLabel: 'Audio Kustom',
+            arabic: seg.arabicText || '',
+            translation: seg.translationText || seg.label
+          }
+        });
+        continue;
+      }
+
+      const surahInfo = SURAHS[seg.surahNum - 1];
+      setStatus(`Memuat segmen ${segIdx}/${state.segments.length}: QS. ${surahInfo[1]} (Suara ${seg.reciterCode})...`);
+      const [arEdition, idEdition, audioEdition] = await fetchSurahEditions(seg.surahNum, seg.reciterId);
+
+      const ayahsInRange = [];
+      for (let a = seg.fromAyah; a <= seg.toAyah; a++) {
+        const idx = a - 1;
+        const arObj = arEdition.ayahs[idx];
+        const idObj = idEdition.ayahs[idx];
+        const auObj = audioEdition.ayahs[idx];
+        if (!arObj || !auObj?.audio) continue;
+        ayahsInRange.push({
+          num: a,
+          arabic: arObj.text,
+          translation: idObj?.text || '',
+          audioUrl: auObj.audio
+        });
+      }
+
+      for (let i = 0; i < ayahsInRange.length; i++) {
+        const ay = ayahsInRange[i];
+        setStatus(`Mengunduh & menyambung QS. ${surahInfo[1]} ayat ${ay.num} (${i + 1}/${ayahsInRange.length})...`);
+        const audioRes = await fetch(proxiedUrl(ay.audioUrl));
+        if (!audioRes.ok) throw new Error(`Audio ayat ${ay.num} gagal diunduh (HTTP ${audioRes.status})`);
+        const arrBuf = await audioRes.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrBuf);
+        const isLastInSeg = i === ayahsInRange.length - 1;
+        parts.push({
+          buffer: decoded,
+          gapAfter: isLastInSeg ? (seg.gapAfterSec ?? 1.0) : state.ayahGapSec,
+          meta: {
+            surahLabel: `QS. ${surahInfo[1]} : ${ay.num}`,
+            reciterLabel: `Suara ${seg.reciterCode} · ${seg.reciterName}`,
+            arabic: ay.arabic,
+            translation: ay.translation
+          }
+        });
+      }
+    }
+
+    if (!parts.length) throw new Error('Tidak ada audio yang berhasil disusun.');
+
+    // Calculate total samples & assemble stereo stitched AudioBuffer
+    let totalSamples = 0;
+    const timeline = [];
+    parts.forEach(p => {
+      const startSec = totalSamples / sampleRate;
+      const durSamples = p.buffer.length;
+      const gapSamples = Math.round((p.gapAfter || 0) * sampleRate);
+      const endSec = (totalSamples + durSamples + gapSamples) / sampleRate;
+      timeline.push({ ...p.meta, startSec, endSec });
+      totalSamples += durSamples + gapSamples;
+    });
+
+    const stitched = ctx.createBuffer(2, Math.max(1, totalSamples), sampleRate);
+    const outL = stitched.getChannelData(0);
+    const outR = stitched.getChannelData(1);
+    let cursor = 0;
+    for (const p of parts) {
+      const ch0 = p.buffer.getChannelData(0);
+      const ch1 = p.buffer.numberOfChannels > 1 ? p.buffer.getChannelData(1) : ch0;
+      outL.set(ch0, cursor);
+      outR.set(ch1, cursor);
+      cursor += p.buffer.length + Math.round((p.gapAfter || 0) * sampleRate);
+    }
+
+    state.stitchedBuffer = stitched;
+    state.totalDurationSec = stitched.duration;
+    state.timelineItems = timeline;
+    state.playOffsetSec = 0;
+
+    $('audioDurationBadge').textContent = `Durasi: ${formatTime(state.totalDurationSec)}`;
+    $('timecodeLabel').textContent = `00:00 / ${formatTime(state.totalDurationSec)}`;
+    $('timelineRange').value = 0;
+    renderSyncedAyahList();
+    drawVideoFrame(0);
+    setStatus(`✓ Siap! ${timeline.length} ayat/segmen tersambung. Total durasi video & audio: ${formatTime(state.totalDurationSec)}.`, 'ok');
+    return true;
+  } catch (e) {
+    setStatus(`Gagal memuat audio: ${e.message}. Pastikan koneksi internet aktif lalu coba lagi.`, 'err');
+    return false;
+  }
+}
+
+function renderSyncedAyahList() {
+  const wrap = $('syncedAyahList');
+  $('ayahCountPill').textContent = `${state.timelineItems.length} Ayat`;
+  if (!state.timelineItems.length) {
+    wrap.innerHTML = '<div class="subhint">Belum ada ayat dimuat.</div>';
+    return;
+  }
+  wrap.innerHTML = '';
+  state.timelineItems.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'ayah-card';
+    card.id = `ayahCard_${idx}`;
+    card.innerHTML = `
+      <div class="ayah-meta">
+        <span>${item.surahLabel} · ${item.reciterLabel}</span>
+        <span>${formatTime(item.startSec)} – ${formatTime(item.endSec)}</span>
+      </div>
+      <p class="arabic-rtl" dir="rtl" lang="ar" style="font-family:'${state.arabicFont}','Noto Naskh Arabic',serif"></p>
+      <p class="ayah-trans"></p>
+    `;
+    card.querySelector('.arabic-rtl').textContent = item.arabic;
+    card.querySelector('.ayah-trans').textContent = item.translation;
+    card.onclick = () => seekToTime(item.startSec);
+    wrap.appendChild(card);
+  });
+}
+
+// ================= 4. CANVAS RENDERER WITH RTL ARABIC + KEN BURNS =================
+$('ratioChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    $('ratioChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    state.ratio = btn.dataset.ratio;
+    const c = $('ngajiCanvas');
+    if (state.ratio === '9:16') { c.width = 720; c.height = 1280; }
+    else if (state.ratio === '16:9') { c.width = 1280; c.height = 720; }
+    else { c.width = 1080; c.height = 1080; }
+    drawVideoFrame(getCurrentPreviewTime());
+  };
+});
+
+function wrapCanvasLines(ctx, text, maxWidth, isRtl = false) {
+  if (!text) return [];
+  const words = text.trim().split(/\s+/);
+  const lines = [];
+  let line = '';
+  for (const w of words) {
+    const test = line ? `${line} ${w}` : w;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = w;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function drawRoundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function getCurrentPreviewTime() {
+  if (state.isPlaying && state.audioCtx) {
+    return Math.min(state.totalDurationSec, state.playOffsetSec + (state.audioCtx.currentTime - state.playStartedAtCtx));
+  }
+  return state.playOffsetSec;
+}
+
+function drawVideoFrame(tSec, freqData = null) {
+  const canvas = $('ngajiCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const dur = Math.max(1, state.totalDurationSec || 1);
+  const progress = Math.min(1, Math.max(0, (tSec || 0) / dur));
+
+  // Background image with gentle Ken Burns zoom or Islamic gradient fallback
+  const theme = BG_THEMES[state.bgThemeIdx];
+  ctx.clearRect(0, 0, W, H);
+
+  if (state.uploadedImage) {
+    const img = state.uploadedImage;
+    const zoom = 1 + 0.08 * Math.sin(progress * Math.PI);
+    const scale = Math.max(W / img.width, H / img.height) * zoom;
+    const dw = img.width * scale, dh = img.height * scale;
+    const dx = (W - dw) / 2, dy = (H - dh) / 2;
+    ctx.drawImage(img, dx, dy, dw, dh);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, theme.c1);
+    g.addColorStop(1, theme.c2);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    const rg = ctx.createRadialGradient(W * 0.5, H * 0.25, 10, W * 0.5, H * 0.25, Math.max(W, H) * 0.65);
+    rg.addColorStop(0, theme.glow);
+    rg.addColorStop(1, 'transparent');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Cinematic dark scrim for crystal clear Arabic & translation legibility
+  const scrim = ctx.createLinearGradient(0, 0, 0, H);
+  scrim.addColorStop(0, 'rgba(7,7,10,0.72)');
+  scrim.addColorStop(0.35, 'rgba(7,7,10,0.45)');
+  scrim.addColorStop(0.75, 'rgba(7,7,10,0.78)');
+  scrim.addColorStop(1, 'rgba(7,7,10,0.92)');
+  ctx.fillStyle = scrim;
+  ctx.fillRect(0, 0, W, H);
+
+  // Elegant thin outer frame (Green + Red accent)
+  ctx.strokeStyle = 'rgba(34,197,94,0.72)';
+  ctx.lineWidth = Math.max(2, W * 0.003);
+  ctx.strokeRect(W * 0.035, H * 0.03, W * 0.93, H * 0.94);
+
+  const padX = W * 0.08;
+  const maxTextW = W - padX * 2;
+  const isLandscape = W > H;
+
+  // Top Title Pill & Motivational Headline
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.direction = 'ltr';
+  const badgeText = (state.title || "Al-Qur'an Penenang Jiwa").trim();
+  const titleFontSize = Math.round((isLandscape ? H : W) * 0.044);
+  ctx.font = `800 ${titleFontSize}px "Space Grotesk","Plus Jakarta Sans",sans-serif`;
+  ctx.fillStyle = '#ffffff';
+  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = 12;
+  const titleLines = wrapCanvasLines(ctx, badgeText, maxTextW).slice(0, 2);
+  let topY = H * (isLandscape ? 0.13 : 0.11);
+  titleLines.forEach(line => {
+    ctx.fillText(line, W / 2, topY);
+    topY += titleFontSize * 1.2;
+  });
+
+  // Red & Green accent divider
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#e11d2e';
+  drawRoundedRect(ctx, W / 2 - W * 0.08, topY - titleFontSize * 0.55, W * 0.16, 4, 2);
+  ctx.fill();
+
+  // Active timeline item
+  const activeIdx = state.timelineItems.findIndex(it => tSec >= it.startSec && tSec <= it.endSec);
+  const activeItem = activeIdx >= 0 ? state.timelineItems[activeIdx] : state.timelineItems[0];
+
+  if (activeItem) {
+    // Highlight card in transcript
+    document.querySelectorAll('.ayah-card').forEach((el, i) => {
+      el.classList.toggle('playing', i === activeIdx && state.isPlaying);
+    });
+
+    // Surah & Qori pill
+    const metaText = `${activeItem.surahLabel}  ·  ${activeItem.reciterLabel}`;
+    const metaSize = Math.round((isLandscape ? H : W) * 0.025);
+    ctx.font = `700 ${metaSize}px "Plus Jakarta Sans",sans-serif`;
+    ctx.fillStyle = '#4ade80';
+    ctx.fillText(metaText, W / 2, topY + metaSize * 1.1);
+
+    // Center box for Arabic RTL + Translation
+    let cursorY = H * (isLandscape ? 0.34 : 0.36);
+
+    if (state.showArabic && activeItem.arabic) {
+      ctx.save();
+      ctx.direction = 'rtl';
+      ctx.textAlign = 'center';
+      const arSize = Math.round((isLandscape ? H : W) * 0.056);
+      ctx.font = `700 ${arSize}px "${state.arabicFont}","Noto Naskh Arabic",serif`;
+      const arLines = wrapCanvasLines(ctx, activeItem.arabic, maxTextW, true).slice(0, 5);
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 14;
+      arLines.forEach(line => {
+        ctx.fillText(line, W / 2, cursorY);
+        cursorY += arSize * 1.55;
+      });
+      ctx.restore();
+      cursorY += 12;
+    }
+
+    if (state.showTranslation && activeItem.translation) {
+      ctx.save();
+      ctx.direction = 'ltr';
+      ctx.textAlign = 'center';
+      const trSize = Math.round((isLandscape ? H : W) * 0.029);
+      ctx.font = `600 ${trSize}px "Plus Jakarta Sans",sans-serif`;
+      const trLines = wrapCanvasLines(ctx, `"${activeItem.translation}"`, maxTextW).slice(0, 5);
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 10;
+      trLines.forEach(line => {
+        ctx.fillText(line, W / 2, cursorY);
+        cursorY += trSize * 1.38;
+      });
+      ctx.restore();
+    }
+  } else {
+    ctx.font = `600 ${Math.round(W * 0.032)}px "Plus Jakarta Sans",sans-serif`;
+    ctx.fillStyle = '#bdd0c4';
+    ctx.fillText('Pilih bacaan / surat untuk memulai', W / 2, H * 0.5);
+  }
+
+  // Audio visualizer bars near bottom (Green & Red & White)
+  if (state.showVisualizer) {
+    const barCount = 28;
+    const barW = Math.max(4, (W * 0.66) / (barCount * 1.7));
+    const startX = (W - barCount * barW * 1.7) / 2;
+    const baseY = H * 0.87;
+    for (let i = 0; i < barCount; i++) {
+      const amp = freqData
+        ? (freqData[(i * 2) % freqData.length] / 255)
+        : (state.isPlaying ? (0.25 + 0.6 * Math.abs(Math.sin(tSec * 5 + i * 0.45))) : 0.14);
+      const bh = Math.max(6, amp * (H * 0.055));
+      ctx.fillStyle = i % 3 === 0 ? '#e11d2e' : (i % 3 === 1 ? '#22c55e' : '#ffffff');
+      drawRoundedRect(ctx, startX + i * barW * 1.7, baseY - bh / 2, barW, bh, barW / 2);
+      ctx.fill();
+    }
+  }
+
+  // Bottom channel & progress bar
+  const subSize = Math.round((isLandscape ? H : W) * 0.022);
+  ctx.font = `700 ${subSize}px "Plus Jakarta Sans",sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,0.88)';
+  ctx.fillText(state.subtitle || '@kangbas.my.id', W / 2, H * 0.925);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.20)';
+  drawRoundedRect(ctx, padX, H * 0.945, maxTextW, 5, 3);
+  ctx.fill();
+  ctx.fillStyle = '#22c55e';
+  drawRoundedRect(ctx, padX, H * 0.945, Math.max(8, maxTextW * progress), 5, 3);
+  ctx.fill();
+  ctx.restore();
+}
+
+// ================= 5. PLAYBACK & MP4 EXPORT =================
+function stopPreview(resetOffset = true) {
+  if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = 0; }
+  if (state.activeSource) {
+    try { state.activeSource.onended = null; state.activeSource.stop(); } catch {}
+    state.activeSource = null;
+  }
+  state.isPlaying = false;
+  if (resetOffset) state.playOffsetSec = 0;
+  $('playPreviewBtn').textContent = '▶ Putar Pratinjau';
+  $('timelineRange').value = Math.round(((state.playOffsetSec || 0) / Math.max(1, state.totalDurationSec || 1)) * 1000);
+  $('timecodeLabel').textContent = `${formatTime(state.playOffsetSec)} / ${formatTime(state.totalDurationSec)}`;
+  drawVideoFrame(state.playOffsetSec);
+}
+
+function seekToTime(sec) {
+  const clamped = Math.max(0, Math.min(state.totalDurationSec || 0, sec));
+  const wasPlaying = state.isPlaying;
+  stopPreview(false);
+  state.playOffsetSec = clamped;
+  $('timelineRange').value = Math.round((clamped / Math.max(1, state.totalDurationSec || 1)) * 1000);
+  $('timecodeLabel').textContent = `${formatTime(clamped)} / ${formatTime(state.totalDurationSec)}`;
+  drawVideoFrame(clamped);
+  if (wasPlaying) startPreview();
+}
+
+async function startPreview() {
+  if (!state.stitchedBuffer) {
+    const ok = await buildStitchedRecitation();
+    if (!ok) return;
+  }
+  const ctx = ensureAudioCtx();
+  if (ctx.state === 'suspended') await ctx.resume();
+
+  const src = ctx.createBufferSource();
+  src.buffer = state.stitchedBuffer;
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 64;
+  src.connect(analyser);
+  analyser.connect(ctx.destination);
+
+  const offset = state.playOffsetSec >= state.totalDurationSec ? 0 : state.playOffsetSec;
+  state.playOffsetSec = offset;
+  state.playStartedAtCtx = ctx.currentTime;
+  state.activeSource = src;
+  state.analyser = analyser;
+  state.isPlaying = true;
+  $('playPreviewBtn').textContent = '⏸ Jeda';
+
+  src.onended = () => {
+    if (state.isPlaying) stopPreview(true);
+  };
+  src.start(0, offset);
+
+  const freq = new Uint8Array(analyser.frequencyBinCount);
+  function tick() {
+    if (!state.isPlaying) return;
+    const t = getCurrentPreviewTime();
+    analyser.getByteFrequencyData(freq);
+    drawVideoFrame(t, freq);
+    $('timelineRange').value = Math.round((t / Math.max(1, state.totalDurationSec || 1)) * 1000);
+    $('timecodeLabel').textContent = `${formatTime(t)} / ${formatTime(state.totalDurationSec)}`;
+    state.rafId = requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+$('playPreviewBtn').onclick = () => {
+  if (state.isPlaying) {
+    state.playOffsetSec = getCurrentPreviewTime();
+    stopPreview(false);
+  } else {
+    startPreview();
+  }
+};
+$('stopPreviewBtn').onclick = () => stopPreview(true);
+$('timelineRange').oninput = (e) => {
+  const frac = Number(e.target.value) / 1000;
+  seekToTime(frac * (state.totalDurationSec || 0));
+};
+$('rebuildAudioBtn').onclick = () => buildStitchedRecitation();
+
+function pickSupportedVideoMime() {
+  const candidates = [
+    'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+    'video/mp4;codecs=avc1,mp4a',
+    'video/mp4',
+    'video/webm;codecs=vp9,opus',
+    'video/webm;codecs=vp8,opus',
+    'video/webm'
+  ];
+  return candidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+}
+
+$('cancelExportBtn').onclick = () => {
+  state.cancelExportRequested = true;
+  if (state.activeRecorder && state.activeRecorder.state !== 'inactive') {
+    try { state.activeRecorder.stop(); } catch {}
+  }
+};
+
+$('exportMp4Btn').onclick = async () => {
+  if (state.isExporting) return;
+  if (!state.stitchedBuffer) {
+    const ok = await buildStitchedRecitation();
+    if (!ok) return;
+  }
+
+  const mime = pickSupportedVideoMime();
+  if (!mime) {
+    setStatus('Browser/WebView pada perangkat ini tidak mendukung MediaRecorder perekam video.', 'err');
+    return;
+  }
+
+  stopPreview(true);
+  state.isExporting = true;
+  state.cancelExportRequested = false;
+  $('exportMp4Btn').disabled = true;
+  $('cancelExportBtn').classList.remove('hidden');
+  $('exportProgressWrap').classList.remove('hidden');
+  $('finalResultWrap').classList.add('hidden');
+  $('exportProgressBar').style.width = '0%';
+
+  const isMp4 = mime.includes('mp4');
+  const ext = isMp4 ? 'mp4' : 'webm';
+  setStatus(`Merekam video ${ext.toUpperCase()} (${formatTime(state.totalDurationSec)}) dengan audio ngaji & teks Arab RTL...`);
+
+  const ctx = ensureAudioCtx();
+  if (ctx.state === 'suspended') await ctx.resume();
+
+  const canvas = $('ngajiCanvas');
+  const stream = canvas.captureStream(30);
+  const dest = ctx.createMediaStreamDestination();
+  const src = ctx.createBufferSource();
+  src.buffer = state.stitchedBuffer;
+  const analyser = ctx.createAnalyser();
+  analyser.fftSize = 64;
+  src.connect(analyser);
+  analyser.connect(dest);
+  // Keep quiet monitor or connect to destination so user hears progress too
+  dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+
+  const chunks = [];
+  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_500_000 });
+  state.activeRecorder = rec;
+  rec.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+  const startCtxTime = ctx.currentTime;
+  let exportRaf = 0;
+  let stopped = false;
+
+  rec.onstop = () => {
+    stopped = true;
+    cancelAnimationFrame(exportRaf);
+    try { src.stop(); } catch {}
+    state.isExporting = false;
+    state.activeRecorder = null;
+    $('exportMp4Btn').disabled = false;
+    $('cancelExportBtn').classList.add('hidden');
+    $('exportProgressWrap').classList.add('hidden');
+
+    if (state.cancelExportRequested) {
+      setStatus('Ekspor video dibatalkan.', 'err');
+      drawVideoFrame(0);
+      return;
+    }
+
+    const blob = new Blob(chunks, { type: mime });
+    const url = URL.createObjectURL(blob);
+    const fileName = `kangbas-ngaji-${Date.now()}.${ext}`;
+    $('finalResultVideo').src = url;
+    $('downloadVideoAnchor').href = url;
+    $('downloadVideoAnchor').download = fileName;
+    $('exportFormatPill').textContent = isMp4 ? 'MP4 Siap' : 'WebM Fallback';
+    $('exportFallbackNote').textContent = isMp4
+      ? 'Format MP4 (H.264/AAC) berhasil dibuat langsung dengan durasi sama persis seperti audio.'
+      : 'Perangkat/WebView membatasi MediaRecorder MP4 langsung, sehingga video otomatis direkam dalam format WebM (audio+video penuh).';
+    $('finalResultWrap').classList.remove('hidden');
+    setStatus(`✓ Video selesai dibuat (${(blob.size / (1024 * 1024)).toFixed(1)} MB) dan siap diunduh!`, 'ok');
+    drawVideoFrame(0);
+  };
+
+  src.onended = () => {
+    if (!stopped && rec.state !== 'inactive') {
+      setTimeout(() => { if (rec.state !== 'inactive') rec.stop(); }, 180);
+    }
+  };
+
+  rec.start(250);
+  src.start(0);
+
+  const freq = new Uint8Array(analyser.frequencyBinCount);
+  function renderLoop() {
+    if (stopped || state.cancelExportRequested) return;
+    const elapsed = Math.min(state.totalDurationSec, ctx.currentTime - startCtxTime);
+    analyser.getByteFrequencyData(freq);
+    drawVideoFrame(elapsed, freq);
+    const pct = Math.min(100, Math.round((elapsed / Math.max(0.1, state.totalDurationSec)) * 100));
+    $('exportProgressBar').style.width = `${pct}%`;
+    $('timecodeLabel').textContent = `${formatTime(elapsed)} / ${formatTime(state.totalDurationSec)}`;
+    exportRaf = requestAnimationFrame(renderLoop);
+  }
+  renderLoop();
+};
+
+// ================= INIT =================
+readGlobalKeyInfo();
+populateSurahDropdown();
+renderReciters();
+updatePickerTriggerSummary();
+drawVideoFrame(0);
+// Auto-load initial Al-Insyirah sample cleanly so user can immediately preview or customize
+buildStitchedRecitation();
+window.addEventListener('storage', readGlobalKeyInfo);
+})();
+</script>
+</body>
+</html>

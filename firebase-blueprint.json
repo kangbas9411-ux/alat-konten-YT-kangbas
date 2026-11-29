@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil kreator Kangbas Studio yang terautentikasi.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik profil."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nama tampilan kreator."
+        },
+        "channelName": {
+          "type": "string",
+          "description": "Nama channel atau brand kreator (opsional)."
+        },
+        "niche": {
+          "type": "string",
+          "description": "Niche utama konten kreator (opsional)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp saat dibuat (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp saat diperbarui (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "Hasil alat AI dan rencana konten yang disimpan kreator ke Gudang Konten.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID pemilik dokumen."
+        },
+        "toolType": {
+          "type": "string",
+          "enum": ["SEO", "PLAN", "GAMBARKU", "MUSIC", "SCRIPT", "CHAT"],
+          "description": "Kategori alat AI sumber konten."
+        },
+        "title": {
+          "type": "string",
+          "description": "Judul item di Gudang Konten."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Ringkasan singkat konten (opsional)."
+        },
+        "contentBody": {
+          "type": "string",
+          "description": "Isi lengkap hasil AI atau rencana konten."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Daftar tag terkait (maksimal 20 tag)."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Menandai apakah konten disematkan/favorit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp saat dibuat (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp saat diperbarui (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "toolType", "title", "contentBody", "tags", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil kreator pribadi."
+    },
+    "/users/{userId}/content_vault/{itemId}": {
+      "schema": { "$ref": "#/entities/VaultItem" },
+      "description": "Subkoleksi Gudang Konten tersimpan milik kreator."
+    }
+  }
+}
