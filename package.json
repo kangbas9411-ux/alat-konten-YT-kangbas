@@ -1,0 +1,12 @@
+{
+  "name": "lemari-kangbas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lemari Kangbas — Pusat Alat & Sumber Daya Kreator (kangbas.my.id) siap deploy untuk Cloudflare Workers & Pages.",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "dev": "npx wrangler dev",
+    "deploy": "npm run build && npx wrangler deploy"
+  }
+}
