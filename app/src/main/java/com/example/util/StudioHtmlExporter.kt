@@ -278,7 +278,7 @@ export default {
     """.trimIndent()
 
     private fun buildServiceWorkerJs(): String = """
-        const CACHE_NAME = 'kangbas-studio-v1';
+        const CACHE_NAME = 'kangbas-studio-v3';
         const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest'];
         self.addEventListener('install', function (event) {
           event.waitUntil(
@@ -289,18 +289,25 @@ export default {
           self.skipWaiting();
         });
         self.addEventListener('activate', function (event) {
-          event.waitUntil(self.clients.claim());
+          event.waitUntil(
+            caches.keys().then(function (keys) {
+              return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+            }).then(function () { return self.clients.claim(); })
+          );
         });
         self.addEventListener('fetch', function (event) {
           if (event.request.method !== 'GET') return;
           var url = event.request.url || '';
           if (url.indexOf(self.location.origin) !== 0) return;
+          if (url.indexOf('/proxy') !== -1 || url.indexOf('/quran-proxy') !== -1 || url.indexOf('/youtube-proxy') !== -1 || url.indexOf('/api/') !== -1) return;
           event.respondWith(
             fetch(event.request).then(function (resp) {
-              var clone = resp.clone();
-              caches.open(CACHE_NAME).then(function (cache) {
-                cache.put(event.request, clone).catch(function () {});
-              });
+              if (resp && resp.ok) {
+                var clone = resp.clone();
+                caches.open(CACHE_NAME).then(function (cache) {
+                  cache.put(event.request, clone).catch(function () {});
+                });
+              }
               return resp;
             }).catch(function () {
               return caches.match(event.request).then(function (cached) {
@@ -3136,12 +3143,27 @@ export default {
       'try{if(!window.KangbasAndroid&&window.parent.KangbasAndroid){window.KangbasAndroid=window.parent.KangbasAndroid;}}catch(e){}' +
       'try{if(!window.KangbasNativeGemini&&window.parent.KangbasNativeGemini){window.KangbasNativeGemini=window.parent.KangbasNativeGemini;}}catch(e){}' +
       'try{' +
-      'if(window.parent.__kangbasEarlyBridgeInstalled&&typeof window.parent.fetch==="function"){' +
+      'if(typeof window.parent.fetch==="function"){' +
       'var pFetch=window.parent.fetch.bind(window.parent);' +
       'var origFetch=typeof window.fetch==="function"?window.fetch.bind(window):null;' +
+      'var hasNativeBridge=!!window.parent.__kangbasEarlyBridgeInstalled;' +
+      'var parentOrigin="";try{parentOrigin=window.parent.location&&window.parent.location.origin?window.parent.location.origin:"";}catch(e){parentOrigin="";}' +
       'window.fetch=function(input,init){' +
       'var url="";try{url=typeof input==="string"?input:(input&&input.url?String(input.url):String(input||""));}catch(e){url="";}' +
-      'if(/^https?:\\/\\//i.test(url)||url.indexOf("/quran-proxy?")===0||url.indexOf("/youtube-proxy?")===0||url.indexOf("/proxy?")===0){return pFetch(input,init);}' +
+      'if(url.indexOf("/quran-proxy?")===0||url.indexOf("/youtube-proxy?")===0||url.indexOf("/proxy?")===0||url.indexOf("/api/")===0){' +
+      'var relTarget=(parentOrigin&&parentOrigin!=="null")?(parentOrigin+url):url;' +
+      'return pFetch(typeof input==="string"?relTarget:input,init);' +
+      '}' +
+      'if(/^https?:\\/\\//i.test(url)){' +
+      'if(hasNativeBridge){return pFetch(input,init);}' +
+      'return (origFetch?origFetch(input,init):pFetch(input,init)).catch(function(err){' +
+      'if(parentOrigin&&parentOrigin.indexOf("http")===0&&parentOrigin.indexOf("appassets.androidplatform.net")===-1){' +
+      'var proxyUrl=parentOrigin+"/proxy?mode=api&target="+encodeURIComponent(url);' +
+      'return pFetch(proxyUrl,init);' +
+      '}' +
+      'throw err;' +
+      '});' +
+      '}' +
       'return origFetch?origFetch(input,init):pFetch(input,init);' +
       '};' +
       '}' +
