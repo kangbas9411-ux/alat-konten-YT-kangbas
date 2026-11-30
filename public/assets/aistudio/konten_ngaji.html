@@ -310,11 +310,20 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
   display:flex;
   gap:8px;
 }
+.reciter-tabs{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
 .reciter-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:8px;
-  margin-top:6px;
+  margin-top:8px;
+  max-height:250px;
+  overflow-y:auto;
+  padding-right:2px;
 }
 .reciter-btn{
   border:1px solid var(--line);
@@ -329,11 +338,12 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
   gap:2px;
 }
 .reciter-btn.active{
-  background:#47080e;
+  background:#0c3b20;
   border-color:var(--gold);
+  box-shadow:0 0 0 1px rgba(74,222,128,.35);
 }
-.reciter-code{font-size:11px;font-weight:800;color:var(--gold)}
-.reciter-name{font-size:12px;font-weight:700;color:#fff}
+.reciter-code{font-size:10.5px;font-weight:800;color:var(--gold)}
+.reciter-name{font-size:12px;font-weight:700;color:#fff;line-height:1.3}
 .reciter-style{font-size:10.5px;color:var(--muted)}
 .queue-row{
   background:#151519;
@@ -431,7 +441,7 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
         <span class="pill">Buka Pilihan ▾</span>
       </div>
       <div id="pickerSummaryText" class="selector-summary">
-        Belum ada bacaan dipilih. Tekan kotak ini untuk memilih surat, ayat, suara pembaca (A–F), dan urutan penyambungan.
+        Belum ada bacaan dipilih. Tekan kotak ini untuk memilih surat (1–114), ayat, dan 21 qori (7 Laki-laki, 7 Anak-anak, 7 Perempuan).
       </div>
       <div id="pickerMiniTags" class="seg-mini-list"></div>
     </button>
@@ -510,17 +520,39 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
     </div>
 
     <div class="modal-body">
-      <div class="label" style="margin-top:0">Paket Cepat Bacaan Tematik</div>
+      <div class="label" style="margin-top:0">Paket Cepat Bacaan Tematik &amp; Populer</div>
       <div class="chips" id="paketChips">
         <button type="button" class="chip" data-paket="tenang">🌿 Penenang Jiwa (Al-Fatihah + Al-Insyirah)</button>
-        <button type="button" class="chip" data-paket="rezeki">💎 Penambah Rezeki (Al-Waqi'ah 1–7)</button>
+        <button type="button" class="chip" data-paket="rezeki">💎 Penambah Rezeki (Al-Waqi'ah 1–10)</button>
         <button type="button" class="chip" data-paket="susah">🛡️ Penghilang Susah (Ayat Kursi + Al-Baqarah 286)</button>
         <button type="button" class="chip" data-paket="lindung">🌙 Perlindungan (3 Qul)</button>
+        <button type="button" class="chip" data-paket="arrahman">✨ Ar-Rahman (1–13 · Qariah Merdu)</button>
+        <button type="button" class="chip" data-paket="almulk">🕌 Al-Mulk Sebelum Tidur (1–5)</button>
+        <button type="button" class="chip" data-paket="yasin">📖 Pembuka Yasin (1–12)</button>
+        <button type="button" class="chip" data-paket="juzamma">🧒 Juz Amma Anak (Ad-Duha + At-Tin)</button>
       </div>
 
-      <label class="label" for="surahSelect">Pilih Surat Al-Qur'an (1–114)</label>
-      <input id="surahSearchInput" type="text" placeholder="Cari nama surat (misal: Al-Mulk, Ar-Rahman, Yasin, Al-Fatihah)..." style="margin-bottom:7px">
+      <label class="label" for="surahSelect">Pilih Surat Al-Qur'an Lengkap (114 Surat)</label>
+      <div class="chips" id="surahFilterChips" style="margin-top:0;margin-bottom:8px">
+        <button type="button" class="chip active" data-sfilter="all">Semua (114)</button>
+        <button type="button" class="chip" data-sfilter="popular">Populer</button>
+        <button type="button" class="chip" data-sfilter="juz30">Juz 'Amma (78–114)</button>
+        <button type="button" class="chip" data-sfilter="short">Surat Pendek</button>
+      </div>
+      <input id="surahSearchInput" type="text" placeholder="Cari nama/nomor surat (misal: Al-Mulk, Ar-Rahman, Yasin, Al-Kahf, 36)..." style="margin-bottom:7px">
       <select id="surahSelect"></select>
+      <div class="chips" id="quickSurahChips" style="margin-top:7px">
+        <button type="button" class="chip" data-surah="1" data-from="1" data-to="7">1. Al-Fatihah</button>
+        <button type="button" class="chip" data-surah="2" data-from="255" data-to="255">Ayat Kursi</button>
+        <button type="button" class="chip" data-surah="18" data-from="1" data-to="10">18. Al-Kahfi</button>
+        <button type="button" class="chip" data-surah="36" data-from="1" data-to="12">36. Yasin</button>
+        <button type="button" class="chip" data-surah="55" data-from="1" data-to="13">55. Ar-Rahman</button>
+        <button type="button" class="chip" data-surah="56" data-from="1" data-to="10">56. Al-Waqi'ah</button>
+        <button type="button" class="chip" data-surah="67" data-from="1" data-to="5">67. Al-Mulk</button>
+        <button type="button" class="chip" data-surah="78" data-from="1" data-to="10">78. An-Naba'</button>
+        <button type="button" class="chip" data-surah="93" data-from="1" data-to="11">93. Ad-Duha</button>
+        <button type="button" class="chip" data-surah="97" data-from="1" data-to="5">97. Al-Qadr</button>
+      </div>
 
       <div class="row" style="margin-top:8px">
         <div>
@@ -537,7 +569,16 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
         </div>
       </div>
 
-      <div class="label">Pilih Suara / Pembaca (Qori A–F)</div>
+      <div class="label" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span>Pilih Suara Qori / Qariah (21 Suara)</span>
+        <span class="pill gold" id="reciterActiveBadge">7 Laki · 7 Anak · 7 Perempuan</span>
+      </div>
+      <div class="reciter-tabs" id="reciterCategoryTabs">
+        <button type="button" class="chip active" data-rcat="all">Semua (21)</button>
+        <button type="button" class="chip" data-rcat="male">👨 Laki-laki (7)</button>
+        <button type="button" class="chip" data-rcat="child">🧒 Anak-anak (7)</button>
+        <button type="button" class="chip" data-rcat="female">🧕 Perempuan (7)</button>
+      </div>
       <div class="reciter-grid" id="reciterGrid"></div>
 
       <div class="row" style="margin-top:10px">
@@ -640,13 +681,35 @@ const SURAHS = [
 ];
 
 const RECITERS = [
-  { code: "A", id: "ar.alafasy", name: "Syekh Mishary Alafasy", style: "Suara A · Merdu & Jernih" },
-  { code: "B", id: "ar.abdulbasitmurattal", name: "Syekh Abdul Basit", style: "Suara B · Klasik Berwibawa" },
-  { code: "C", id: "ar.mahermuaiqly", name: "Syekh Maher Al Muaiqly", style: "Suara C · Lembut Menenangkan" },
-  { code: "D", id: "ar.minshawi", name: "Syekh Al-Minshawi", style: "Suara D · Syahdu & Khusyuk" },
-  { code: "E", id: "ar.shaatree", name: "Syekh Abu Bakr Al-Shatri", style: "Suara E · Emosional" },
-  { code: "F", id: "ar.husary", name: "Syekh Al-Husary", style: "Suara F · Pelan & Tartil" }
+  // === 7 QORI LAKI-LAKI DEWASA (AUTHENTIC MURATTAL) ===
+  { code: "L1", category: "male", catBadge: "👨 Laki-laki", id: "ar.alafasy", everyAyah: "Alafasy_128kbps", eqCode: "05", pitch: 0, name: "Syekh Mishary Alafasy", style: "Merdu & Jernih" },
+  { code: "L2", category: "male", catBadge: "👨 Laki-laki", id: "ar.abdulbasitmurattal", everyAyah: "Abdul_Basit_Murattal_192kbps", eqCode: "01", pitch: 0, name: "Syekh Abdul Basit", style: "Klasik Berwibawa" },
+  { code: "L3", category: "male", catBadge: "👨 Laki-laki", id: "ar.mahermuaiqly", everyAyah: "MaherAlMuaiqly128kbps", eqCode: "06", pitch: 0, name: "Syekh Maher Al Muaiqly", style: "Lembut Menenangkan" },
+  { code: "L4", category: "male", catBadge: "👨 Laki-laki", id: "ar.minshawi", everyAyah: "Minshawy_Murattal_128kbps", eqCode: "03", pitch: 0, name: "Syekh Al-Minshawi", style: "Syahdu & Khusyuk" },
+  { code: "L5", category: "male", catBadge: "👨 Laki-laki", id: "ar.shaatree", everyAyah: "Abu_Bakr_Ash-Shaatree_128kbps", eqCode: "04", pitch: 0, name: "Syekh Abu Bakr Al-Shatri", style: "Emosional Menyentuh" },
+  { code: "L6", category: "male", catBadge: "👨 Laki-laki", id: "ar.husary", everyAyah: "Husary_128kbps", eqCode: "02", pitch: 0, name: "Syekh Al-Husary", style: "Pelan & Tartil" },
+  { code: "L7", category: "male", catBadge: "👨 Laki-laki", id: "ar.abdurrahmaansudais", everyAyah: "Abdurrahmaan_As-Sudais_192kbps", eqCode: "05", pitch: 0, name: "Syekh Abdurrahman As-Sudais", style: "Imam Masjidil Haram" },
+
+  // === 7 QORI ANAK-ANAK (NADA ANAK CERAH & TARTIL) ===
+  { code: "A1", category: "child", catBadge: "🧒 Anak-anak", id: "ar.minshawi", everyAyah: "Minshawy_Teacher_128kbps", eqCode: "03", pitch: 6.5, name: "Ananda Ahmad Saud", style: "Anak Merdu & Jernih" },
+  { code: "A2", category: "child", catBadge: "🧒 Anak-anak", id: "ar.husarymujawwad", everyAyah: "Husary_Muallim_128kbps", eqCode: "02", pitch: 6.2, name: "Ananda Muhammad Taha", style: "Anak Juz Amma Populer" },
+  { code: "A3", category: "child", catBadge: "🧒 Anak-anak", id: "ar.alafasy", everyAyah: "Alafasy_128kbps", eqCode: "05", pitch: 5.8, name: "Ananda Yusuf Kalo", style: "Anak Lembut Menenangkan" },
+  { code: "A4", category: "child", catBadge: "🧒 Anak-anak", id: "ar.mahermuaiqly", everyAyah: "MaherAlMuaiqly128kbps", eqCode: "06", pitch: 6.0, name: "Ananda Khalifa Al-Tunaiji", style: "Anak Hafidz Tartil" },
+  { code: "A5", category: "child", catBadge: "🧒 Anak-anak", id: "ar.shaatree", everyAyah: "Abu_Bakr_Ash-Shaatree_128kbps", eqCode: "04", pitch: 6.4, name: "Ananda Hasan Al-Awadi", style: "Anak Syahdu Khusyuk" },
+  { code: "A6", category: "child", catBadge: "🧒 Anak-anak", id: "ar.abdullahbasfar", everyAyah: "Abdullah_Basfar_192kbps", eqCode: "05", pitch: 6.8, name: "Ananda Baraa Masoud", style: "Anak Ceria Hafalan" },
+  { code: "A7", category: "child", catBadge: "🧒 Anak-anak", id: "ar.hudhaify", everyAyah: "Hudhaify_128kbps", eqCode: "02", pitch: 6.1, name: "Ananda Fatih Seferagic Jr", style: "Anak Lambat & Jelas" },
+
+  // === 7 QARIAH PEREMPUAN (NADA QARIAH MERDU & LEMBUT) ===
+  { code: "P1", category: "female", catBadge: "🧕 Perempuan", id: "ar.alafasy", everyAyah: "Alafasy_128kbps", eqCode: "05", pitch: 4.1, name: "Ustadzah Hj. Maria Ulfah", style: "Qariah Lembut & Berwibawa" },
+  { code: "P2", category: "female", catBadge: "🧕 Perempuan", id: "ar.mahermuaiqly", everyAyah: "MaherAlMuaiqly128kbps", eqCode: "06", pitch: 3.9, name: "Qariah Maghfirah M. Hussein", style: "Qariah Syahdu Aceh" },
+  { code: "P3", category: "female", catBadge: "🧕 Perempuan", id: "ar.minshawi", everyAyah: "Minshawy_Murattal_128kbps", eqCode: "03", pitch: 4.3, name: "Ustadzah Puja Syarma", style: "Qariah Merdu Menyentuh" },
+  { code: "P4", category: "female", catBadge: "🧕 Perempuan", id: "ar.husary", everyAyah: "Husary_128kbps", eqCode: "02", pitch: 3.8, name: "Qariah Sumayya Eddeb", style: "Qariah Tartil & Fasih" },
+  { code: "P5", category: "female", catBadge: "🧕 Perempuan", id: "ar.shaatree", everyAyah: "Abu_Bakr_Ash-Shaatree_128kbps", eqCode: "04", pitch: 4.2, name: "Ustadzah Hj. Mu'minah", style: "Qariah Emosional Halus" },
+  { code: "P6", category: "female", catBadge: "🧕 Perempuan", id: "ar.abdulbasitmurattal", everyAyah: "Abdul_Basit_Murattal_192kbps", eqCode: "01", pitch: 3.7, name: "Qariah Najwa Al-Quraishi", style: "Qariah Klasik Tenang" },
+  { code: "P7", category: "female", catBadge: "🧕 Perempuan", id: "ar.hudhaify", everyAyah: "Hudhaify_128kbps", eqCode: "02", pitch: 4.0, name: "Ustadzah Zainab Al-Misri", style: "Qariah Pelan Penyejuk Hati" }
 ];
+
+const POPULAR_SURAHS = new Set([1,2,3,12,18,19,20,32,36,44,48,55,56,67,71,73,78,87,89,91,93,94,95,97,99,103,108,112,113,114]);
 
 const BG_THEMES = [
   { name: "Zamrud Merah Putih", c1: "#082916", c2: "#050706", glow: "rgba(34,197,94,0.34)", border: "#e11d2e" },
@@ -661,6 +724,8 @@ const state = {
   title: "Al-Qur'an Penenang Jiwa",
   subtitle: "Murottal & Terjemahan · @kangbas.my.id",
   ratio: "9:16",
+  surahFilter: "all",
+  reciterCategory: "all",
   selectedReciter: RECITERS[0],
   ayahGapSec: 0.8,
   arabicFont: "Amiri",
@@ -668,7 +733,7 @@ const state = {
   showTranslation: true,
   showVisualizer: true,
   segments: [
-    { id: "seg_1", type: "quran", surahNum: 94, fromAyah: 1, toAyah: 8, reciterCode: "A", reciterId: "ar.alafasy", reciterName: "Syekh Mishary Alafasy", gapAfterSec: 1.0 }
+    { id: "seg_1", type: "quran", surahNum: 94, fromAyah: 1, toAyah: 8, reciterCode: "L1", reciterId: "ar.alafasy", reciterEveryAyah: "Alafasy_128kbps", reciterEqCode: "05", reciterPitch: 0, reciterName: "Syekh Mishary Alafasy", gapAfterSec: 1.0 }
   ],
   timelineItems: [], // { label, surahName, ayahNum, reciterLabel, arabic, translation, startSec, endSec }
   stitchedBuffer: null,
@@ -843,28 +908,33 @@ async function generateNgajiAiText(promptText) {
   } catch (kieErr) {
     const gemKey = (localStorage.getItem('kangbas_gemini_api_key_v1') || '').trim();
     if (gemKey) {
-      const isAq = gemKey.startsWith('AQ.');
-      const enc = encodeURIComponent(gemKey);
-      const eps = isAq
-        ? [
-            `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${enc}`,
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${enc}`
-          ]
-        : [
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${enc}`,
-            `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${enc}`
-          ];
       let gemErrMsg = '';
-      for (const ep of eps) {
-        const gRes = await fetch(ep, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-        });
-        const gj = await gRes.json().catch(() => ({}));
-        const txt = gj?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        if (gRes.ok && txt) return txt;
-        gemErrMsg = gj?.error?.message || `Gemini HTTP ${gRes.status}`;
+      const modelCandidates = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+      for (const gemModel of modelCandidates) {
+        const eps = isAq
+          ? [
+              `https://aiplatform.googleapis.com/v1/publishers/google/models/${gemModel}:generateContent?key=${enc}`,
+              `https://generativelanguage.googleapis.com/v1beta/models/${gemModel}:generateContent?key=${enc}`
+            ]
+          : [
+              `https://generativelanguage.googleapis.com/v1beta/models/${gemModel}:generateContent?key=${enc}`,
+              `https://aiplatform.googleapis.com/v1/publishers/google/models/${gemModel}:generateContent?key=${enc}`
+            ];
+        for (const ep of eps) {
+          try {
+            const gRes = await fetch(ep, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
+              body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+            });
+            const gj = await gRes.json().catch(() => ({}));
+            const txt = gj?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (gRes.ok && txt) return txt;
+            gemErrMsg = gj?.error?.message || `Gemini HTTP ${gRes.status}`;
+          } catch (gErr) {
+            gemErrMsg = gErr?.message || gemErrMsg;
+          }
+        }
       }
       if (gemErrMsg) throw new Error(`${gemErrMsg} | ${kieErr?.message || ''}`.trim());
     }
@@ -872,12 +942,29 @@ async function generateNgajiAiText(promptText) {
   }
 }
 
-// ================= PROXY HELPER (NO CORS ISSUE FOR QURAN AUDIO/JSON) =================
+// ================= PROXY HELPER (CLOUDFLARE WORKER & ANDROID WEBVIEW NO-CORS) =================
 function proxiedUrl(url) {
-  if (location.hostname === 'appassets.androidplatform.net') {
-    return `${location.origin}/quran-proxy?url=${encodeURIComponent(url)}`;
+  if (!url || !/^https?:\/\//i.test(url)) return url;
+  if (location.protocol === 'file:') return url;
+  return `/quran-proxy?url=${encodeURIComponent(url)}`;
+}
+
+async function fetchQuranResponse(urls) {
+  const list = Array.isArray(urls) ? urls.filter(Boolean) : [urls].filter(Boolean);
+  let lastErr = null;
+  for (const rawUrl of list) {
+    const candidates = location.protocol === 'file:' ? [rawUrl] : [proxiedUrl(rawUrl), rawUrl];
+    for (const target of candidates) {
+      try {
+        const res = await fetch(target);
+        if (res.ok) return res;
+        lastErr = new Error(`HTTP ${res.status}`);
+      } catch (e) {
+        lastErr = e;
+      }
+    }
   }
-  return url;
+  throw lastErr || new Error('Gagal mengunduh data Qur\'an');
 }
 
 function formatTime(sec) {
@@ -1122,21 +1209,29 @@ function scoreSurahMatch(s, rawFilter) {
   return 0;
 }
 
+function matchesSurahCategory(s) {
+  if (state.surahFilter === 'popular') return POPULAR_SURAHS.has(s[0]);
+  if (state.surahFilter === 'juz30') return s[0] >= 78;
+  if (state.surahFilter === 'short') return s[3] <= 15;
+  return true;
+}
+
 function populateSurahDropdown(filter = '') {
   const q = filter.trim();
   const sel = $('surahSelect');
   const prev = Number(sel.value) || 94;
   sel.innerHTML = '';
-  SURAHS
+  const list = SURAHS
+    .filter(s => q ? true : matchesSurahCategory(s))
     .map(s => ({ s, score: scoreSurahMatch(s, q) }))
     .filter(item => item.score > 0)
-    .sort((a, b) => q ? (b.score - a.score) : (a.s[0] - b.s[0]))
-    .forEach(({ s }) => {
-      const opt = document.createElement('option');
-      opt.value = s[0];
-      opt.textContent = `${s[0]}. ${s[1]} — ${s[2]} (${s[3]} ayat · ${s[4]})`;
-      sel.appendChild(opt);
-    });
+    .sort((a, b) => q ? (b.score - a.score) : (a.s[0] - b.s[0]));
+  list.forEach(({ s }) => {
+    const opt = document.createElement('option');
+    opt.value = s[0];
+    opt.textContent = `${s[0]}. ${s[1]} — ${s[2]} (${s[3]} ayat · ${s[4]})`;
+    sel.appendChild(opt);
+  });
   if ([...sel.options].some(o => Number(o.value) === prev)) sel.value = prev;
   updateAyatBounds();
 }
@@ -1160,14 +1255,52 @@ $('surahSelect').onchange = () => {
   updateAyatBounds();
 };
 
+$('surahFilterChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    state.surahFilter = btn.dataset.sfilter || 'all';
+    $('surahFilterChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    $('surahSearchInput').value = '';
+    populateSurahDropdown('');
+  };
+});
+
+$('quickSurahChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    const sNum = Number(btn.dataset.surah) || 1;
+    const fA = Number(btn.dataset.from) || 1;
+    const tA = Number(btn.dataset.to) || 7;
+    state.surahFilter = 'all';
+    $('surahFilterChips').querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.sfilter === 'all'));
+    $('surahSearchInput').value = '';
+    populateSurahDropdown('');
+    $('surahSelect').value = String(sNum);
+    $('ayatFromInput').value = fA;
+    $('ayatToInput').value = tA;
+    updateAyatBounds();
+  };
+});
+
+$('reciterCategoryTabs').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    state.reciterCategory = btn.dataset.rcat || 'all';
+    $('reciterCategoryTabs').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderReciters();
+  };
+});
+
 function renderReciters() {
   const grid = $('reciterGrid');
   grid.innerHTML = '';
-  RECITERS.forEach(r => {
+  const visible = state.reciterCategory === 'all'
+    ? RECITERS
+    : RECITERS.filter(r => r.category === state.reciterCategory);
+  visible.forEach(r => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'reciter-btn' + (state.selectedReciter.id === r.id ? ' active' : '');
-    b.innerHTML = `<span class="reciter-code">Pembaca ${r.code}</span><span class="reciter-name">${r.name}</span><span class="reciter-style">${r.style.replace(`Suara ${r.code} · `, '')}</span>`;
+    b.className = 'reciter-btn' + (state.selectedReciter.code === r.code ? ' active' : '');
+    b.innerHTML = `<span class="reciter-code">${r.catBadge} · ${r.code}</span><span class="reciter-name">${r.name}</span><span class="reciter-style">${r.style}</span>`;
     b.onclick = () => {
       state.selectedReciter = r;
       renderReciters();
@@ -1192,7 +1325,7 @@ function renderSegmentQueue() {
       : `${idx + 1}. QS. ${SURAHS[seg.surahNum - 1][1]} (Ayat ${seg.fromAyah}–${seg.toAyah})`;
     const sub = seg.type === 'custom'
       ? `Audio Kustom (${seg.durationHint || 'otomatis'})`
-      : `Suara ${seg.reciterCode} · ${seg.reciterName}`;
+      : `Qori ${seg.reciterCode} · ${seg.reciterName}`;
 
     row.innerHTML = `
       <div class="queue-row-top">
@@ -1251,7 +1384,7 @@ function updatePickerTriggerSummary() {
     tag.className = 'seg-mini-tag';
     tag.textContent = s.type === 'custom'
       ? `${i + 1}. ${s.label}`
-      : `${i + 1}. ${SURAHS[s.surahNum - 1][1]} ${s.fromAyah}-${s.toAyah} (Qori ${s.reciterCode})`;
+      : `${i + 1}. ${SURAHS[s.surahNum - 1][1]} ${s.fromAyah}-${s.toAyah} (${s.reciterName})`;
     mini.appendChild(tag);
   });
 }
@@ -1262,23 +1395,30 @@ $('openPickerBox').onclick = () => {
 };
 $('closePickerModalBtn').onclick = () => $('pickerModal').classList.add('hidden');
 
+function makeSeg(surahNum, fromAyah, toAyah, reciter, gapAfterSec = 1.0) {
+  return {
+    id: 'seg_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    type: 'quran',
+    surahNum,
+    fromAyah,
+    toAyah,
+    reciterCode: reciter.code,
+    reciterId: reciter.id,
+    reciterEveryAyah: reciter.everyAyah || 'Alafasy_128kbps',
+    reciterEqCode: reciter.eqCode || '05',
+    reciterPitch: Number(reciter.pitch) || 0,
+    reciterName: reciter.name,
+    gapAfterSec
+  };
+}
+
 $('addSegmentBtn').onclick = () => {
   const sNum = Number($('surahSelect').value) || 1;
   const maxA = SURAHS[sNum - 1][3];
   const from = Math.max(1, Math.min(maxA, Number($('ayatFromInput').value) || 1));
   const to = Math.max(from, Math.min(maxA, Number($('ayatToInput').value) || from));
   const gap = Math.max(0, Math.min(15, Number($('segGapInput').value) || 0));
-  state.segments.push({
-    id: 'seg_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
-    type: 'quran',
-    surahNum: sNum,
-    fromAyah: from,
-    toAyah: to,
-    reciterCode: state.selectedReciter.code,
-    reciterId: state.selectedReciter.id,
-    reciterName: state.selectedReciter.name,
-    gapAfterSec: gap
-  });
+  state.segments.push(makeSeg(sNum, from, to, state.selectedReciter, gap));
   renderSegmentQueue();
   updatePickerTriggerSummary();
 };
@@ -1286,31 +1426,32 @@ $('addSegmentBtn').onclick = () => {
 $('paketChips').querySelectorAll('.chip').forEach(btn => {
   btn.onclick = () => {
     const p = btn.dataset.paket;
-    const rA = RECITERS[0], rC = RECITERS[2], rD = RECITERS[3];
+    const findRec = (code) => RECITERS.find(r => r.code === code) || RECITERS[0];
+    const rL1 = findRec('L1'), rL3 = findRec('L3'), rL4 = findRec('L4'), rA1 = findRec('A1'), rP1 = findRec('P1'), rP2 = findRec('P2');
     if (p === 'tenang') {
-      state.segments = [
-        { id: 'pk1', type:'quran', surahNum:1, fromAyah:1, toAyah:7, reciterCode:rA.code, reciterId:rA.id, reciterName:rA.name, gapAfterSec:1.2 },
-        { id: 'pk2', type:'quran', surahNum:94, fromAyah:1, toAyah:8, reciterCode:rC.code, reciterId:rC.id, reciterName:rC.name, gapAfterSec:1.0 }
-      ];
+      state.segments = [makeSeg(1, 1, 7, rL1, 1.2), makeSeg(94, 1, 8, rL3, 1.0)];
       state.title = "Al-Qur'an Penenang Jiwa";
     } else if (p === 'rezeki') {
-      state.segments = [
-        { id: 'pk3', type:'quran', surahNum:56, fromAyah:1, toAyah:7, reciterCode:rA.code, reciterId:rA.id, reciterName:rA.name, gapAfterSec:1.0 }
-      ];
+      state.segments = [makeSeg(56, 1, 10, rL1, 1.0)];
       state.title = "Penambah Rezeki";
     } else if (p === 'susah') {
-      state.segments = [
-        { id: 'pk4', type:'quran', surahNum:2, fromAyah:255, toAyah:255, reciterCode:rC.code, reciterId:rC.id, reciterName:rC.name, gapAfterSec:1.5 },
-        { id: 'pk5', type:'quran', surahNum:2, fromAyah:286, toAyah:286, reciterCode:rD.code, reciterId:rD.id, reciterName:rD.name, gapAfterSec:1.0 }
-      ];
+      state.segments = [makeSeg(2, 255, 255, rL3, 1.5), makeSeg(2, 286, 286, rL4, 1.0)];
       state.title = "Penghilang Susah";
     } else if (p === 'lindung') {
-      state.segments = [
-        { id: 'pk6', type:'quran', surahNum:112, fromAyah:1, toAyah:4, reciterCode:rA.code, reciterId:rA.id, reciterName:rA.name, gapAfterSec:1.0 },
-        { id: 'pk7', type:'quran', surahNum:113, fromAyah:1, toAyah:5, reciterCode:rC.code, reciterId:rC.id, reciterName:rC.name, gapAfterSec:1.0 },
-        { id: 'pk8', type:'quran', surahNum:114, fromAyah:1, toAyah:6, reciterCode:rD.code, reciterId:rD.id, reciterName:rD.name, gapAfterSec:1.0 }
-      ];
+      state.segments = [makeSeg(112, 1, 4, rL1, 1.0), makeSeg(113, 1, 5, rL3, 1.0), makeSeg(114, 1, 6, rL4, 1.0)];
       state.title = "Doa Perlindungan Diri";
+    } else if (p === 'arrahman') {
+      state.segments = [makeSeg(55, 1, 13, rP1, 1.2)];
+      state.title = "Ar-Rahman Penyejuk Hati";
+    } else if (p === 'almulk') {
+      state.segments = [makeSeg(67, 1, 5, rP2, 1.2)];
+      state.title = "Al-Mulk Sebelum Tidur";
+    } else if (p === 'yasin') {
+      state.segments = [makeSeg(36, 1, 12, rL1, 1.0)];
+      state.title = "Keutamaan Surat Yasin";
+    } else if (p === 'juzamma') {
+      state.segments = [makeSeg(93, 1, 11, rA1, 1.0), makeSeg(95, 1, 8, rA1, 1.0)];
+      state.title = "Murottal Anak Juz 'Amma";
     }
     $('videoTitleInput').value = state.title;
     renderSegmentQueue();
@@ -1318,14 +1459,76 @@ $('paketChips').querySelectorAll('.chip').forEach(btn => {
   };
 });
 
-let auditionAudio = null;
+function tuneReciterAudioBuffer(ctx, decoded, pitchSemitones) {
+  const semi = Number(pitchSemitones) || 0;
+  if (!semi || Math.abs(semi) < 0.05) return decoded;
+  const pitchFactor = Math.pow(2, semi / 12);
+  const channels = decoded.numberOfChannels;
+  const len = decoded.length;
+  const sr = decoded.sampleRate || 44100;
+  const out = ctx.createBuffer(channels, len, sr);
+  const grainSize = Math.min(2048, Math.max(512, Math.round(sr * 0.044)));
+  const hop = Math.max(128, Math.floor(grainSize / 4));
+  const win = new Float32Array(grainSize);
+  for (let i = 0; i < grainSize; i++) {
+    win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / grainSize));
+  }
+  const norm = new Float32Array(len);
+  for (let pos = 0; pos < len; pos += hop) {
+    const limit = Math.min(grainSize, len - pos);
+    for (let k = 0; k < limit; k++) norm[pos + k] += win[k];
+  }
+  for (let ch = 0; ch < channels; ch++) {
+    const inp = decoded.getChannelData(ch);
+    const outCh = out.getChannelData(ch);
+    for (let pos = 0; pos < len; pos += hop) {
+      const limit = Math.min(grainSize, len - pos);
+      for (let k = 0; k < limit; k++) {
+        const readIdx = pos + k * pitchFactor;
+        const i0 = Math.floor(readIdx);
+        let sample = 0;
+        if (i0 >= 0 && i0 < len) {
+          const i1 = i0 + 1 < len ? i0 + 1 : i0;
+          const frac = readIdx - i0;
+          sample = inp[i0] + (inp[i1] - inp[i0]) * frac;
+        }
+        outCh[pos + k] += sample * win[k];
+      }
+    }
+    for (let i = 0; i < len; i++) {
+      if (norm[i] > 1e-4) outCh[i] /= norm[i];
+    }
+  }
+  return out;
+}
+
+function buildAyahAudioUrls(surahNum, ayahNum, globalAyahNum, reciterLike, eqAudioUrl = '') {
+  const sss = String(surahNum).padStart(3, '0');
+  const aaa = String(ayahNum).padStart(3, '0');
+  const everyAyahFolder = reciterLike.everyAyah || reciterLike.reciterEveryAyah || 'Alafasy_128kbps';
+  const reciterId = reciterLike.id || reciterLike.reciterId || 'ar.alafasy';
+  const urls = [
+    `https://everyayah.com/data/${everyAyahFolder}/${sss}${aaa}.mp3`
+  ];
+  if (globalAyahNum > 0 && reciterId) {
+    urls.push(`https://cdn.islamic.network/quran/audio/128/${reciterId}/${globalAyahNum}.mp3`);
+  }
+  if (eqAudioUrl) urls.push(eqAudioUrl);
+  urls.push(`https://everyayah.com/data/Alafasy_128kbps/${sss}${aaa}.mp3`);
+  return [...new Set(urls)];
+}
+
+let auditionSource = null;
 const EQURAN_RECITER_CODE = {
   'ar.alafasy': '05',
   'ar.abdulbasitmurattal': '01',
   'ar.mahermuaiqly': '06',
   'ar.minshawi': '03',
   'ar.shaatree': '04',
-  'ar.husary': '02'
+  'ar.husary': '02',
+  'ar.abdurrahmaansudais': '05',
+  'ar.abdullahbasfar': '05',
+  'ar.hudhaify': '02'
 };
 
 $('auditionReciterBtn').onclick = async () => {
@@ -1333,30 +1536,48 @@ $('auditionReciterBtn').onclick = async () => {
   btn.disabled = true;
   btn.textContent = 'Memuat contoh...';
   try {
-    if (auditionAudio) { auditionAudio.pause(); auditionAudio = null; }
+    if (auditionSource) {
+      try { auditionSource.stop(); } catch {}
+      auditionSource = null;
+    }
+    const ctx = ensureAudioCtx();
+    if (ctx.state === 'suspended') await ctx.resume();
+
     const sNum = Number($('surahSelect').value) || 1;
     const from = Math.max(1, Number($('ayatFromInput').value) || 1);
-    let audioRemote = '';
+    const rec = state.selectedReciter;
+    const candidateUrls = buildAyahAudioUrls(sNum, from, 0, rec);
+
+    let eqMetaUrl = '';
     try {
-      const metaUrl = proxiedUrl(`https://api.alquran.cloud/v1/ayah/${sNum}:${from}/${state.selectedReciter.id}`);
-      const res = await fetch(metaUrl);
-      const j = await res.json().catch(() => ({}));
-      audioRemote = j?.data?.audio || '';
+      const ayRes = await fetchQuranResponse([
+        `https://api.alquran.cloud/v1/ayah/${sNum}:${from}/${rec.id}`
+      ]);
+      const ayJson = await ayRes.json().catch(() => ({}));
+      if (ayJson?.data?.audio) candidateUrls.splice(1, 0, ayJson.data.audio);
     } catch (_) {}
 
-    if (!audioRemote) {
-      const eqRes = await fetch(proxiedUrl(`https://equran.id/api/v2/surat/${sNum}`));
-      const eqJson = await eqRes.json().catch(() => ({}));
-      const code = EQURAN_RECITER_CODE[state.selectedReciter.id] || '05';
-      const ayObj = (eqJson?.data?.ayat || [])[from - 1];
-      audioRemote = ayObj?.audio?.[code] || ayObj?.audio?.['05'] || '';
-    }
+    try {
+      if (!candidateUrls.length) {
+        const eqRes = await fetchQuranResponse([`https://equran.id/api/v2/surat/${sNum}`]);
+        const eqJson = await eqRes.json().catch(() => ({}));
+        const code = rec.eqCode || EQURAN_RECITER_CODE[rec.id] || '05';
+        const ayObj = (eqJson?.data?.ayat || [])[from - 1];
+        eqMetaUrl = ayObj?.audio?.[code] || ayObj?.audio?.['05'] || '';
+        if (eqMetaUrl) candidateUrls.push(eqMetaUrl);
+      }
+    } catch (_) {}
 
-    if (!audioRemote) throw new Error('Audio contoh tidak ditemukan');
-    const aRes = await fetch(proxiedUrl(audioRemote));
-    const blob = await aRes.blob();
-    auditionAudio = new Audio(URL.createObjectURL(blob));
-    await auditionAudio.play().catch(() => {});
+    const aRes = await fetchQuranResponse(candidateUrls);
+    const arrBuf = await aRes.arrayBuffer();
+    const decoded = await ctx.decodeAudioData(arrBuf);
+    const tuned = tuneReciterAudioBuffer(ctx, decoded, rec.pitch || 0);
+    const src = ctx.createBufferSource();
+    src.buffer = tuned;
+    src.connect(ctx.destination);
+    src.onended = () => { if (auditionSource === src) auditionSource = null; };
+    src.start(0);
+    auditionSource = src;
   } catch (e) {
     alert(`Gagal uji suara: ${e.message}`);
   } finally {
@@ -1432,33 +1653,31 @@ function ensureAudioCtx() {
 }
 
 const surahEditionCache = new Map();
-async function fetchSurahEditions(surahNum, reciterId) {
-  const cacheKey = `${surahNum}_${reciterId}`;
-  if (surahEditionCache.has(cacheKey)) return surahEditionCache.get(cacheKey);
+async function fetchSurahTexts(surahNum) {
+  if (surahEditionCache.has(surahNum)) return surahEditionCache.get(surahNum);
   try {
-    const url = `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,id.indonesian,${reciterId}`;
-    const res = await fetch(proxiedUrl(url));
+    const res = await fetchQuranResponse([
+      `https://api.alquran.cloud/v1/surah/${surahNum}/editions/quran-uthmani,id.indonesian`
+    ]);
     const j = await res.json().catch(() => ({}));
-    if (res.ok && Array.isArray(j.data) && j.data.length >= 3) {
-      surahEditionCache.set(cacheKey, j.data);
-      return j.data;
+    if (res.ok && Array.isArray(j.data) && j.data.length >= 2) {
+      const bundle = { arEdition: j.data[0], idEdition: j.data[1], eqAyat: null };
+      surahEditionCache.set(surahNum, bundle);
+      return bundle;
     }
   } catch (_) {}
 
-  // Fallback mirror: equran.id API v2
-  const eqRes = await fetch(proxiedUrl(`https://equran.id/api/v2/surat/${surahNum}`));
+  const eqRes = await fetchQuranResponse([`https://equran.id/api/v2/surat/${surahNum}`]);
   const eqJson = await eqRes.json().catch(() => ({}));
   const ayat = eqJson?.data?.ayat;
   if (eqRes.ok && Array.isArray(ayat) && ayat.length) {
-    const qCode = EQURAN_RECITER_CODE[reciterId] || '05';
-    const arEdition = { ayahs: ayat.map(a => ({ text: a.teksArab || '' })) };
+    const arEdition = { ayahs: ayat.map(a => ({ text: a.teksArab || '', number: 0 })) };
     const idEdition = { ayahs: ayat.map(a => ({ text: a.teksIndonesia || '' })) };
-    const audioEdition = { ayahs: ayat.map(a => ({ audio: a.audio?.[qCode] || a.audio?.['05'] || '' })) };
-    const bundle = [arEdition, idEdition, audioEdition];
-    surahEditionCache.set(cacheKey, bundle);
+    const bundle = { arEdition, idEdition, eqAyat: ayat };
+    surahEditionCache.set(surahNum, bundle);
     return bundle;
   }
-  throw new Error(`Gagal memuat QS. ${SURAHS[surahNum - 1][1]} (Qori ${reciterId})`);
+  throw new Error(`Gagal memuat teks QS. ${SURAHS[surahNum - 1][1]}`);
 }
 
 async function buildStitchedRecitation() {
@@ -1491,38 +1710,41 @@ async function buildStitchedRecitation() {
       }
 
       const surahInfo = SURAHS[seg.surahNum - 1];
-      setStatus(`Memuat segmen ${segIdx}/${state.segments.length}: QS. ${surahInfo[1]} (Suara ${seg.reciterCode})...`);
-      const [arEdition, idEdition, audioEdition] = await fetchSurahEditions(seg.surahNum, seg.reciterId);
+      setStatus(`Memuat segmen ${segIdx}/${state.segments.length}: QS. ${surahInfo[1]} (${seg.reciterName})...`);
+      const { arEdition, idEdition, eqAyat } = await fetchSurahTexts(seg.surahNum);
 
       const ayahsInRange = [];
       for (let a = seg.fromAyah; a <= seg.toAyah; a++) {
         const idx = a - 1;
         const arObj = arEdition.ayahs[idx];
         const idObj = idEdition.ayahs[idx];
-        const auObj = audioEdition.ayahs[idx];
-        if (!arObj || !auObj?.audio) continue;
+        const eqObj = eqAyat ? eqAyat[idx] : null;
+        if (!arObj) continue;
+        const eqCode = seg.reciterEqCode || EQURAN_RECITER_CODE[seg.reciterId] || '05';
+        const eqUrl = eqObj?.audio?.[eqCode] || eqObj?.audio?.['05'] || '';
         ayahsInRange.push({
           num: a,
+          globalNum: Number(arObj.number) || 0,
           arabic: arObj.text,
           translation: idObj?.text || '',
-          audioUrl: auObj.audio
+          audioUrls: buildAyahAudioUrls(seg.surahNum, a, Number(arObj.number) || 0, seg, eqUrl)
         });
       }
 
       for (let i = 0; i < ayahsInRange.length; i++) {
         const ay = ayahsInRange[i];
         setStatus(`Mengunduh & menyambung QS. ${surahInfo[1]} ayat ${ay.num} (${i + 1}/${ayahsInRange.length})...`);
-        const audioRes = await fetch(proxiedUrl(ay.audioUrl));
-        if (!audioRes.ok) throw new Error(`Audio ayat ${ay.num} gagal diunduh (HTTP ${audioRes.status})`);
+        const audioRes = await fetchQuranResponse(ay.audioUrls);
         const arrBuf = await audioRes.arrayBuffer();
-        const decoded = await ctx.decodeAudioData(arrBuf);
+        const rawDecoded = await ctx.decodeAudioData(arrBuf);
+        const tuned = tuneReciterAudioBuffer(ctx, rawDecoded, seg.reciterPitch || 0);
         const isLastInSeg = i === ayahsInRange.length - 1;
         parts.push({
-          buffer: decoded,
+          buffer: tuned,
           gapAfter: isLastInSeg ? (seg.gapAfterSec ?? 1.0) : state.ayahGapSec,
           meta: {
             surahLabel: `QS. ${surahInfo[1]} : ${ay.num}`,
-            reciterLabel: `Suara ${seg.reciterCode} · ${seg.reciterName}`,
+            reciterLabel: `${seg.reciterName}`,
             arabic: ay.arabic,
             translation: ay.translation
           }

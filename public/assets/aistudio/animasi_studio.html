@@ -1537,15 +1537,16 @@ async function transcribeVideoWithGemini({ file, durationMs, clientGeminiKey }) 
 
   const isAqKey = clientGeminiKey.startsWith('AQ.');
   const encKey = encodeURIComponent(clientGeminiKey);
-  const endpoints = isAqKey
-    ? [
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encKey}`,
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encKey}`,
-      ]
-    : [
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encKey}`,
-        `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encKey}`,
-      ];
+  const endpoints = [];
+  for (const gm of ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']) {
+    if (isAqKey) {
+      endpoints.push(`https://aiplatform.googleapis.com/v1/publishers/google/models/${gm}:generateContent?key=${encKey}`);
+      endpoints.push(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent?key=${encKey}`);
+    } else {
+      endpoints.push(`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent?key=${encKey}`);
+      endpoints.push(`https://aiplatform.googleapis.com/v1/publishers/google/models/${gm}:generateContent?key=${encKey}`);
+    }
+  }
   let lastGemErr = 'Gemini gagal merespons';
   for (const url of endpoints) {
     const res = await fetch(url, {

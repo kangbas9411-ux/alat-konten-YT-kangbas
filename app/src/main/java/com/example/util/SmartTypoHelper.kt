@@ -372,71 +372,82 @@ object SmartTypoHelper {
             return@withContext localResult
         }
 
-        var conn: HttpURLConnection? = null
-        try {
-            val encodedKey = java.net.URLEncoder.encode(cleanKey, "UTF-8")
-            val endpoint = if (cleanKey.startsWith("AQ.")) {
-                "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=$encodedKey"
+        val encodedKey = java.net.URLEncoder.encode(cleanKey, "UTF-8")
+        val payload = JSONObject().apply {
+            put(
+                "contents",
+                JSONArray().put(
+                    JSONObject().put(
+                        "parts",
+                        JSONArray().put(JSONObject().put("text", instruction))
+                    )
+                )
+            )
+            put(
+                "generationConfig",
+                JSONObject().apply {
+                    put("temperature", 0.1)
+                    put("maxOutputTokens", 512)
+                }
+            )
+        }.toString()
+
+        val modelIds = listOf("gemini-3.8-flash", "gemini-2.5-flash")
+        val isAq = cleanKey.startsWith("AQ.")
+        for (modelId in modelIds) {
+            val urls = if (isAq) {
+                listOf(
+                    "https://aiplatform.googleapis.com/v1/publishers/google/models/$modelId:generateContent?key=$encodedKey",
+                    "https://generativelanguage.googleapis.com/v1beta/models/$modelId:generateContent?key=$encodedKey"
+                )
             } else {
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$encodedKey"
-            }
-
-            val payload = JSONObject().apply {
-                put(
-                    "contents",
-                    JSONArray().put(
-                        JSONObject().put(
-                            "parts",
-                            JSONArray().put(JSONObject().put("text", instruction))
-                        )
-                    )
+                listOf(
+                    "https://generativelanguage.googleapis.com/v1beta/models/$modelId:generateContent?key=$encodedKey",
+                    "https://aiplatform.googleapis.com/v1/publishers/google/models/$modelId:generateContent?key=$encodedKey"
                 )
-                put(
-                    "generationConfig",
-                    JSONObject().apply {
-                        put("temperature", 0.1)
-                        put("maxOutputTokens", 512)
+            }
+            for (endpoint in urls) {
+                var conn: HttpURLConnection? = null
+                try {
+                    conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                        requestMethod = "POST"
+                        connectTimeout = 4_000
+                        readTimeout = 5_000
+                        doOutput = true
+                        setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                        setRequestProperty("x-goog-api-key", cleanKey)
                     }
-                )
-            }.toString()
-
-            conn = (URL(endpoint).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                connectTimeout = 4_000
-                readTimeout = 5_000
-                doOutput = true
-                setRequestProperty("Content-Type", "application/json; charset=UTF-8")
-                setRequestProperty("x-goog-api-key", cleanKey)
-            }
-            conn.outputStream.use { os ->
-                os.write(payload.toByteArray(Charsets.UTF_8))
-                os.flush()
-            }
-            if (conn.responseCode in 200..299) {
-                val body = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
-                val json = JSONObject(body)
-                val fixed = json.optJSONArray("candidates")
-                    ?.optJSONObject(0)
-                    ?.optJSONObject("content")
-                    ?.optJSONArray("parts")
-                    ?.optJSONObject(0)
-                    ?.optString("text")
-                    ?.trim()
-                    ?.trim('"', '\'', '`')
-                    .orEmpty()
-                if (fixed.isNotEmpty() && fixed.length <= trimmedInput.length * 2 + 40) {
-                    return@withContext TypoNormalizationResult(
-                        original = trimmedInput,
-                        normalized = fixed,
-                        wasCorrected = !fixed.equals(trimmedInput, ignoreCase = true),
-                        usedGemini = true
-                    )
+                    conn.outputStream.use { os ->
+                        os.write(payload.toByteArray(Charsets.UTF_8))
+                        os.flush()
+                    }
+                    if (conn.responseCode in 200..299) {
+                        val body = BufferedReader(InputStreamReader(conn.inputStream)).use { it.readText() }
+                        val json = JSONObject(body)
+                        val fixed = json.optJSONArray("candidates")
+                            ?.optJSONObject(0)
+                            ?.optJSONObject("content")
+                            ?.optJSONArray("parts")
+                            ?.optJSONObject(0)
+                            ?.optString("text")
+                            ?.trim()
+                            ?.trim('"', '\'', '`')
+                            .orEmpty()
+                        if (fixed.isNotEmpty() && fixed.length <= trimmedInput.length * 2 + 40) {
+                            return@withContext TypoNormalizationResult(
+                                original = trimmedInput,
+                                normalized = fixed,
+                                wasCorrected = !fixed.equals(trimmedInput, ignoreCase = true),
+                                usedGemini = true
+                            )
+                        }
+                    }
+                } catch (_: Exception) {
+                    // Try next endpoint/model
+                } finally {
+                    conn?.disconnect()
                 }
             }
-        } catch (_: Exception) {
-            // Fall back smoothly to local fuzzy normalization
-        } finally {
-            conn?.disconnect()
         }
         localResult
     }

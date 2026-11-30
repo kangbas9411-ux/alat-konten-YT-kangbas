@@ -211,8 +211,9 @@ code{background:#050806;border:1px solid var(--line);padding:1px 5px;border-radi
 
     <label class="label" for="lyrics">Lirik Lagu <span class="tiny" id="lyric-count">0/5000</span></label>
     <textarea id="lyrics" rows="6" maxlength="5000" placeholder="[Verse 1]&#10;Tulis lirik lagu di sini..."></textarea>
-    <div class="row" style="margin-top:7px">
-      <button class="btn" id="draft" type="button">Buat contoh lirik</button>
+    <div class="row" style="margin-top:7px;flex-wrap:wrap">
+      <button class="btn primary" id="ai-lyrics" type="button">✨ Buat Lirik AI</button>
+      <button class="btn" id="draft" type="button">Contoh lirik</button>
       <button class="btn" id="clear-lyrics" type="button">Hapus lirik</button>
     </div>
 
@@ -608,13 +609,14 @@ function mapModelForProvider(model,provider){
 
 async function apiJson(url,options){
   let res;
+  const activeFetch=(window.parent&&window.parent!==window&&window.parent.__kangbasEarlyBridgeInstalled&&typeof window.parent.fetch==='function')?window.parent.fetch.bind(window.parent):fetch;
   try{
-    res=await fetch(url,options);
+    res=await activeFetch(url,options);
   }catch(e){
     if(e instanceof TypeError&&location.protocol.startsWith('http')){
-      res=await fetch('/proxy?mode=api&target='+encodeURIComponent(url),options);
+      res=await activeFetch('/proxy?mode=api&target='+encodeURIComponent(url),options);
     }else if(e instanceof TypeError){
-      throw new Error('Koneksi diblokir CORS browser. Deploy index.html + folder functions/proxy.js ke Cloudflare Pages.');
+      throw new Error('Koneksi diblokir CORS browser. Deploy ke Cloudflare atau buka lewat aplikasi Android.');
     }else{throw e}
   }
   const text=await res.text().catch(()=>'');
@@ -1214,12 +1216,12 @@ async function generate(){
       const sub2=await submitWithRollingKeys(getOrderedCandidates(),{title:v2.title,lyrics:v2.lyrics,style:v2.effectiveStyle,model,kind,gender},reportRoll);
       v2.provider=sub2.provider;v2.taskId=sub2.taskId;v2.status='Diproses';save();renderTracks();
       await Promise.allSettled([
-        pollTaskUntilDone(sub1,(n,st)=>{v1.message=`KIE.AI · ${st} · ${n}/90`;$('progress').textContent=v1.message;save()}).then(vars=>finalizeGeneratedTrack(v1,vars[0])).catch(e=>{v1.status='Gagal';v1.message=e.message;save()}),
-        pollTaskUntilDone(sub2,(n,st)=>{v2.message=`KIE.AI · ${st} · ${n}/90`;save()}).then(vars=>finalizeGeneratedTrack(v2,vars[0])).catch(e=>{v2.status='Gagal';v2.message=e.message;save()})
+        pollTaskUntilDone(sub1,(n,st)=>{v1.message=`KIE.AI · ${st} · ${n}/90`;$('progress').textContent=v1.message;save();renderLatestPanel()}).then(vars=>finalizeGeneratedTrack(v1,vars[0])).catch(e=>{v1.status='Gagal';v1.message=e.message;save();renderLatestPanel()}),
+        pollTaskUntilDone(sub2,(n,st)=>{v2.message=`KIE.AI · ${st} · ${n}/90`;save();renderLatestPanel()}).then(vars=>finalizeGeneratedTrack(v2,vars[0])).catch(e=>{v2.status='Gagal';v2.message=e.message;save();renderLatestPanel()})
       ]);
     }else{
       v2.taskId=sub1.taskId;v2.status='Diproses';save();renderTracks();
-      const vars=await pollTaskUntilDone(sub1,(n,st)=>{const msg=`${getProviderMeta(sub1.provider).badge} · ${st} · ${n}/90`;v1.message=msg;v2.message=msg;$('progress').textContent=msg;save()});
+      const vars=await pollTaskUntilDone(sub1,(n,st)=>{const msg=`${getProviderMeta(sub1.provider).badge} · ${st} · ${n}/90`;v1.message=msg;v2.message=msg;$('progress').textContent=msg;save();renderLatestPanel()});
       if(vars[0])await finalizeGeneratedTrack(v1,vars[0]);
       if(vars[1])await finalizeGeneratedTrack(v2,vars[1]);
       else{v2.status='Gagal';v2.message='Variasi ke-2 tidak tersedia.';save()}
@@ -1229,7 +1231,6 @@ async function generate(){
     if(ok.length){
       $('connection').textContent='Selesai';
       $('progress').textContent=`Selesai: ${ok.length} lagu disimpan ke Library & IndexedDB.`;
-      $('latest').innerHTML=ok.map(t=>`<div class="track"><b>${esc(t.title)}</b> <span class="tag loc">${esc(getProviderMeta(t.provider).badge)}</span> ${t.hasLocalBlob?'<span class="tag offline">OFFLINE READY</span>':''}</div>`).join('');
     }else throw new Error(v1.message||'Gagal membuat lagu.');
   }catch(e){
     if(!v1.url){v1.status='Gagal';v1.message=e.message}
@@ -1238,6 +1239,124 @@ async function generate(){
     if(isRetryableKeyError(e.message,e.httpCode))showCreditExhaustedPopup(e.message);
   }finally{
     busy=false;$('generate').disabled=false;$('generate').textContent='BUAT LAGU (2 VARIASI)';renderTracks();
+  }
+}
+
+function getNativeGeminiFn(){
+  if(typeof window.KangbasNativeGemini==='function')return window.KangbasNativeGemini;
+  try{if(window.parent&&window.parent!==window&&typeof window.parent.KangbasNativeGemini==='function')return window.parent.KangbasNativeGemini;}catch{}
+  return null;
+}
+
+async function generateLyricsWithAi(){
+  const btn=$('ai-lyrics');
+  if(!btn||btn.disabled)return;
+  const rawTitle=$('title').value.trim();
+  const rawStyle=$('style').value.trim();
+  let topic=[rawTitle,rawStyle].filter(Boolean).join(' · ');
+  if(!topic){
+    const asked=prompt('Masukkan tema atau judul lagu untuk dibuatkan lirik AI:','Lagu pop Indonesia tentang semangat berkarya dan meraih harapan');
+    if(asked===null)return;
+    topic=asked.trim()||'Lagu pop Indonesia tentang semangat berkarya dan meraih harapan';
+    if(!$('title').value.trim())$('title').value=topic.slice(0,60);
+  }
+  const sys='Kamu adalah penulis lirik lagu profesional Indonesia. Tulis HANYA lirik lagu lengkap siap pakai dengan struktur [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Outro] tanpa penjelasan tambahan.';
+  const userPrompt=`Buatkan lirik lagu ${kind==='instrumental'?'vokal/tema':kind} (${gender==='f'?'vokal wanita':'vokal pria'}) untuk tema/judul & gaya musik: "${topic}". Buat rima yang enak dinyanyikan dan emosional.`;
+
+  btn.disabled=true;
+  const origLabel=btn.textContent;
+  btn.textContent='⏳ Membuat Lirik...';
+  $('progress').textContent='✨ Menyusun lirik lagu dengan AI...';
+
+  const activeFetch=(window.parent&&window.parent!==window&&window.parent.__kangbasEarlyBridgeInstalled&&typeof window.parent.fetch==='function')?window.parent.fetch.bind(window.parent):fetch;
+
+  try{
+    let lyricsText='';
+    const nativeFn=getNativeGeminiFn();
+    if(nativeFn){
+      try{
+        lyricsText=String(await nativeFn({prompt:userPrompt,systemInstruction:sys,temperature:0.75})||'').trim();
+      }catch{}
+    }
+
+    if(!lyricsText){
+      let gemKey='';
+      try{gemKey=(localStorage.getItem('kangbas_gemini_api_key_v1')||localStorage.getItem('sniper_yt_gemini_key_v1')||'').trim()}catch{}
+      if(gemKey){
+        const isAq=gemKey.startsWith('AQ.');
+        const enc=encodeURIComponent(gemKey);
+        const gemModels=['gemini-3.8-flash','gemini-2.5-flash'];
+        for(const gm of gemModels){
+          const eps=isAq
+            ?[`https://aiplatform.googleapis.com/v1/publishers/google/models/${gm}:generateContent?key=${enc}`,`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent?key=${enc}`]
+            :[`https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent?key=${enc}`,`https://aiplatform.googleapis.com/v1/publishers/google/models/${gm}:generateContent?key=${enc}`];
+          for(const ep of eps){
+            try{
+              const r=await activeFetch(ep,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':gemKey},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:userPrompt}]}]})});
+              const d=await r.json();
+              const txt=d?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if(r.ok&&txt&&txt.trim()){lyricsText=txt.trim();break}
+            }catch{}
+          }
+          if(lyricsText)break;
+        }
+      }
+    }
+
+    if(!lyricsText){
+      let oaiKey='';
+      try{oaiKey=(localStorage.getItem('kangbas_openai_api_key_v1')||'').trim()}catch{}
+      if(oaiKey){
+        try{
+          const r=await activeFetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+oaiKey},body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:sys},{role:'user',content:userPrompt}],temperature:0.75})});
+          const d=await r.json();
+          const txt=d?.choices?.[0]?.message?.content;
+          if(txt&&txt.trim())lyricsText=txt.trim();
+        }catch{}
+      }
+    }
+
+    if(!lyricsText){
+      const kiePool=getOrderedCandidates(getKeyItems(),'kie_ai').filter(x=>x.provider==='kie_ai');
+      for(const cand of kiePool){
+        const base=(cand.baseUrl||'https://api.kie.ai').replace(/\/+$/,'');
+        const attempts=[
+          {url:`${base}/gemini-3-8-flash-openai/v1/chat/completions`,model:'gemini-3-8-flash-openai'},
+          {url:`${base}/gemini-3-6-flash-openai/v1/chat/completions`,model:'gemini-3-6-flash-openai'},
+          {url:`${base}/gemini-3-flash/v1/chat/completions`,model:'gemini-3-flash'},
+          {url:`${base}/gemini-3-pro/v1/chat/completions`,model:'gemini-3-pro'},
+          {url:`${base}/gpt-5-2/v1/chat/completions`,model:'gpt-5-2'},
+          {url:`${base}/gemini-2.5-flash/v1/chat/completions`,model:'gemini-2.5-flash'},
+          {url:`${base}/v1/chat/completions`,model:'gpt-4o-mini'}
+        ];
+        for(const att of attempts){
+          try{
+            const r=await activeFetch(att.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+cand.key},body:JSON.stringify({model:att.model,messages:[{role:'system',content:sys},{role:'user',content:userPrompt}],stream:false})});
+            const d=await r.json();
+            const txt=d?.choices?.[0]?.message?.content||d?.data?.choices?.[0]?.message?.content||d?.output_text;
+            if(r.ok&&txt&&String(txt).trim()){lyricsText=String(txt).trim();break}
+          }catch{}
+        }
+        if(lyricsText)break;
+      }
+    }
+
+    if(!lyricsText){
+      throw new Error('Gagal membuat lirik AI. Pastikan API Key Gemini atau Kie.ai aktif di Pengaturan Kunci.');
+    }
+
+    $('lyrics').value=lyricsText.slice(0,5000);
+    $('lyrics').dispatchEvent(new Event('input'));
+    if(!$('style').value.trim()){
+      $('style').value='Indonesian pop, warm acoustic guitar, expressive vocals, 90 BPM';
+    }
+    $('progress').textContent='✅ Lirik AI berhasil dibuat! Siap dipakai untuk membuat lagu.';
+  }catch(e){
+    $('progress').textContent='⚠️ '+(e?.message||'Gagal membuat lirik AI.');
+    alert(e?.message||'Gagal membuat lirik AI.');
+  }finally{
+    btn.disabled=false;
+    btn.textContent=origLabel;
   }
 }
 
@@ -1425,6 +1544,24 @@ function renderTracks(){
     return `<article class="track ${isPlaying?'playing':''}" data-track-id="${esc(sid)}"><div class="track-head-stack"><div class="track-title-slim">${esc(t.title)}</div><div class="badges"><span class="tag ${badgeCls}">${stLabel}</span><span class="tag loc">${esc(prov.badge)}</span><span class="tag kind">${esc(kindLabel)}</span>${(t.hasLocalBlob||blobMemoryCache.has(sid))?'<span class="tag offline">OFFLINE READY</span>':''}</div></div><div class="track-body-row">${getTrackArtHtml(t)}${btns}</div>${(!hasAudio&&t.message)?`<div class="tiny" style="margin-top:6px;color:#ffb4b4">${esc(t.message)}</div>`:''}${covHtml}</article>`;
   }).join('');
   updateBottomLyricsPanel(playingTrackId,Boolean(playingTrackId&&!globalAudio.paused));
+  renderLatestPanel();
+}
+
+function renderLatestPanel(){
+  const latestEl=$('latest');
+  if(!latestEl)return;
+  const recent=tracks.slice(0,2);
+  if(!recent.length){latestEl.innerHTML='Belum ada lagu yang dibuat.';return}
+  latestEl.innerHTML=recent.map(t=>{
+    const sid=String(t.id),st=(t.status||'').toLowerCase(),badgeCls=st==='selesai'?'ok':(st==='gagal'?'err':'loc'),stLabel=st==='selesai'?'SUCCESS':esc(t.status||'PROSES');
+    const prov=getProviderMeta(t.provider);
+    const isPlaying=Boolean(playingTrackId===sid&&!globalAudio.paused);
+    const hasAudio=Boolean(t.hasLocalBlob||blobMemoryCache.has(sid)||(t.url&&!t.url.startsWith('blob:')));
+    const actionBtn=hasAudio
+      ?`<div class="row" style="margin-top:6px"><button class="card-btn play" onclick="togglePlayTrack('${esc(sid)}')">${isPlaying?'⏸ Jeda':'▶ Putar'}</button><button class="card-btn dl" onclick="downloadTrack('${esc(sid)}')">⬇ Unduh</button></div>`
+      :`<div class="tiny" style="margin-top:4px;color:${st==='gagal'?'#fca5a5':'#a7f3d0'}">${esc(t.message||'Memproses...')}</div>`;
+    return `<div class="track" style="margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(t.title)}</b><div class="badges"><span class="tag ${badgeCls}">${stLabel}</span><span class="tag loc">${esc(prov.badge)}</span></div></div>${actionBtn}</div>`;
+  }).join('');
 }
 
 function toggleCoverBox(id){const sid=String(id);if(openCoverIds.has(sid))openCoverIds.delete(sid);else{openCoverIds.add(sid);if(!(sid in coverDrafts)){const t=tracks.find(x=>String(x.id)===sid);coverDrafts[sid]=t?.lyrics||''}}renderTracks()}
@@ -1564,6 +1701,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.quer
 document.querySelectorAll('[data-provider-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.providerMode===providerMode);b.onclick=()=>{providerMode=b.dataset.providerMode;localStorage.setItem(MODE_KEY,providerMode);document.querySelectorAll('[data-provider-mode]').forEach(x=>x.classList.toggle('active',x===b))}});
 document.querySelectorAll('.choice[data-group]').forEach(b=>b.onclick=()=>{document.querySelectorAll(`[data-group="${b.dataset.group}"]`).forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.group==='kind'){kind=b.dataset.value;$('gender-wrap').classList.toggle('hidden',kind==='instrumental')}if(b.dataset.group==='gender')gender=b.dataset.value});
 $('lyrics').oninput=()=>$('lyric-count').textContent=$('lyrics').value.length+'/5000';
+$('ai-lyrics').onclick=generateLyricsWithAi;
 $('draft').onclick=()=>{$('lyrics').value='[Verse 1]\nDi setiap langkah yang kujalani\nAda harapan menemani hari\nWalau badai datang menguji\nKu tetap berdiri dan percaya\n\n[Chorus]\nJangan menyerah, terus melangkah\nHari yang indah pasti kan tiba\nSimpan harapan di dalam dada\nEsok menanti kita bahagia';$('lyrics').dispatchEvent(new Event('input'))};
 $('clear-lyrics').onclick=()=>{$('lyrics').value='';$('lyrics').dispatchEvent(new Event('input'))};
 $('clear-form').onclick=()=>{['title','lyrics','style'].forEach(x=>$(x).value='');$('lyrics').dispatchEvent(new Event('input'))};

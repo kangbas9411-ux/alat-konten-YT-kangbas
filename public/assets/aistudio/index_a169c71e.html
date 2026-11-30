@@ -1153,24 +1153,43 @@ $('generate').onclick = async () => {
     }
     const gemKey = (localStorage.getItem('kangbas_gemini_api_key_v1') || '').trim();
     if (!fixed && gemKey) {
-      const ep = gemKey.startsWith('AQ.')
-        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(gemKey)}`
-        : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(gemKey)}`;
-      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const tId = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
-      const gRes = await fetch(ep, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
-        signal: ctrl ? ctrl.signal : undefined,
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: typoPrompt }] }],
-          generationConfig: { temperature: 0.1, maxOutputTokens: 300 }
-        })
-      });
-      if (tId) clearTimeout(tId);
-      if (gRes.ok) {
-        const gj = await gRes.json();
-        fixed = gj?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+      const enc = encodeURIComponent(gemKey);
+      const isAq = gemKey.startsWith('AQ.');
+      const modelsToTry = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+      for (const gm of modelsToTry) {
+        const eps = isAq
+          ? [
+              `https://aiplatform.googleapis.com/v1/publishers/google/models/${gm}:generateContent?key=${enc}`,
+              `https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent?key=${enc}`
+            ]
+          : [
+              `https://generativelanguage.googleapis.com/v1beta/models/${gm}:generateContent?key=${enc}`,
+              `https://aiplatform.googleapis.com/v1/publishers/google/models/${gm}:generateContent?key=${enc}`
+            ];
+        for (const ep of eps) {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const tId = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
+          try {
+            const gRes = await fetch(ep, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
+              signal: ctrl ? ctrl.signal : undefined,
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: typoPrompt }] }],
+                generationConfig: { temperature: 0.1, maxOutputTokens: 300 }
+              })
+            });
+            if (gRes.ok) {
+              const gj = await gRes.json();
+              fixed = gj?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || '';
+              if (fixed) break;
+            }
+          } catch (_) {
+          } finally {
+            if (tId) clearTimeout(tId);
+          }
+        }
+        if (fixed) break;
       }
     }
     if (fixed && fixed.length <= prompt.length * 2 + 40) effectivePrompt = fixed;

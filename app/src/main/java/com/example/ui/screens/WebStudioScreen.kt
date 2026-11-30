@@ -515,7 +515,8 @@ fun WebStudioScreen(
 private class KangbasWebBridge(
     private val appContext: Context,
     private val webViewRef: WeakReference<WebView>? = null,
-    private val onOpenGlobalSettings: (() -> Unit)? = null
+    private val onOpenGlobalSettings: (() -> Unit)? = null,
+    private val onPortalBackStateChanged: ((Boolean) -> Unit)? = null
 ) {
     private val pendingFetchResults = ConcurrentHashMap<String, String>()
     private val pendingGeminiResults = ConcurrentHashMap<String, String>()
@@ -524,6 +525,13 @@ private class KangbasWebBridge(
     fun openGlobalSettings() {
         CoroutineScope(Dispatchers.Main).launch {
             onOpenGlobalSettings?.invoke()
+        }
+    }
+
+    @JavascriptInterface
+    fun setPortalBackState(canGoBackInApp: Boolean) {
+        CoroutineScope(Dispatchers.Main).launch {
+            onPortalBackStateChanged?.invoke(canGoBackInApp)
         }
     }
 
@@ -633,35 +641,38 @@ private class KangbasWebBridge(
             val jsonMode = req.optBoolean("jsonMode", false)
             val temperature = req.optDouble("temperature", 0.35).toFloat()
 
-            // Tier 1: Firebase AI Logic (gemini-3.8-flash)
+            // Tier 1: Firebase AI Logic (gemini-3.8-flash -> gemini-2.5-flash)
             var firebaseErr = ""
-            try {
-                val model = Firebase.ai.generativeModel(
-                    modelName = "gemini-3.8-flash",
-                    systemInstruction = if (sysInst.isNotEmpty()) content { text(sysInst) } else null,
-                    generationConfig = generationConfig {
-                        this.temperature = temperature
-                        if (jsonMode) {
-                            this.responseMimeType = "application/json"
+            val candidateModels = listOf("gemini-3.8-flash", "gemini-2.5-flash")
+            for (modelName in candidateModels) {
+                try {
+                    val model = Firebase.ai.generativeModel(
+                        modelName = modelName,
+                        systemInstruction = if (sysInst.isNotEmpty()) content { text(sysInst) } else null,
+                        generationConfig = generationConfig {
+                            this.temperature = temperature
+                            if (jsonMode) {
+                                this.responseMimeType = "application/json"
+                            }
                         }
+                    )
+                    val inputContent = content {
+                        if (mediaBase64.isNotEmpty()) {
+                            val mediaBytes = Base64.decode(mediaBase64, Base64.DEFAULT)
+                            inlineData(mediaBytes, mimeType)
+                        }
+                        text(prompt)
                     }
-                )
-                val inputContent = content {
-                    if (mediaBase64.isNotEmpty()) {
-                        val mediaBytes = Base64.decode(mediaBase64, Base64.DEFAULT)
-                        inlineData(mediaBytes, mimeType)
+                    val response = kotlinx.coroutines.runBlocking {
+                        model.generateContent(inputContent)
                     }
-                    text(prompt)
+                    val text = response.text?.trim().orEmpty()
+                    if (text.isNotEmpty()) {
+                        return JSONObject().put("ok", true).put("text", text).toString()
+                    }
+                } catch (e: Exception) {
+                    firebaseErr = e.localizedMessage.orEmpty()
                 }
-                val response = kotlinx.coroutines.runBlocking {
-                    model.generateContent(inputContent)
-                }
-                val text = response.text?.trim().orEmpty()
-                if (text.isNotEmpty()) {
-                    return JSONObject().put("ok", true).put("text", text).toString()
-                }
-            } catch (e: Exception) {
-                firebaseErr = e.localizedMessage.orEmpty()
             }
 
             val repo = StudioIntegrationRepository.getInstance(appContext)
@@ -926,6 +937,8 @@ private fun fetchProxiedQuranResource(rawUrl: String?): WebResourceResponse? {
                 host.endsWith(".everyayah.com") ||
                 host == "equran.id" ||
                 host.endsWith(".equran.id") ||
+                host.endsWith(".neo.id") ||
+                host.endsWith("quranicaudio.com") ||
                 host.endsWith(".islamic.network")
             )
         if (!allowed) {
@@ -1482,24 +1495,26 @@ private fun buildEarlyHeadBridgeScript(): String {
               var bodyBase64 = null;
               var rawBody = init && init.body !== undefined ? init.body : null;
               if (rawBody !== null && rawBody !== undefined) {
+                var rawTag = '';
+                try { rawTag = Object.prototype.toString.call(rawBody); } catch (e) {}
                 if (typeof rawBody === 'string') {
                   bodyStr = rawBody;
-                } else if (typeof URLSearchParams !== 'undefined' && rawBody instanceof URLSearchParams) {
+                } else if ((typeof URLSearchParams !== 'undefined' && rawBody instanceof URLSearchParams) || rawTag === '[object URLSearchParams]') {
                   bodyStr = rawBody.toString();
                   if (!headersMap['content-type'] && !headersMap['Content-Type']) {
                     headersMap['Content-Type'] = 'application/x-www-form-urlencoded;charset=UTF-8';
                   }
-                } else if (typeof FormData !== 'undefined' && rawBody instanceof FormData) {
+                } else if ((typeof FormData !== 'undefined' && rawBody instanceof FormData) || rawTag === '[object FormData]') {
                   var tmpReq = new Response(rawBody);
                   var mCt = tmpReq.headers.get('content-type');
                   if (mCt) headersMap['Content-Type'] = mCt;
                   bodyBase64 = bufToB64(await tmpReq.arrayBuffer());
-                } else if (typeof Blob !== 'undefined' && rawBody instanceof Blob) {
+                } else if ((typeof Blob !== 'undefined' && rawBody instanceof Blob) || rawTag === '[object Blob]' || rawTag === '[object File]' || typeof rawBody.arrayBuffer === 'function') {
                   if (rawBody.type && !headersMap['content-type'] && !headersMap['Content-Type']) {
                     headersMap['Content-Type'] = rawBody.type;
                   }
                   bodyBase64 = bufToB64(await rawBody.arrayBuffer());
-                } else if (rawBody instanceof ArrayBuffer) {
+                } else if (rawBody instanceof ArrayBuffer || rawTag === '[object ArrayBuffer]') {
                   bodyBase64 = bufToB64(rawBody);
                 } else if (ArrayBuffer.isView(rawBody)) {
                   bodyBase64 = bufToB64(rawBody.buffer.slice(rawBody.byteOffset, rawBody.byteOffset + rawBody.byteLength));
@@ -1567,6 +1582,8 @@ fun KangbasWebPortalScreen(
     var liveLoadError by remember { mutableStateOf<String?>(null) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var canGoBack by remember { mutableStateOf(false) }
+    var portalHasInternalBack by remember { mutableStateOf(false) }
+    var lastBackPressMs by remember { mutableStateOf(0L) }
 
     val pendingFileCallback = remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
     val singleFileLauncher = rememberLauncherForActivityResult(
@@ -1596,16 +1613,45 @@ fun KangbasWebPortalScreen(
 
     androidx.compose.runtime.LaunchedEffect(useLiveMode) {
         liveLoadError = null
+        portalHasInternalBack = false
         val target = if (useLiveMode) KANGBAS_LIVE_URL else PORTAL_LOCAL_URL
         webViewRef?.loadUrl(target)
     }
 
-    BackHandler(enabled = canGoBack || onBack != null) {
+    BackHandler(enabled = true) {
         val currentWebView = webViewRef
-        if (currentWebView != null && currentWebView.canGoBack()) {
-            currentWebView.goBack()
-        } else {
-            onBack?.invoke()
+        if (currentWebView == null) {
+            if (onBack != null) {
+                onBack()
+            } else {
+                val now = android.os.SystemClock.elapsedRealtime()
+                if (now - lastBackPressMs <= 2000L) {
+                    (context as? android.app.Activity)?.finish()
+                } else {
+                    lastBackPressMs = now
+                    Toast.makeText(context, "Tekan kembali sekali lagi untuk keluar", Toast.LENGTH_SHORT).show()
+                }
+            }
+            return@BackHandler
+        }
+        currentWebView.evaluateJavascript(
+            "(function(){try{return Boolean(window.__kangbasHandleBack && window.__kangbasHandleBack());}catch(e){return false;}})();"
+        ) { rawResult ->
+            val handledInPortal = rawResult?.trim()?.equals("true", ignoreCase = true) == true
+            if (handledInPortal) return@evaluateJavascript
+            if (currentWebView.canGoBack()) {
+                currentWebView.goBack()
+            } else if (onBack != null) {
+                onBack()
+            } else {
+                val now = android.os.SystemClock.elapsedRealtime()
+                if (now - lastBackPressMs <= 2000L) {
+                    (context as? android.app.Activity)?.finish()
+                } else {
+                    lastBackPressMs = now
+                    Toast.makeText(context, "Tekan kembali sekali lagi untuk keluar", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 
@@ -1693,7 +1739,8 @@ fun KangbasWebPortalScreen(
                             val bridge = KangbasWebBridge(
                                 appContext = ctx.applicationContext,
                                 webViewRef = WeakReference(this),
-                                onOpenGlobalSettings = onOpenIntegrations
+                                onOpenGlobalSettings = onOpenIntegrations,
+                                onPortalBackStateChanged = { portalHasInternalBack = it }
                             )
                             addJavascriptInterface(bridge, "KangbasAndroid")
 

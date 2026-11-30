@@ -836,11 +836,11 @@
       </div>
       <div class="key-summary-row">
         <div class="key-status-pills">
-          <span id="ytKeySummaryPill" class="pill warn">YouTube Key: Belum diatur</span>
-          <span id="geminiKeySummaryPill" class="pill">Gemini Key: Opsional</span>
+          <span id="geminiKeySummaryPill" class="pill">1. Gemini Key: Opsional</span>
+          <span id="ytKeySummaryPill" class="pill warn">2. YouTube/Console Key: Belum diatur</span>
         </div>
         <button id="toggleKeyPanelBtn" type="button" class="btn btn-outline-red btn-sm">
-          🔑 Atur API Key Google
+          🔑 Atur 2 Kunci API
         </button>
       </div>
     </div>
@@ -848,43 +848,43 @@
     <!-- Dedicated API Keys Configuration -->
     <section id="apiKeyPanel" class="key-panel">
       <div class="panel-title">
-        <span>🔑 Pengaturan API Key Khusus Sniper YT</span>
+        <span>🔑 Pengaturan 2 Kolom Kunci Sniper YT</span>
         <button id="closeKeyPanelBtn" type="button" class="btn btn-sm">Tutup</button>
       </div>
       <p class="key-help" style="margin-top:0">
-        Disimpan terpisah di <code>localStorage</code> perangkat khusus untuk Sniper YT. Sama sekali tidak menyentuh atau memotong kredit Kie.ai.
+        Tersedia 2 kolom kunci terpisah (tersimpan di perangkat, 0 kredit Kie.ai terpakai): kolom 1 untuk Gemini AI Studio dan kolom 2 untuk YouTube Data API v3 / Google Cloud Console.
       </p>
 
-      <!-- YouTube Data API v3 Keys -->
+      <!-- Kolom 1: Google Gemini API Key -->
       <div class="key-block">
         <div class="key-block-header">
-          <span class="key-block-title">a) YouTube Data API v3 Key (Multi-Key &amp; Rotasi Otomatis)</span>
-          <button type="button" class="btn btn-sm" onclick="openExternal('https://console.cloud.google.com')">
-            Google Cloud Console ↗
-          </button>
-        </div>
-        <div class="key-help">
-          Tempel 1 atau lebih API Key YouTube v3 (1 key per baris). Jika kuota harian satu key habis, Sniper YT otomatis beralih ke key berikutnya.
-        </div>
-        <textarea id="ytKeysInput" class="field" placeholder="AIzaSy...key1&#10;AIzaSy...key2&#10;AIzaSy...key3"></textarea>
-        <div id="ytKeyPoolList" class="key-pool-list"></div>
-      </div>
-
-      <!-- Google Gemini API Key -->
-      <div class="key-block">
-        <div class="key-block-header">
-          <span class="key-block-title">b) Google Gemini API Key (Anti-Typo Cerdas &amp; Analisis Video)</span>
-          <button type="button" class="btn btn-sm" onclick="openExternal('https://aistudio.google.com')">
+          <span class="key-block-title">1. Kunci Gemini (Google AI Studio)</span>
+          <button type="button" class="btn btn-sm" onclick="openExternal('https://aistudio.google.com/apikey')">
             Google AI Studio ↗
           </button>
         </div>
         <div class="key-help">
-          Opsional namun disarankan untuk koreksi typo tingkat lanjut dan ringkasan ide konten otomatis (gratis kuota Google AI Studio).
+          Digunakan untuk anti-typo cerdas &amp; analisis ide video otomatis (kuota gratis Google AI Studio).
         </div>
         <div class="input-with-btn">
-          <input id="geminiKeyInput" type="password" class="field" placeholder="AIzaSy... (Google Gemini API Key)" />
+          <input id="geminiKeyInput" type="password" class="field" placeholder="AIzaSy... atau AQ.... (Kunci Gemini)" />
           <button id="toggleGeminiVisibilityBtn" type="button" class="btn btn-sm">Lihat</button>
         </div>
+      </div>
+
+      <!-- Kolom 2: YouTube Data API v3 / Google Cloud Console Keys -->
+      <div class="key-block">
+        <div class="key-block-header">
+          <span class="key-block-title">2. Kunci YouTube / Console (Google Cloud Console)</span>
+          <button type="button" class="btn btn-sm" onclick="openExternal('https://console.cloud.google.com/apis/credentials')">
+            Google Cloud Console ↗
+          </button>
+        </div>
+        <div class="key-help">
+          Tempel 1 atau lebih API Key YouTube Data API v3 dari Google Cloud Console (1 kunci per baris). Otomatis rotasi jika kuota harian habis.
+        </div>
+        <textarea id="ytKeysInput" class="field" placeholder="AIzaSy...key1&#10;AIzaSy...key2&#10;AIzaSy...key3"></textarea>
+        <div id="ytKeyPoolList" class="key-pool-list"></div>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -1396,7 +1396,11 @@
           state.ytKeys = parseKeysInput(localStorage.getItem(STORAGE_KEYS.YT_KEYS) || '');
         } catch (e) { state.ytKeys = []; }
         try {
-          state.geminiKey = (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '').trim();
+          state.geminiKey = (
+            localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) ||
+            localStorage.getItem('kangbas_gemini_api_key_v1') ||
+            ''
+          ).trim();
         } catch (e) { state.geminiKey = ''; }
         try {
           state.favorites = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || '[]') || [];
@@ -1451,25 +1455,25 @@
 
         if (total === 0) {
           els.ytKeySummaryPill.className = 'pill warn';
-          els.ytKeySummaryPill.textContent = 'YouTube Key: Belum diatur';
+          els.ytKeySummaryPill.textContent = '2. YouTube/Console Key: Belum diatur';
         } else {
           var usable = total - exhausted - invalid;
           if (usable <= 0) {
             els.ytKeySummaryPill.className = 'pill err';
-            els.ytKeySummaryPill.textContent = 'YouTube Key: ' + total + ' key (Kuota habis/Error)';
+            els.ytKeySummaryPill.textContent = '2. YouTube Key: ' + total + ' key (Kuota habis/Error)';
           } else {
             els.ytKeySummaryPill.className = 'pill ok';
             var activeNum = activeIdx >= 0 ? (activeIdx + 1) : 1;
-            els.ytKeySummaryPill.textContent = 'YouTube Key #' + activeNum + '/' + total + ' Siap';
+            els.ytKeySummaryPill.textContent = '2. YouTube Key #' + activeNum + '/' + total + ' Siap';
           }
         }
 
         if (state.geminiKey) {
           els.geminiKeySummaryPill.className = 'pill ok';
-          els.geminiKeySummaryPill.textContent = 'Gemini Key: Aktif (' + maskKey(state.geminiKey) + ')';
+          els.geminiKeySummaryPill.textContent = '1. Gemini Key: Aktif (' + maskKey(state.geminiKey) + ')';
         } else {
           els.geminiKeySummaryPill.className = 'pill';
-          els.geminiKeySummaryPill.textContent = 'Gemini Key: Opsional (Anti-Typo Lokal Aktif)';
+          els.geminiKeySummaryPill.textContent = '1. Gemini Key: Opsional (Anti-Typo Lokal Aktif)';
         }
 
         els.favTabCount.textContent = String(state.favorites.length);
@@ -1495,14 +1499,19 @@
 
         localStorage.setItem(STORAGE_KEYS.YT_KEYS, keys.join('\n'));
         localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, gemKey);
+        if (gemKey) {
+          try { localStorage.setItem('kangbas_gemini_api_key_v1', gemKey); } catch (e) {}
+        }
         persistKeyStates();
 
         updateKeyStatusUI();
 
-        if (keys.length === 0) {
-          showToast('YouTube API Key masih kosong. Masukkan minimal 1 key valid.');
+        if (keys.length === 0 && gemKey) {
+          showToast('Kunci Gemini tersimpan! Isi juga kolom 2 (Kunci YouTube / Console) untuk riset YouTube.');
+        } else if (keys.length === 0) {
+          showToast('Kolom 2 (YouTube / Console Key) masih kosong. Masukkan minimal 1 key valid.');
         } else {
-          showToast('Tersimpan! ' + keys.length + ' YouTube Key terdeteksi & siap digunakan.');
+          showToast('Tersimpan! ' + (gemKey ? 'Gemini Key + ' : '') + keys.length + ' YouTube/Console Key aktif.');
           els.apiKeyPanel.classList.add('hidden');
         }
       }
@@ -1648,15 +1657,18 @@
         try {
           var isAqTypo = geminiKey.indexOf('AQ.') === 0;
           var encTypo = encodeURIComponent(geminiKey);
-          var typoEndpoints = isAqTypo
-            ? [
-                'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encTypo,
-                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encTypo
-              ]
-            : [
-                'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encTypo,
-                'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encTypo
-              ];
+          var gemModelsTypo = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+          var typoEndpoints = [];
+          for (var mi = 0; mi < gemModelsTypo.length; mi++) {
+            var gm = gemModelsTypo[mi];
+            if (isAqTypo) {
+              typoEndpoints.push('https://aiplatform.googleapis.com/v1/publishers/google/models/' + gm + ':generateContent?key=' + encTypo);
+              typoEndpoints.push('https://generativelanguage.googleapis.com/v1beta/models/' + gm + ':generateContent?key=' + encTypo);
+            } else {
+              typoEndpoints.push('https://generativelanguage.googleapis.com/v1beta/models/' + gm + ':generateContent?key=' + encTypo);
+              typoEndpoints.push('https://aiplatform.googleapis.com/v1/publishers/google/models/' + gm + ':generateContent?key=' + encTypo);
+            }
+          }
 
           for (var ei = 0; ei < typoEndpoints.length; ei++) {
             var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -2733,15 +2745,18 @@
           if (!txt && state.geminiKey) {
             var isAq = state.geminiKey.indexOf('AQ.') === 0;
             var encGem = encodeURIComponent(state.geminiKey);
-            var gemEndpoints = isAq
-              ? [
-                  'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encGem,
-                  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encGem
-                ]
-              : [
-                  'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encGem,
-                  'https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=' + encGem
-                ];
+            var gemModelsList = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+            var gemEndpoints = [];
+            for (var gmi = 0; gmi < gemModelsList.length; gmi++) {
+              var gmId = gemModelsList[gmi];
+              if (isAq) {
+                gemEndpoints.push('https://aiplatform.googleapis.com/v1/publishers/google/models/' + gmId + ':generateContent?key=' + encGem);
+                gemEndpoints.push('https://generativelanguage.googleapis.com/v1beta/models/' + gmId + ':generateContent?key=' + encGem);
+              } else {
+                gemEndpoints.push('https://generativelanguage.googleapis.com/v1beta/models/' + gmId + ':generateContent?key=' + encGem);
+                gemEndpoints.push('https://aiplatform.googleapis.com/v1/publishers/google/models/' + gmId + ':generateContent?key=' + encGem);
+              }
+            }
             var lastGemErr = 'Gagal menghubungi Gemini API';
             for (var gi = 0; gi < gemEndpoints.length; gi++) {
               var resp = await fetch(gemEndpoints[gi], {

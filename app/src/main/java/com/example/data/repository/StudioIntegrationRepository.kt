@@ -572,7 +572,7 @@ class StudioIntegrationRepository private constructor(context: Context) {
             )
         }
 
-        val modelsToTry = listOf("gemini-2.5-flash", "gemini-2.0-flash")
+        val modelsToTry = listOf("gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash")
         var lastError = "Gagal menghubungi Gemini API."
         val encodedKey = java.net.URLEncoder.encode(cleanKey, "UTF-8")
         val isVertexExpressKey = cleanKey.startsWith("AQ.")
@@ -710,7 +710,7 @@ class StudioIntegrationRepository private constructor(context: Context) {
 
         // 2. Try Firebase AI Logic (built-in Gemini from app/Google auth)
         var firebaseError = ""
-        for (fbModelName in listOf("gemini-2.5-flash", "gemini-3.8-flash")) {
+        for (fbModelName in listOf("gemini-3.8-flash", "gemini-2.5-flash")) {
             try {
                 val model = Firebase.ai.generativeModel(
                     modelName = fbModelName,
@@ -732,7 +732,7 @@ class StudioIntegrationRepository private constructor(context: Context) {
         }
 
         // 3. Fallback to active Kie.ai API key pool using Gemini / GPT model
-        val kieResult = sendKieChatInternal(history = history, requestedModel = "gemini-2.5-flash", allowGeminiFallback = false)
+        val kieResult = sendKieChatInternal(history = history, requestedModel = "gemini-3-8-flash-openai", allowGeminiFallback = false)
         if (kieResult is KieChatCompletionResult.Success) {
             return@withContext kieResult
         }
@@ -911,10 +911,12 @@ class StudioIntegrationRepository private constructor(context: Context) {
         }.toString()
 
         val standardFallbacks = listOf(
-            "$base/gemini-2.5-flash/v1/chat/completions" to chatPayload("gemini-2.5-flash"),
+            "$base/gemini-3-8-flash-openai/v1/chat/completions" to chatPayload("gemini-3-8-flash-openai"),
+            "$base/gemini-3-6-flash-openai/v1/chat/completions" to chatPayload("gemini-3-6-flash-openai"),
             "$base/gemini-3-flash/v1/chat/completions" to chatPayload("gemini-3-flash"),
-            "$base/gemini-2.5-pro/v1/chat/completions" to chatPayload("gemini-2.5-pro"),
+            "$base/gemini-3-pro/v1/chat/completions" to chatPayload("gemini-3-pro"),
             "$base/gpt-5-2/v1/chat/completions" to chatPayload("gpt-5-2"),
+            "$base/gemini-2.5-flash/v1/chat/completions" to chatPayload("gemini-2.5-flash"),
             "$base/codex/v1/responses" to codexBody,
             "$base/v1/chat/completions" to chatPayload("gpt-4o-mini"),
             "$base/v1/chat/completions" to chatPayload("gpt-4o"),

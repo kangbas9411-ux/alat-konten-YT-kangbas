@@ -75,7 +75,8 @@ function corsHeaders(extra) {
   const h = new Headers(extra || {});
   h.set('Access-Control-Allow-Origin', '*');
   h.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  h.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key, X-Runway-Version, xi-api-key, Accept');
+  h.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-API-Key, X-Runway-Version, xi-api-key, x-goog-api-key, Accept, Range');
+  h.set('Access-Control-Expose-Headers', 'Content-Length, Content-Range, Accept-Ranges, Content-Type');
   return h;
 }
 
@@ -105,25 +106,37 @@ async function handleProxy(request, reqUrl) {
     method: request.method === 'POST' ? 'POST' : 'GET',
     headers: {}
   };
-  const auth = request.headers.get('Authorization');
-  const xApiKey = request.headers.get('X-API-Key');
-  const xRunwayVer = request.headers.get('X-Runway-Version');
-  const xiApiKey = request.headers.get('xi-api-key');
-  const contentType = request.headers.get('Content-Type');
-  const accept = request.headers.get('Accept');
-  if (auth) init.headers['Authorization'] = auth;
-  if (xApiKey) init.headers['X-API-Key'] = xApiKey;
-  if (xRunwayVer) init.headers['X-Runway-Version'] = xRunwayVer;
-  if (xiApiKey) init.headers['xi-api-key'] = xiApiKey;
-  if (contentType) init.headers['Content-Type'] = contentType;
-  if (accept) init.headers['Accept'] = accept;
+  for (const hName of ['Authorization', 'X-API-Key', 'X-Runway-Version', 'xi-api-key', 'x-goog-api-key', 'Content-Type', 'Accept', 'Range']) {
+    const val = request.headers.get(hName);
+    if (val) init.headers[hName] = val;
+  }
   if (init.method === 'POST') {
     init.body = await request.arrayBuffer();
   }
   const upstream = await fetch(target.toString(), init);
   const outHeaders = corsHeaders();
-  const upType = upstream.headers.get('Content-Type');
-  if (upType) outHeaders.set('Content-Type', upType);
+  for (const hName of ['Content-Type', 'Content-Length', 'Content-Range', 'Accept-Ranges']) {
+    const hVal = upstream.headers.get(hName);
+    if (hVal) outHeaders.set(hName, hVal);
+  }
+  return new Response(upstream.body, { status: upstream.status, headers: outHeaders });
+}
+
+async function handleQuranProxy(request, reqUrl) {
+  const targetRaw = reqUrl.searchParams.get('url') || reqUrl.searchParams.get('target') || '';
+  const target = isAllowedPublicTarget(targetRaw);
+  if (!target) {
+    return new Response('URL Quran tidak valid.', { status: 400, headers: corsHeaders() });
+  }
+  const reqHeaders = { 'User-Agent': 'Mozilla/5.0 (compatible; KangbasStudio/1.0)', 'Accept': '*/*' };
+  const rangeHdr = request.headers.get('Range');
+  if (rangeHdr) reqHeaders['Range'] = rangeHdr;
+  const upstream = await fetch(target.toString(), { headers: reqHeaders });
+  const outHeaders = corsHeaders();
+  for (const hName of ['Content-Type', 'Content-Length', 'Content-Range', 'Accept-Ranges']) {
+    const hVal = upstream.headers.get(hName);
+    if (hVal) outHeaders.set(hName, hVal);
+  }
   return new Response(upstream.body, { status: upstream.status, headers: outHeaders });
 }
 
@@ -153,19 +166,29 @@ async function handleTranscribe(request, env) {
     });
   }
   if (!hasServerKey) {
-    return new Response(JSON.stringify({ error: 'GEMINI_API_KEY belum disetel di Cloudflare Worker. Gunakan kunci Gemini di menu Pengaturan web.' }), {
+    return new Response(JSON.stringify({ needsClientKey: true, error: 'GEMINI_API_KEY belum disetel di Cloudflare Worker. Gunakan kunci Gemini di menu Pengaturan web.' }), {
       status: 400,
       headers: corsHeaders({ 'Content-Type': 'application/json; charset=utf-8' })
     });
   }
   const bodyText = await request.text();
-  const gemResp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(env.GEMINI_API_KEY), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: bodyText
+  const models = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+  let lastResp = null;
+  for (const model of models) {
+    const gemResp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(env.GEMINI_API_KEY), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+      body: bodyText
+    });
+    lastResp = gemResp;
+    if (gemResp.ok) {
+      return new Response(gemResp.body, { status: gemResp.status, headers: corsHeaders({ 'Content-Type': 'application/json; charset=utf-8' }) });
+    }
+  }
+  return new Response(lastResp ? lastResp.body : JSON.stringify({ error: 'Gemini error' }), {
+    status: lastResp ? lastResp.status : 500,
+    headers: corsHeaders({ 'Content-Type': 'application/json; charset=utf-8' })
   });
-  const outHeaders = corsHeaders({ 'Content-Type': 'application/json; charset=utf-8' });
-  return new Response(gemResp.body, { status: gemResp.status, headers: outHeaders });
 }
 
 export default {
@@ -188,6 +211,9 @@ export default {
     }
     if (path === '/proxy') {
       return handleProxy(request, reqUrl);
+    }
+    if (path === '/quran-proxy') {
+      return handleQuranProxy(request, reqUrl);
     }
     if (path === '/youtube-proxy') {
       return handleYoutubeProxy(reqUrl);
@@ -2587,15 +2613,19 @@ export default {
     return null;
   }
 
-  async function webFetchJsonWithCors(url, headers) {
+  async function webFetchWithCors(url, options) {
     try {
-      return await fetch(url, { method: 'GET', headers: headers });
+      return await fetch(url, options);
     } catch (e) {
-      if (location && location.protocol && location.protocol.indexOf('http') === 0) {
-        return await fetch('/proxy?mode=api&target=' + encodeURIComponent(url), { method: 'GET', headers: headers });
+      if (location && location.protocol && location.protocol.indexOf('http') === 0 && location.hostname !== 'appassets.androidplatform.net') {
+        return await fetch('/proxy?mode=api&target=' + encodeURIComponent(url), options);
       }
       throw e;
     }
+  }
+
+  async function webFetchJsonWithCors(url, headers) {
+    return await webFetchWithCors(url, { method: 'GET', headers: headers });
   }
 
   function resolveWebBaseUrl(provId, bases) {
@@ -2793,30 +2823,50 @@ export default {
       ? 'Kamu adalah asisten AI bergaya Google Gemini di platform Lemari Kangbas (kangbas.my.id). Jawab cerdas, rapi, terstruktur dengan poin jelas, ramah, dan gunakan Bahasa Indonesia kecuali pengguna meminta bahasa lain.'
       : 'Kamu adalah asisten AI bergaya ChatGPT (OpenAI GPT) di platform Lemari Kangbas (kangbas.my.id). Jawab analitis, ringkas, to-the-point, dan solutif dalam Bahasa Indonesia kecuali pengguna meminta bahasa lain.';
 
+    var lastGemChatErr = '';
     if (isGemini) {
       var gemKey = getGeminiKey();
       if (gemKey) {
-        try {
-          var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(gemKey);
-          var gContents = [];
-          for (var gIdx = 0; gIdx < recent.length; gIdx++) {
-            var gm = recent[gIdx];
-            if (!gm || !gm.text || (gIdx === 0 && gm.role === 'bot')) continue;
-            gContents.push({ role: gm.role === 'user' ? 'user' : 'model', parts: [{ text: gm.text }] });
+        var isAq = gemKey.indexOf('AQ.') === 0;
+        var encGem = encodeURIComponent(gemKey);
+        var gemModels = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+        var gContents = [];
+        for (var gIdx = 0; gIdx < recent.length; gIdx++) {
+          var gm = recent[gIdx];
+          if (!gm || !gm.text || (gIdx === 0 && gm.role === 'bot')) continue;
+          gContents.push({ role: gm.role === 'user' ? 'user' : 'model', parts: [{ text: gm.text }] });
+        }
+        if (!gContents.length) gContents.push({ role: 'user', parts: [{ text: latestMsg }] });
+        for (var gmIdx = 0; gmIdx < gemModels.length; gmIdx++) {
+          var gmModel = gemModels[gmIdx];
+          var eps = isAq
+            ? [
+                'https://aiplatform.googleapis.com/v1/publishers/google/models/' + gmModel + ':generateContent?key=' + encGem,
+                'https://generativelanguage.googleapis.com/v1beta/models/' + gmModel + ':generateContent?key=' + encGem
+              ]
+            : [
+                'https://generativelanguage.googleapis.com/v1beta/models/' + gmModel + ':generateContent?key=' + encGem,
+                'https://aiplatform.googleapis.com/v1/publishers/google/models/' + gmModel + ':generateContent?key=' + encGem
+              ];
+          for (var eIdx = 0; eIdx < eps.length; eIdx++) {
+            try {
+              var gResp = await webFetchWithCors(eps[eIdx], {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: sysPrompt }] },
+                  contents: gContents
+                })
+              });
+              var gJson = await gResp.json().catch(function () { return {}; });
+              var gTxt = gJson && gJson.candidates && gJson.candidates[0] && gJson.candidates[0].content && gJson.candidates[0].content.parts && gJson.candidates[0].content.parts[0] && gJson.candidates[0].content.parts[0].text;
+              if (gResp.ok && gTxt) return gTxt;
+              if (gJson && gJson.error && gJson.error.message) lastGemChatErr = gJson.error.message;
+            } catch (gemErr) {
+              lastGemChatErr = (gemErr && gemErr.message) ? gemErr.message : lastGemChatErr;
+            }
           }
-          if (!gContents.length) gContents.push({ role: 'user', parts: [{ text: latestMsg }] });
-          var gResp = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: sysPrompt }] },
-              contents: gContents
-            })
-          });
-          var gJson = await gResp.json();
-          var gTxt = gJson && gJson.candidates && gJson.candidates[0] && gJson.candidates[0].content && gJson.candidates[0].content.parts && gJson.candidates[0].content.parts[0] && gJson.candidates[0].content.parts[0].text;
-          if (gTxt) return gTxt;
-        } catch (gemErr) {}
+        }
       }
 
       if (window.KangbasNativeGemini) {
@@ -2846,12 +2896,12 @@ export default {
       openaiMsgs.push({ role: cm.role === 'user' ? 'user' : 'assistant', content: cm.text });
     }
 
-    var targetModel = mode === 'gpt-4o' ? 'gpt-4o' : (mode === 'gpt-5-2' ? 'gpt-5.2' : (mode === 'gpt-4o-mini' ? 'gpt-4o-mini' : 'gemini-2.5-flash'));
+    var targetModel = mode === 'gpt-4o' ? 'gpt-4o' : (mode === 'gpt-5-2' ? 'gpt-5.2' : (mode === 'gpt-4o-mini' ? 'gpt-4o-mini' : 'gemini-3-8-flash-openai'));
     var openAiKey = getOpenAiKey();
     if (!isGemini && openAiKey) {
       try {
         var directModel = targetModel === 'gpt-5.2' ? 'gpt-4o' : targetModel;
-        var oResp = await fetch('https://api.openai.com/v1/chat/completions', {
+        var oResp = await webFetchWithCors('https://api.openai.com/v1/chat/completions', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -2873,31 +2923,50 @@ export default {
     var kieKeys = getKieCandidates();
     if (kieKeys.length > 0) {
       var base = (getBaseUrls().kieBaseUrl || 'https://api.kie.ai').replace(/\/+$/, '');
-      var modelsToTry = isGemini ? ['gemini-2.5-flash', 'gpt-4o-mini'] : [targetModel];
+      var kieAttempts = isGemini
+        ? [
+            { url: base + '/gemini-3-8-flash-openai/v1/chat/completions', model: 'gemini-3-8-flash-openai' },
+            { url: base + '/gemini-3-6-flash-openai/v1/chat/completions', model: 'gemini-3-6-flash-openai' },
+            { url: base + '/gemini-3-flash/v1/chat/completions', model: 'gemini-3-flash' },
+            { url: base + '/gemini-3-pro/v1/chat/completions', model: 'gemini-3-pro' },
+            { url: base + '/gpt-5-2/v1/chat/completions', model: 'gpt-5-2' },
+            { url: base + '/gemini-2.5-flash/v1/chat/completions', model: 'gemini-2.5-flash' },
+            { url: base + '/v1/chat/completions', model: 'gpt-4o-mini' }
+          ]
+        : [
+            { url: base + '/gpt-5-2/v1/chat/completions', model: 'gpt-5-2' },
+            { url: base + '/gemini-3-8-flash-openai/v1/chat/completions', model: 'gemini-3-8-flash-openai' },
+            { url: base + '/gemini-3-flash/v1/chat/completions', model: 'gemini-3-flash' },
+            { url: base + '/v1/chat/completions', model: targetModel },
+            { url: base + '/v1/chat/completions', model: 'gpt-4o-mini' }
+          ];
       var lastErr = 'Gagal memanggil API Kie.ai.';
       for (var i = 0; i < kieKeys.length; i++) {
-        for (var md = 0; md < modelsToTry.length; md++) {
+        for (var md = 0; md < kieAttempts.length; md++) {
           try {
-            var kResp = await fetch(base + '/v1/chat/completions', {
+            var att = kieAttempts[md];
+            var kResp = await webFetchWithCors(att.url, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 'Authorization': 'Bearer ' + kieKeys[i]
               },
-              body: JSON.stringify({ model: modelsToTry[md], messages: openaiMsgs, temperature: 0.65 })
+              body: JSON.stringify({ model: att.model, messages: openaiMsgs, stream: false })
             });
-            var kJson = await kResp.json();
-            var reply = kJson && kJson.choices && kJson.choices[0] && kJson.choices[0].message && kJson.choices[0].message.content;
-            if (reply) return reply;
-            lastErr = (kJson && (kJson.msg || (kJson.error && kJson.error.message))) || lastErr;
+            var kJson = await kResp.json().catch(function () { return {}; });
+            var reply = (kJson && kJson.choices && kJson.choices[0] && kJson.choices[0].message && kJson.choices[0].message.content) ||
+              (kJson && typeof kJson.output_text === 'string' && kJson.output_text);
+            if (kResp.ok && reply) return reply;
+            lastErr = (kJson && (kJson.msg || (kJson.error && kJson.error.message))) || ('HTTP ' + kResp.status);
           } catch (err) {
             lastErr = err && err.message ? err.message : lastErr;
           }
         }
       }
-      throw new Error(lastErr);
+      throw new Error(lastGemChatErr ? (lastErr + ' (' + lastGemChatErr + ')') : lastErr);
     }
 
+    if (lastGemChatErr) throw new Error(lastGemChatErr);
     if (isGemini) {
       throw new Error('Belum ada API Key Gemini atau Kie.ai. Buka menu Pengaturan Kunci untuk menempelkan Gemini API Key (AIza...) atau kunci Kie.ai.');
     }
@@ -2915,21 +2984,42 @@ export default {
       } catch (nativeErr) {}
     }
 
+    var lastGemErr = '';
     var gemKey = getGeminiKey();
     if (gemKey) {
-      var endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(gemKey);
+      var isAq = gemKey.indexOf('AQ.') === 0;
+      var encGem = encodeURIComponent(gemKey);
+      var gemModels = ['gemini-3.8-flash', 'gemini-2.5-flash'];
       var payload = {
         contents: [{ role: 'user', parts: [{ text: (systemInstruction ? systemInstruction + '\n\n' : '') + prompt }] }]
       };
-      var gResp = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      var gJson = await gResp.json();
-      var txt = gJson && gJson.candidates && gJson.candidates[0] && gJson.candidates[0].content && gJson.candidates[0].content.parts && gJson.candidates[0].content.parts[0] && gJson.candidates[0].content.parts[0].text;
-      if (txt) return txt;
-      if (gJson && gJson.error && gJson.error.message) throw new Error(gJson.error.message);
+      for (var gmIdx = 0; gmIdx < gemModels.length; gmIdx++) {
+        var gmModel = gemModels[gmIdx];
+        var eps = isAq
+          ? [
+              'https://aiplatform.googleapis.com/v1/publishers/google/models/' + gmModel + ':generateContent?key=' + encGem,
+              'https://generativelanguage.googleapis.com/v1beta/models/' + gmModel + ':generateContent?key=' + encGem
+            ]
+          : [
+              'https://generativelanguage.googleapis.com/v1beta/models/' + gmModel + ':generateContent?key=' + encGem,
+              'https://aiplatform.googleapis.com/v1/publishers/google/models/' + gmModel + ':generateContent?key=' + encGem
+            ];
+        for (var eIdx = 0; eIdx < eps.length; eIdx++) {
+          try {
+            var gResp = await webFetchWithCors(eps[eIdx], {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'x-goog-api-key': gemKey },
+              body: JSON.stringify(payload)
+            });
+            var gJson = await gResp.json().catch(function () { return {}; });
+            var txt = gJson && gJson.candidates && gJson.candidates[0] && gJson.candidates[0].content && gJson.candidates[0].content.parts && gJson.candidates[0].content.parts[0] && gJson.candidates[0].content.parts[0].text;
+            if (gResp.ok && txt) return txt;
+            if (gJson && gJson.error && gJson.error.message) lastGemErr = gJson.error.message;
+          } catch (gErr) {
+            lastGemErr = (gErr && gErr.message) ? gErr.message : lastGemErr;
+          }
+        }
+      }
     }
 
     var kieKeys = getKieCandidates();
@@ -2938,28 +3028,43 @@ export default {
       var msgs = [];
       if (systemInstruction) msgs.push({ role: 'system', content: systemInstruction });
       msgs.push({ role: 'user', content: prompt });
+      var kieStudioRoutes = [
+        { url: base + '/gemini-3-8-flash-openai/v1/chat/completions', model: 'gemini-3-8-flash-openai' },
+        { url: base + '/gemini-3-6-flash-openai/v1/chat/completions', model: 'gemini-3-6-flash-openai' },
+        { url: base + '/gemini-3-flash/v1/chat/completions', model: 'gemini-3-flash' },
+        { url: base + '/gemini-3-pro/v1/chat/completions', model: 'gemini-3-pro' },
+        { url: base + '/gpt-5-2/v1/chat/completions', model: 'gpt-5-2' },
+        { url: base + '/gemini-2.5-flash/v1/chat/completions', model: 'gemini-2.5-flash' },
+        { url: base + '/v1/chat/completions', model: 'gpt-4o-mini' },
+        { url: base + '/v1/chat/completions', model: 'gpt-4o' }
+      ];
       var lastErr = 'Gagal memanggil API Kie.ai.';
       for (var i = 0; i < kieKeys.length; i++) {
-        try {
-          var kResp = await fetch(base + '/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Bearer ' + kieKeys[i]
-            },
-            body: JSON.stringify({ model: 'gpt-4o-mini', messages: msgs })
-          });
-          var kJson = await kResp.json();
-          var reply = kJson && kJson.choices && kJson.choices[0] && kJson.choices[0].message && kJson.choices[0].message.content;
-          if (reply) return reply;
-          lastErr = (kJson && (kJson.msg || (kJson.error && kJson.error.message))) || lastErr;
-        } catch (err) {
-          lastErr = err && err.message ? err.message : lastErr;
+        for (var r = 0; r < kieStudioRoutes.length; r++) {
+          try {
+            var route = kieStudioRoutes[r];
+            var kResp = await webFetchWithCors(route.url, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + kieKeys[i]
+              },
+              body: JSON.stringify({ model: route.model, messages: msgs, stream: false })
+            });
+            var kJson = await kResp.json().catch(function () { return {}; });
+            var reply = (kJson && kJson.choices && kJson.choices[0] && kJson.choices[0].message && kJson.choices[0].message.content) ||
+              (kJson && typeof kJson.output_text === 'string' && kJson.output_text);
+            if (kResp.ok && reply) return reply;
+            lastErr = (kJson && (kJson.msg || (kJson.error && kJson.error.message))) || ('HTTP ' + kResp.status);
+          } catch (err) {
+            lastErr = err && err.message ? err.message : lastErr;
+          }
         }
       }
-      throw new Error(lastErr);
+      throw new Error(lastGemErr ? (lastErr + ' (' + lastGemErr + ')') : lastErr);
     }
 
+    if (lastGemErr) throw new Error(lastGemErr);
     throw new Error('Belum ada API Key. Buka menu Pengaturan Kunci untuk menempelkan kunci Kie.ai atau Gemini.');
   }
 
@@ -2979,15 +3084,84 @@ export default {
     return null;
   }
 
-  function updateFloatingBtnVisibility() {
-    var fb = document.getElementById('floatingQrisBtn');
-    if (!fb) return;
+  function hasOpenPortalModal() {
     var wm = document.getElementById('welcomeModal');
     var qm = document.getElementById('qrisModal');
     var tm = document.getElementById('themeModal');
-    var modalOpen = (wm && wm.classList.contains('open')) || (qm && qm.classList.contains('open')) || (tm && tm.classList.contains('open'));
+    return Boolean(
+      (wm && wm.classList.contains('open')) ||
+      (qm && qm.classList.contains('open')) ||
+      (tm && tm.classList.contains('open'))
+    );
+  }
+
+  function syncPortalBackState() {
+    var hasInternalBack = hasOpenPortalModal() || currentView !== 'home';
+    try {
+      if (window.KangbasAndroid && window.KangbasAndroid.setPortalBackState) {
+        window.KangbasAndroid.setPortalBackState(hasInternalBack);
+      }
+    } catch (e) {}
+  }
+
+  window.__kangbasHandleBack = function () {
+    var tm = document.getElementById('themeModal');
+    if (tm && tm.classList.contains('open')) {
+      closeThemeModal();
+      return true;
+    }
+    var qm = document.getElementById('qrisModal');
+    if (qm && qm.classList.contains('open')) {
+      closeQrisModal();
+      return true;
+    }
+    var wm = document.getElementById('welcomeModal');
+    if (wm && wm.classList.contains('open')) {
+      wm.classList.remove('open');
+      updateFloatingBtnVisibility();
+      return true;
+    }
+    if (currentView !== 'home') {
+      openView('home');
+      return true;
+    }
+    syncPortalBackState();
+    return false;
+  };
+
+  function buildEmbeddedFrameHtml(rawHtml) {
+    var bridgeTag = '<script>' +
+      '(function(){' +
+      'if(!window.parent||window.parent===window)return;' +
+      'try{if(!window.KangbasAndroid&&window.parent.KangbasAndroid){window.KangbasAndroid=window.parent.KangbasAndroid;}}catch(e){}' +
+      'try{if(!window.KangbasNativeGemini&&window.parent.KangbasNativeGemini){window.KangbasNativeGemini=window.parent.KangbasNativeGemini;}}catch(e){}' +
+      'try{' +
+      'if(window.parent.__kangbasEarlyBridgeInstalled&&typeof window.parent.fetch==="function"){' +
+      'var pFetch=window.parent.fetch.bind(window.parent);' +
+      'var origFetch=typeof window.fetch==="function"?window.fetch.bind(window):null;' +
+      'window.fetch=function(input,init){' +
+      'var url="";try{url=typeof input==="string"?input:(input&&input.url?String(input.url):String(input||""));}catch(e){url="";}' +
+      'if(/^https?:\\/\\//i.test(url)||url.indexOf("/quran-proxy?")===0||url.indexOf("/youtube-proxy?")===0||url.indexOf("/proxy?")===0){return pFetch(input,init);}' +
+      'return origFetch?origFetch(input,init):pFetch(input,init);' +
+      '};' +
+      '}' +
+      '}catch(e){}' +
+      '})();' +
+      '<' + '/script>';
+    if (/<head>/i.test(rawHtml)) {
+      return rawHtml.replace(/<head>/i, '<head>\n' + bridgeTag);
+    }
+    return bridgeTag + '\n' + rawHtml;
+  }
+
+  function updateFloatingBtnVisibility() {
+    var fb = document.getElementById('floatingQrisBtn');
+    var modalOpen = hasOpenPortalModal();
     var inIframe = currentView.indexOf('mod:') === 0;
-    fb.style.display = (modalOpen || inIframe) ? 'none' : 'inline-flex';
+    if (fb) {
+      fb.style.display = (modalOpen || inIframe) ? 'none' : 'inline-flex';
+    }
+    syncPortalBackState();
   }
 
   window.openView = function (viewId) {
@@ -3014,7 +3188,7 @@ export default {
       if (!mod) { openView('home'); return; }
       if (!decodedCache[mod.id]) decodedCache[mod.id] = decodeBase64Utf8(mod.b64);
       area.innerHTML = '<iframe id="studioFrame" title="' + escHtml(mod.title) + '" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"></iframe>';
-      document.getElementById('studioFrame').srcdoc = decodedCache[mod.id];
+      document.getElementById('studioFrame').srcdoc = buildEmbeddedFrameHtml(decodedCache[mod.id]);
       return;
     }
 
@@ -3395,7 +3569,7 @@ export default {
         activeKey = kieKeys[k];
         for (var m = 0; m < models.length; m++) {
           try {
-            var resp = await fetch(base + '/api/v1/jobs/createTask', {
+            var resp = await webFetchWithCors(base + '/api/v1/jobs/createTask', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + activeKey },
               body: JSON.stringify({ model: models[m], input: { prompt: topic, aspect_ratio: '16:9' } })
@@ -3412,7 +3586,7 @@ export default {
       var imageUrl = '';
       for (var p = 0; p < 24; p++) {
         await new Promise(function (r) { setTimeout(r, 2500); });
-        var stResp = await fetch(base + '/api/v1/jobs/recordInfo?taskId=' + encodeURIComponent(taskId), {
+        var stResp = await webFetchWithCors(base + '/api/v1/jobs/recordInfo?taskId=' + encodeURIComponent(taskId), {
           headers: { 'Authorization': 'Bearer ' + activeKey }
         });
         var stData = await stResp.json();
@@ -3519,7 +3693,7 @@ export default {
       var body = isVeo
         ? { prompt: prompt, model: model, aspectRatio: ratio }
         : { model: model, input: { prompt: prompt, aspect_ratio: ratio } };
-      var resp = await fetch(endpoint, {
+      var resp = await webFetchWithCors(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
         body: JSON.stringify(body)
