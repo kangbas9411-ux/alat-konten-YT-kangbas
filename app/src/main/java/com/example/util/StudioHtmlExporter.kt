@@ -1214,7 +1214,7 @@ export default {
   }
   .floating-qris-btn span.fanta-dot { color: var(--fanta); }
 
-  /* Startup Sequential Modals (Step 1: Welcome Salam -> Step 2: QRIS) */
+  /* Startup Unified Modal: Selamat Berkarya! + QRIS di bawahnya */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1224,19 +1224,20 @@ export default {
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 14px;
     overflow-y: auto;
   }
   .modal-backdrop.open { display: flex; }
 
   .welcome-modal-card {
     background:
-      radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.16), transparent 65%),
+      radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.16), transparent 60%),
       #0c1117;
     border: 1.5px solid var(--border-fanta);
     border-radius: 22px;
-    padding: 28px 22px 24px;
-    max-width: 390px;
+    padding: 20px 18px 18px;
+    margin: auto;
+    max-width: 400px;
     width: 100%;
     text-align: center;
     color: #ffffff;
@@ -1248,45 +1249,50 @@ export default {
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
   .welcome-bismillah {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--fanta);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
   .welcome-title {
-    font-size: 29px;
+    font-size: 25px;
     font-weight: 800;
     margin: 0;
     color: #ffffff;
     letter-spacing: -0.02em;
   }
   .welcome-sub {
-    font-size: 12.5px;
+    font-size: 12px;
     color: #9ca3af;
-    margin: 4px 0 18px;
+    margin: 3px 0 10px;
     font-weight: 600;
   }
   .welcome-quote-text {
-    font-size: 14.5px;
+    font-size: 13px;
     font-style: italic;
     font-weight: 600;
-    line-height: 1.6;
+    line-height: 1.5;
     color: var(--fanta-bright);
-    margin: 0 0 14px;
-  }
-  .welcome-doa {
-    font-size: 13px;
-    line-height: 1.55;
-    color: #f3f4f6;
     margin: 0 0 8px;
   }
-  .welcome-sign {
+  .welcome-doa {
     font-size: 12px;
+    line-height: 1.48;
+    color: #f3f4f6;
+    margin: 0 0 6px;
+  }
+  .welcome-sign {
+    font-size: 11px;
     font-style: italic;
     color: #9ca3af;
-    margin-bottom: 20px;
+    margin-bottom: 0;
+  }
+  .welcome-qris-divider {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 230, 118, 0.24);
   }
   .welcome-start-btn {
     width: 100%;
@@ -1294,9 +1300,9 @@ export default {
     border: 0;
     background: linear-gradient(135deg, #00e676 0%, #00b85c 100%);
     color: #05070a;
-    padding: 13px 18px;
+    padding: 12px 16px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.03em;
     cursor: pointer;
@@ -1311,6 +1317,7 @@ export default {
     border: 1.5px solid var(--border-fanta);
     border-radius: 20px;
     padding: 18px;
+    margin: auto;
     max-width: 360px;
     width: 100%;
     text-align: center;
@@ -1579,16 +1586,40 @@ export default {
   <span class="fanta-dot">☕</span><span>Uang Kopi</span>
 </button>
 
-<!-- Step 1 Popup: Salam Pembuka Orisinal Lemari Kangbas -->
-<div class="modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+<!-- Startup Unified Popup: Selamat Berkarya! + QRIS Dukungan di bawahnya -->
+<div class="modal-backdrop" id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle" onclick="if(event.target===this) closeWelcomeWithThanks();">
   <div class="welcome-modal-card">
-    <div class="welcome-bismillah">✦ ASSALAMUALAIKUM SOBAT KREATOR ✦</div>
+    <div class="qris-head-row" style="margin-bottom:4px">
+      <span class="welcome-bismillah" style="margin:0">✦ ASSALAMUALAIKUM SOBAT KREATOR ✦</span>
+      <button type="button" class="qris-close-x" onclick="closeWelcomeWithThanks()" aria-label="Tutup Popup">✕</button>
+    </div>
     <h2 class="welcome-title" id="welcomeModalTitle">Selamat Berkarya!</h2>
     <div class="welcome-sub">Lemari Kangbas · Rak Alat Digital &amp; Studio AI</div>
     <p class="welcome-quote-text">&ldquo;Setiap karya yang dirawat dengan niat tulus dan ketekunan akan selalu menemukan penikmat dan keberkahannya sendiri.&rdquo;</p>
     <p class="welcome-doa">Bismillah, semoga ide Anda hari ini dimudahkan, proses produksinya lancar, dan hasilnya membawa manfaat serta rezeki yang lapang. Aamiin 🤲</p>
     <div class="welcome-sign">~ Keluarga Kangbas Studio · admin@kangbas.my.id</div>
-    <button type="button" class="welcome-start-btn" onclick="proceedFromWelcomeToQris()">✨ BUKA LEMARI KANGBAS</button>
+
+    <!-- QRIS Dukungan tepat di bawah Selamat Berkarya -->
+    <div class="welcome-qris-divider">
+      <div class="qris-head-tag" style="justify-content:center;margin-bottom:8px">☕ Dukungan Uang Kopi Seikhlasnya</div>
+      <div class="qris-white-box" style="max-width:206px;padding:10px;margin:0 auto 10px">
+        <div class="qris-merchant">LEMARI KANGBAS</div>
+        <div class="qris-merchant-sub">QRIS Nasional · admin@kangbas.my.id</div>
+        <img id="welcomeQrisImg" style="max-width:176px" alt="QRIS Dukungan Uang Kopi Lemari Kangbas" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='qris-shopeepay.jpg';}" />
+      </div>
+      <div class="nominal-grid" id="welcomeQrisNominalGrid">
+        <button type="button" class="nominal-chip" onclick="selectQrisNominal('Rp 10.000', this)">Rp 10.000</button>
+        <button type="button" class="nominal-chip" onclick="selectQrisNominal('Rp 25.000', this)">Rp 25.000</button>
+        <button type="button" class="nominal-chip active" onclick="selectQrisNominal('Rp 50.000', this)">Rp 50.000</button>
+        <button type="button" class="nominal-chip" onclick="selectQrisNominal('Rp 100.000', this)">Rp 100.000</button>
+        <button type="button" class="nominal-chip" onclick="selectQrisNominal('Seikhlasnya', this)">Seikhlasnya</button>
+      </div>
+      <div class="qris-thanks-strip" id="welcomeQrisNominalNote">☕ Rp 50.000 · Terima Kasih, Semoga Dilipatgandakan Rezekinya 🤲</div>
+      <div class="btn-row" style="justify-content:center;margin-top:8px">
+        <button type="button" class="btn" onclick="downloadQrisImage()">⬇ Simpan QRIS</button>
+        <button type="button" class="welcome-start-btn" style="flex:1;width:auto" onclick="closeWelcomeWithThanks()">✨ BUKA LEMARI KANGBAS</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -3091,6 +3122,12 @@ export default {
     return null;
   }
 
+  var ignoreNextPopstateCount = 0;
+
+  function isNativeWebViewEnv() {
+    return !!(window.KangbasAndroid && window.KangbasAndroid.setPortalBackState);
+  }
+
   function hasOpenPortalModal() {
     var wm = document.getElementById('welcomeModal');
     var qm = document.getElementById('qrisModal');
@@ -3129,7 +3166,7 @@ export default {
       return true;
     }
     if (currentView !== 'home') {
-      openView('home');
+      openView('home', false);
       return true;
     }
     syncPortalBackState();
@@ -3186,8 +3223,31 @@ export default {
     syncPortalBackState();
   }
 
-  window.openView = function (viewId) {
-    currentView = viewId || 'home';
+  window.openView = function (viewId, fromPopstate) {
+    var targetView = viewId || 'home';
+    currentView = targetView;
+
+    if (!isNativeWebViewEnv() && typeof window.history !== 'undefined' && window.history.pushState) {
+      try {
+        if (targetView === 'home') {
+          if (!fromPopstate && window.history.state && window.history.state.kangbasPortal === 'subview') {
+            ignoreNextPopstateCount++;
+            setTimeout(function () { if (ignoreNextPopstateCount > 0) ignoreNextPopstateCount--; }, 350);
+            window.history.back();
+          } else {
+            window.history.replaceState({ kangbasPortal: 'home' }, '', window.location.pathname + window.location.search);
+          }
+        } else if (!fromPopstate) {
+          var subUrl = window.location.pathname + window.location.search + '#menu-' + encodeURIComponent(targetView);
+          if (!window.history.state || window.history.state.kangbasPortal !== 'subview') {
+            window.history.pushState({ kangbasPortal: 'subview', viewId: targetView }, '', subUrl);
+          } else {
+            window.history.replaceState({ kangbasPortal: 'subview', viewId: targetView }, '', subUrl);
+          }
+        }
+      } catch (e) {}
+    }
+
     var backBtn = document.getElementById('topbarBackBtn');
     var brandChip = document.getElementById('topbarBrandChip');
     if (backBtn) backBtn.style.display = currentView === 'home' ? 'none' : 'inline-flex';
@@ -3207,7 +3267,7 @@ export default {
       for (var i = 0; i < EMBEDDED_MODULES.length; i++) {
         if (EMBEDDED_MODULES[i].id === modId) { mod = EMBEDDED_MODULES[i]; break; }
       }
-      if (!mod) { openView('home'); return; }
+      if (!mod) { openView('home', fromPopstate); return; }
       if (!decodedCache[mod.id]) decodedCache[mod.id] = decodeBase64Utf8(mod.b64);
       area.innerHTML = '<iframe id="studioFrame" title="' + escHtml(mod.title) + '" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads"></iframe>';
       document.getElementById('studioFrame').srcdoc = buildEmbeddedFrameHtml(decodedCache[mod.id]);
@@ -3232,6 +3292,34 @@ export default {
     else if (currentView === 'settings') { renderSettings(area); refreshTopbarCreditsIfStale(); }
     else renderHome(area);
   };
+
+  window.addEventListener('popstate', function () {
+    if (ignoreNextPopstateCount > 0) {
+      ignoreNextPopstateCount--;
+      return;
+    }
+    if (hasOpenPortalModal()) {
+      var tm = document.getElementById('themeModal');
+      if (tm && tm.classList.contains('open')) closeThemeModal();
+      var qm = document.getElementById('qrisModal');
+      if (qm && qm.classList.contains('open')) closeQrisModal();
+      var wm = document.getElementById('welcomeModal');
+      if (wm && wm.classList.contains('open')) {
+        wm.classList.remove('open');
+        updateFloatingBtnVisibility();
+      }
+      if (!isNativeWebViewEnv() && currentView !== 'home') {
+        try {
+          var keepUrl = window.location.pathname + window.location.search + '#menu-' + encodeURIComponent(currentView);
+          window.history.pushState({ kangbasPortal: 'subview', viewId: currentView }, '', keepUrl);
+        } catch (e) {}
+      }
+      return;
+    }
+    if (currentView !== 'home') {
+      openView('home', true);
+    }
+  });
 
   window.addEventListener('message', function (ev) {
     if (ev && ev.data && ev.data.type === 'kangbas_open_settings') {
@@ -3364,23 +3452,34 @@ export default {
     if (qm) qm.classList.remove('open');
     var tm = document.getElementById('themeModal');
     if (tm) tm.classList.remove('open');
+    var wImg = document.getElementById('welcomeQrisImg');
+    if (wImg && !wImg.src) wImg.src = QRIS_IMAGE_URI || 'qris-shopeepay.jpg';
     var wm = document.getElementById('welcomeModal');
     if (wm) wm.classList.add('open');
     updateFloatingBtnVisibility();
   };
 
-  window.proceedFromWelcomeToQris = function () {
+  window.closeWelcomeWithThanks = function () {
     var wm = document.getElementById('welcomeModal');
     if (wm) wm.classList.remove('open');
-    openQrisModal();
+    updateFloatingBtnVisibility();
+    showToast('Selamat berkarya di Lemari Kangbas! Semoga dilipatgandakan rezekinya 🤲');
+  };
+
+  window.proceedFromWelcomeToQris = function () {
+    window.closeWelcomeWithThanks();
   };
 
   window.selectQrisNominal = function (label, btnEl) {
-    var btns = document.querySelectorAll('#qrisNominalGrid .nominal-chip');
-    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
-    if (btnEl) btnEl.classList.add('active');
-    var note = document.getElementById('qrisNominalNote');
-    if (note) note.textContent = '☕ ' + label + ' · Terima Kasih, Semoga Dilipatgandakan Rezekinya 🤲';
+    var btns = document.querySelectorAll('#qrisNominalGrid .nominal-chip, #welcomeQrisNominalGrid .nominal-chip');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', btns[i].textContent.trim() === label);
+    }
+    var txt = '☕ ' + label + ' · Terima Kasih, Semoga Dilipatgandakan Rezekinya 🤲';
+    var note1 = document.getElementById('qrisNominalNote');
+    if (note1) note1.textContent = txt;
+    var note2 = document.getElementById('welcomeQrisNominalNote');
+    if (note2) note2.textContent = txt;
   };
 
   window.openQrisModal = function () {

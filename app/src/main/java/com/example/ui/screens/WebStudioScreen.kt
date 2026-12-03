@@ -1639,6 +1639,11 @@ fun KangbasWebPortalScreen(
         ) { rawResult ->
             val handledInPortal = rawResult?.trim()?.equals("true", ignoreCase = true) == true
             if (handledInPortal) return@evaluateJavascript
+            if (portalHasInternalBack) {
+                portalHasInternalBack = false
+                currentWebView.evaluateJavascript("window.openView && window.openView('home', false);", null)
+                return@evaluateJavascript
+            }
             if (currentWebView.canGoBack()) {
                 currentWebView.goBack()
             } else if (onBack != null) {

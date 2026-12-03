@@ -11,52 +11,203 @@
 <style>
 :root{
   color-scheme:dark;
-  --bg:#050706;
-  --panel:#0c120e;
-  --panel2:#131d17;
-  --line:#23382a;
+  --bg:#060908;
+  --panel:#0c110f;
+  --panel2:#121916;
+  --line:#1e2c24;
   --text:#ffffff;
-  --muted:#bdd0c4;
+  --muted:#9fb4a7;
   --red:#e11d2e;
   --red2:#15803d;
   --redBright:#22c55e;
-  --gold:#4ade80;
+  --green:#1ed760;
+  --gold:#f59e0b;
   --ok:#22c55e;
   --danger:#ff6b7a;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(850px 420px at 50% -180px,#0a3b20 0,transparent 70%),var(--bg);
+  background:#050806;
   color:var(--text);
-  font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-  padding-bottom:36px;
+  font:13.5px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  padding-bottom:32px;
 }
-.wrap{max-width:760px;margin:auto;padding:12px}
-.card{
-  background:linear-gradient(145deg,#0f1712,#090e0b);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:15px;
-  margin-bottom:13px;
+.wrap{max-width:960px;margin:auto;padding:10px 12px 24px}
+
+/* TOP VIDEO PREVIEW STAGE (DARK THEATER FRAME) */
+.editor-stage-wrap{
+  background:radial-gradient(620px 320px at 50% 45%,#0b1a12 0,#040605 75%);
+  border:1px solid #16221b;
+  border-radius:16px;
+  padding:12px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  min-height:250px;
 }
-.card.accent-red{border-color:rgba(22,163,74,.7)}
-.heading{
-  font-size:17px;
+.editor-stage-wrap canvas{
+  max-width:100%;
+  max-height:330px;
+  width:auto;
+  height:auto;
+  border-radius:12px;
+  display:block;
+  background:#030806;
+  box-shadow:0 12px 32px rgba(0,0,0,.65);
+}
+.stage-top-pill{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:rgba(8,14,11,.82);
+  border:1px solid rgba(34,197,94,.45);
+  color:#86efac;
+  font-size:11px;
   font-weight:800;
-  margin:0 0 6px;
-  font-family:"Space Grotesk",sans-serif;
-  color:#fff;
+  padding:4px 9px;
+  border-radius:99px;
+  backdrop-filter:blur(6px);
+}
+
+/* PLAYER / TRANSPORT BAR */
+.player-bar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 4px 10px;
+}
+.play-fab{
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  border:0;
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  color:#031a0c;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex:0 0 auto;
+  box-shadow:0 4px 14px rgba(34,197,94,.35);
+}
+.play-fab:active{transform:scale(.95)}
+.player-slider{
+  flex:1;
+  accent-color:#22c55e;
+  height:5px;
+  cursor:pointer;
+  margin:0;
+}
+.player-time{
+  font:700 11.5px/1.25 monospace;
+  color:#d9e5dd;
+  text-align:right;
+  flex:0 0 auto;
+  min-width:44px;
+}
+.player-side-btn{
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  border:1px solid #24332a;
+  background:#111814;
+  color:#e2eee6;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  flex:0 0 auto;
+}
+.player-side-btn:hover{border-color:#22c55e}
+
+/* 8 HORIZONTAL EDITOR TOOL TABS */
+.editor-tabs-strip{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:4px 2px 10px;
+  scrollbar-width:none;
+}
+.editor-tabs-strip::-webkit-scrollbar{display:none}
+.ed-tab{
+  flex:0 0 auto;
+  min-width:74px;
+  height:60px;
+  border-radius:12px;
+  border:1px solid #1e2a23;
+  background:#0e1411;
+  color:#b6c8bd;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:6px 10px;
+  cursor:pointer;
+  font:700 11.5px/1 "Plus Jakarta Sans",sans-serif;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.ed-tab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ed-tab.active{
+  background:#0a2617;
+  border-color:#22c55e;
+  color:#ffffff;
+  box-shadow:0 0 0 1px rgba(34,197,94,.25);
+}
+.ed-tab.active svg{color:#4ade80}
+
+/* MAIN EDITOR PANEL CARD */
+.card{
+  background:linear-gradient(180deg,#0e1511,#0a0f0c);
+  border:1px solid #1b2820;
+  border-radius:16px;
+  padding:15px;
+  margin-bottom:11px;
+}
+.panel-head-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  gap:10px;
+  margin-bottom:6px;
+}
+.heading{
+  font-size:15.5px;
+  font-weight:800;
+  margin:0;
+  font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;
+  color:#fff;
+  display:flex;
+  align-items:center;
   gap:8px;
 }
+.heading svg{width:18px;height:18px;stroke:#4ade80;fill:none;stroke-width:2;flex:0 0 auto}
+.amber-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 10px;
+  border-radius:99px;
+  font-size:11px;
+  font-weight:800;
+  background:rgba(245,158,11,.13);
+  border:1px solid rgba(245,158,11,.55);
+  color:#fbbf24;
+  white-space:nowrap;
+}
+.selection-summary-line{
+  font-size:12px;
+  color:#9ab0a2;
+  padding-bottom:10px;
+  margin-bottom:10px;
+  border-bottom:1px solid #1a261f;
+}
 .subhint{font-size:12px;color:var(--muted);line-height:1.45;margin:0 0 10px}
-.label{display:block;color:#e5f2ea;font-size:12px;font-weight:700;margin:11px 0 6px}
+.label{display:block;color:#dcebe2;font-size:12px;font-weight:700;margin:11px 0 6px}
 input[type="text"],input[type="number"],textarea,select{
   width:100%;
-  background:#050806;
+  background:#060a08;
   border:1px solid var(--line);
   border-radius:11px;
   color:#fff;
@@ -68,15 +219,15 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{flex:1}
 .btn{
-  border:1px solid var(--line);
-  background:var(--panel2);
+  border:1px solid #24362b;
+  background:#121b16;
   color:#fff;
   border-radius:11px;
   padding:10px 13px;
   font-weight:750;
   cursor:pointer;
-  font-size:13px;
-  min-height:46px;
+  font-size:12.5px;
+  min-height:42px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -99,7 +250,7 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
   border-color:rgba(225,29,46,.65);
   color:#ff8f9b;
 }
-.btn.sm{min-height:38px;padding:7px 11px;font-size:12px;border-radius:9px}
+.btn.sm{min-height:36px;padding:7px 11px;font-size:12px;border-radius:9px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .full{width:100%}
 .hidden{display:none!important}
@@ -111,31 +262,30 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
   border-radius:99px;
   font-size:11px;
   font-weight:800;
-  background:#3d0910;
-  color:#fff;
-  border:1px solid #e11d2e;
+  background:#112319;
+  color:#86efac;
+  border:1px solid rgba(34,197,94,.45);
   white-space:nowrap;
 }
-.pill.gold{background:#0b3b20;border-color:#22c55e;color:#ffffff}
+.pill.gold{background:#0b2a19;border-color:#22c55e;color:#bbf7d0}
 .pill.ok{background:#0a3b20;border-color:#22c55e;color:#ffffff}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
 .chip{
-  border:1px solid var(--line);
-  background:#0c120e;
+  border:1px solid #223228;
+  background:#0b110e;
   color:var(--muted);
   border-radius:99px;
-  padding:8px 12px;
+  padding:7px 12px;
   font-size:12px;
   font-weight:700;
   cursor:pointer;
-  min-height:38px;
+  min-height:35px;
 }
-.chip.active{background:#0b3b20;border-color:#22c55e;color:#fff}
-.chip.gold-active{background:#3d0910;border-color:#e11d2e;color:#ffffff}
+.chip.active{background:#0b311d;border-color:#22c55e;color:#fff}
 
 /* Upload & Paste Image Zone */
 .upload-box{
-  border:1.5px dashed rgba(34,197,94,.65);
+  border:1.5px dashed rgba(34,197,94,.55);
   background:#070c09;
   border-radius:14px;
   padding:12px;
@@ -146,8 +296,8 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
 .img-preview-wrap{
   position:relative;
   width:100%;
-  max-height:220px;
-  min-height:120px;
+  max-height:200px;
+  min-height:110px;
   background:#050706;
   border:1px solid var(--line);
   border-radius:11px;
@@ -156,178 +306,22 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
   align-items:center;
   justify-content:center;
 }
-.img-preview-wrap img{width:100%;max-height:220px;object-fit:cover;display:block}
-.img-empty{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+.img-preview-wrap img{width:100%;max-height:200px;object-fit:cover;display:block}
+.img-empty{text-align:center;color:var(--muted);font-size:12px;padding:16px}
 
-/* Kotak Pemilih Bacaan / Surat */
-.selector-trigger{
-  width:100%;
-  text-align:left;
-  background:linear-gradient(135deg,#0b2b19,#1c080c);
-  border:1.5px solid #e11d2e;
-  border-radius:16px;
-  padding:15px;
-  color:#fff;
-  cursor:pointer;
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  box-shadow:0 6px 20px rgba(22,163,74,.18);
-}
-.selector-trigger:active{transform:scale(.99)}
-.selector-top{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
-.selector-title{font-size:16px;font-weight:800;font-family:"Space Grotesk",sans-serif;display:flex;align-items:center;gap:8px}
-.selector-summary{font-size:12px;color:#e4e4ec;line-height:1.45}
-.seg-mini-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.seg-mini-tag{
-  font-size:11px;
-  font-weight:700;
-  padding:4px 9px;
-  border-radius:8px;
-  background:#151519;
-  border:1px solid var(--line);
-  color:#fff;
-}
-
-/* Video Preview & Result Panel */
-.stage-frame{
-  position:relative;
-  width:100%;
-  background:#050507;
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:6px;
-}
-.stage-frame canvas{
-  max-width:100%;
-  max-height:420px;
-  width:auto;
-  height:auto;
-  border-radius:10px;
-  display:block;
-  background:#000;
-}
-.transport{display:flex;align-items:center;gap:8px;margin-top:10px}
-.transport input[type="range"]{flex:1;accent-color:var(--red);margin:0}
-.timecode{font:700 12px monospace;color:#fff;white-space:nowrap}
-.progressbar{height:9px;background:#26262e;border-radius:99px;overflow:hidden;margin:10px 0}
-.progressbar>div{height:100%;width:0;background:linear-gradient(90deg,var(--redBright),var(--red2));transition:width .18s}
-.status-box{
-  background:#131318;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:10px 12px;
-  font-size:12px;
-  color:#e4e4ec;
-  line-height:1.5;
-  margin-top:9px;
-}
-.status-box.ok{border-color:rgba(114,232,165,.5);color:var(--ok)}
-.status-box.err{border-color:rgba(255,123,133,.6);color:var(--danger)}
-.result-video-wrap{
-  margin-top:12px;
-  padding:12px;
-  border-radius:13px;
-  background:#0f1612;
-  border:1px solid rgba(114,232,165,.5);
-}
-.result-video-wrap video{
-  width:100%;
-  max-height:360px;
-  border-radius:10px;
-  background:#000;
-  margin-top:8px;
-}
-
-/* Arabic RTL Cards */
-.ayah-list{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow-y:auto;margin-top:10px}
-.ayah-card{
-  background:#0c120e;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:11px 12px;
-}
-.ayah-card.playing{
-  border-color:#22c55e;
-  background:#0b2a18;
-}
-.ayah-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11px;color:var(--gold);font-weight:700}
-.arabic-rtl{
-  direction:rtl;
-  text-align:right;
-  font-family:"Amiri","Noto Naskh Arabic","Droid Arabic Naskh",serif;
-  font-size:23px;
-  line-height:1.9;
-  color:#ffffff;
-  margin:4px 0 8px;
-  unicode-bidi:isolate;
-}
-.ayah-trans{font-size:12.5px;color:#d6d6e0;line-height:1.5;margin:0}
-
-/* Modal Drawer for Picker */
-.modal-backdrop{
-  position:fixed;
-  inset:0;
-  z-index:50;
-  background:rgba(4,4,7,.88);
-  backdrop-filter:blur(6px);
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-}
-.modal-sheet{
-  width:min(100%,760px);
-  max-height:92dvh;
-  background:linear-gradient(160deg,#18181d,#0e0e12);
-  border-top:2px solid var(--red);
-  border-radius:22px 22px 0 0;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-}
-.modal-head{
-  padding:14px 16px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:#141418;
-}
-.modal-body{
-  padding:14px 16px 24px;
-  overflow-y:auto;
-  flex:1;
-}
-.modal-foot{
-  padding:12px 16px;
-  border-top:1px solid var(--line);
-  background:#121216;
-  display:flex;
-  gap:8px;
-}
-.reciter-tabs{
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
-  margin-top:6px;
-}
+.reciter-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .reciter-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:8px;
   margin-top:8px;
-  max-height:250px;
+  max-height:260px;
   overflow-y:auto;
   padding-right:2px;
 }
 .reciter-btn{
   border:1px solid var(--line);
-  background:#151519;
+  background:#0f1612;
   color:#fff;
   border-radius:12px;
   padding:9px 10px;
@@ -339,14 +333,15 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
 }
 .reciter-btn.active{
   background:#0c3b20;
-  border-color:var(--gold);
+  border-color:#22c55e;
   box-shadow:0 0 0 1px rgba(74,222,128,.35);
 }
-.reciter-code{font-size:10.5px;font-weight:800;color:var(--gold)}
+.reciter-code{font-size:10.5px;font-weight:800;color:#4ade80}
 .reciter-name{font-size:12px;font-weight:700;color:#fff;line-height:1.3}
 .reciter-style{font-size:10.5px;color:var(--muted)}
+
 .queue-row{
-  background:#151519;
+  background:#0d1410;
   border:1px solid var(--line);
   border-radius:12px;
   padding:10px;
@@ -358,168 +353,147 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
 .queue-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .queue-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .icon-btn{
-  min-width:38px;min-height:38px;
+  min-width:34px;min-height:34px;
   border-radius:9px;
   border:1px solid var(--line);
-  background:#202026;
+  background:#17221c;
   color:#fff;
   font-weight:800;
   cursor:pointer;
 }
 .icon-btn.del{color:var(--danger);border-color:rgba(255,123,133,.4)}
+
+.progressbar{height:9px;background:#1b2620;border-radius:99px;overflow:hidden;margin:10px 0}
+.progressbar>div{height:100%;width:0;background:linear-gradient(90deg,var(--redBright),var(--red2));transition:width .18s}
+.status-box{
+  background:#0b110d;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:9px 12px;
+  font-size:12px;
+  color:#dbe7df;
+  line-height:1.45;
+  margin-top:8px;
+}
+.status-box.ok{border-color:rgba(34,197,94,.5);color:#86efac}
+.status-box.err{border-color:rgba(255,123,133,.6);color:var(--danger)}
+.result-video-wrap{
+  margin-top:10px;
+  padding:12px;
+  border-radius:13px;
+  background:#0d1711;
+  border:1px solid rgba(34,197,94,.5);
+}
+.result-video-wrap video{
+  width:100%;
+  max-height:340px;
+  border-radius:10px;
+  background:#000;
+  margin-top:8px;
+}
+
+/* Arabic RTL Cards */
+.ayah-list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;margin-top:8px}
+.ayah-card{
+  background:#090f0c;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  cursor:pointer;
+}
+.ayah-card.playing{
+  border-color:#22c55e;
+  background:#0b2a18;
+}
+.ayah-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11px;color:#4ade80;font-weight:700}
+.arabic-rtl{
+  direction:rtl;
+  text-align:right;
+  font-family:"Amiri","Noto Naskh Arabic","Droid Arabic Naskh",serif;
+  font-size:21px;
+  line-height:1.85;
+  color:#ffffff;
+  margin:4px 0 6px;
+  unicode-bidi:isolate;
+}
+.ayah-trans{font-size:12px;color:#c9d6cd;line-height:1.48;margin:0}
+
 @media(min-width:640px){
-  .modal-backdrop{align-items:center;padding:18px}
-  .modal-sheet{border-radius:20px;border:1.5px solid var(--red);max-height:88dvh}
+  .editor-stage-wrap canvas{max-height:370px}
 }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <!-- GLOBAL KEY STATUS STRIP -->
-  <div class="card" style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-    <div style="display:flex;align-items:center;gap:8px">
-      <span class="pill">📖 Konten Ngaji</span>
-      <span id="globalKeyBanner" style="font-size:12px;color:#e4e4ec">Sinkronisasi kunci & kredit global...</span>
-    </div>
-    <span id="globalCreditPill" class="pill gold">Kredit: —</span>
-  </div>
-
-  <!-- 1. UPLOAD GAMBAR UTAMA & JUDUL MOTIVASIONAL -->
-  <section class="card">
-    <div class="heading">
-      <span>1. Gambar Utama & Judul Motivasional</span>
-      <span class="pill">Durasi = Audio</span>
-    </div>
-    <p class="subhint">Upload atau tempel gambar dari perangkat. Panjang video otomatis mengikuti total durasi bacaan/audio yang disambung.</p>
-
-    <div class="upload-box" id="pasteZone" tabindex="0">
-      <div class="img-preview-wrap" id="imgPreviewWrap">
-        <img id="mainImgPreview" class="hidden" alt="Preview Gambar Utama">
-        <div id="imgEmptyHint" class="img-empty">
-          Belum ada gambar diunggah.<br>
-          Pilih gambar dari galeri, tempel dari papan klip, atau buat latar AI.
-        </div>
-      </div>
-
-      <input id="imageFileInput" type="file" accept="image/*" class="hidden">
-      <div class="row">
-        <button type="button" id="uploadImageBtn" class="btn primary">🖼️ Upload Gambar</button>
-        <button type="button" id="pasteImageBtn" class="btn">📋 Tempel Gambar</button>
-      </div>
-      <div class="row">
-        <button type="button" id="aiImageBgBtn" class="btn gold sm">✨ Latar Islami AI (Kie.ai)</button>
-        <button type="button" id="presetBgCycleBtn" class="btn sm">🎨 Ganti Latar Gradien</button>
-      </div>
-      <div id="bgStatusNote" class="subhint" style="margin:0"></div>
-    </div>
-
-    <label class="label" for="videoTitleInput">Judul Utama Video (Bisa Diedit)</label>
-    <div class="row">
-      <input id="videoTitleInput" type="text" value="Al-Qur'an Penenang Jiwa" placeholder="Masukkan judul motivasional...">
-      <button type="button" id="aiTitleBtn" class="btn gold sm" style="flex:0 0 auto">✨ Ide AI</button>
-    </div>
-
-    <div class="chips" id="titlePresetChips">
-      <button type="button" class="chip active" data-title="Al-Qur'an Penenang Jiwa">Al-Qur'an Penenang Jiwa</button>
-      <button type="button" class="chip" data-title="Penghilang Stres">Penghilang Stres</button>
-      <button type="button" class="chip" data-title="Penghilang Susah">Penghilang Susah</button>
-      <button type="button" class="chip" data-title="Penambah Rezeki">Penambah Rezeki</button>
-      <button type="button" class="chip" data-title="Penambah Umur Panjang">Penambah Umur Panjang</button>
-      <button type="button" class="chip" data-title="Pembersih Hati & Pikiran">Pembersih Hati &amp; Pikiran</button>
-      <button type="button" class="chip" data-title="Doa Perlindungan Diri">Doa Perlindungan Diri</button>
-    </div>
-
-    <label class="label" for="videoSubInput">Label Subjudul / Nama Channel</label>
-    <input id="videoSubInput" type="text" value="Murottal & Terjemahan · @kangbas.my.id" placeholder="Opsional: nama channel atau keterangan">
+  <!-- 1. VIDEO PREVIEW STAGE -->
+  <section class="editor-stage-wrap" id="editorStageWrap">
+    <span id="audioDurationBadge" class="stage-top-pill">Durasi: 00:00</span>
+    <canvas id="ngajiCanvas" width="720" height="1280"></canvas>
   </section>
 
-  <!-- 2. KOTAK PEMILIH BACAAN / SURAT -->
-  <section style="margin-bottom:13px">
-    <button type="button" id="openPickerBox" class="selector-trigger">
-      <div class="selector-top">
-        <div class="selector-title">📖 2. Pilih Bacaan / Surat &amp; Suara Qori</div>
-        <span class="pill">Buka Pilihan ▾</span>
-      </div>
-      <div id="pickerSummaryText" class="selector-summary">
-        Belum ada bacaan dipilih. Tekan kotak ini untuk memilih surat (1–114), ayat, dan 21 qori (7 Laki-laki, 7 Anak-anak, 7 Perempuan).
-      </div>
-      <div id="pickerMiniTags" class="seg-mini-list"></div>
+  <!-- 2. TRANSPORT BAR BELOW STAGE -->
+  <section class="player-bar">
+    <button type="button" id="playPreviewBtn" class="play-fab" aria-label="Putar atau Jeda Pratinjau" title="Putar Pratinjau">
+      <svg id="playFabIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+    </button>
+    <input type="range" id="timelineRange" class="player-slider" min="0" max="1000" value="0" aria-label="Timeline Audio Video">
+    <span id="timecodeLabel" class="player-time">00:00 /<br>00:00</span>
+    <button type="button" id="stopPreviewBtn" class="player-side-btn" aria-label="Stop Pratinjau" title="Stop &amp; Reset">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="12" height="16" rx="2"></rect></svg>
     </button>
   </section>
 
-  <!-- 3. AREA HASIL VIDEO DI BAWAH KOTAK PILIHAN -->
-  <section class="card accent-red" id="hasilVideoSection">
-    <div class="heading">
-      <span>3. Hasil Video</span>
-      <span id="audioDurationBadge" class="pill ok">Durasi: 00:00</span>
-    </div>
-    <p class="subhint">Video menggabungkan gambar utama + rangkaian audio ngaji dengan teks Arab otomatis (<code style="color:#ffd56b">dir="rtl"</code>) &amp; terjemahan sinkron.</p>
+  <!-- 3. 8 HORIZONTAL EDITOR TOOL TABS -->
+  <nav class="editor-tabs-strip" id="editorTabsStrip" aria-label="Menu Editor Konten Ngaji">
+    <button type="button" class="ed-tab active" data-tab="surat">
+      <svg viewBox="0 0 24 24"><path d="M2 4h8a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-8a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h9z"/></svg>
+      <span>Surat</span>
+    </button>
+    <button type="button" class="ed-tab" data-tab="qori">
+      <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+      <span>Qori (21)</span>
+    </button>
+    <button type="button" class="ed-tab" data-tab="efek">
+      <svg viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+      <span>Efek</span>
+    </button>
+    <button type="button" class="ed-tab" data-tab="teks">
+      <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>
+      <span>Teks</span>
+    </button>
+    <button type="button" class="ed-tab" data-tab="kanvas">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4v6H7z"/></svg>
+      <span>Kanvas</span>
+    </button>
+    <button type="button" class="ed-tab" data-tab="audio">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>Audio</span>
+    </button>
+    <button type="button" class="ed-tab" data-tab="durasi">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      <span>Durasi</span>
+    </button>
+    <button type="button" class="ed-tab" data-tab="transisi">
+      <svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+      <span>Transisi</span>
+    </button>
+  </nav>
 
-    <label class="label" style="margin-top:2px">Rasio Video</label>
-    <div class="chips" id="ratioChips" style="margin-top:0;margin-bottom:10px">
-      <button type="button" class="chip active" data-ratio="9:16">9:16 Shorts/Reels</button>
-      <button type="button" class="chip" data-ratio="16:9">16:9 YouTube</button>
-      <button type="button" class="chip" data-ratio="1:1">1:1 Feed</button>
-    </div>
-
-    <div class="stage-frame">
-      <canvas id="ngajiCanvas" width="720" height="1280"></canvas>
-    </div>
-
-    <div class="transport">
-      <button type="button" id="playPreviewBtn" class="btn primary sm" style="flex:0 0 auto">▶ Putar Pratinjau</button>
-      <button type="button" id="stopPreviewBtn" class="btn sm" style="flex:0 0 auto">⏹ Stop</button>
-      <input type="range" id="timelineRange" min="0" max="1000" value="0">
-      <span id="timecodeLabel" class="timecode">00:00 / 00:00</span>
-    </div>
-
-    <div class="row" style="margin-top:10px">
-      <button type="button" id="rebuildAudioBtn" class="btn">🔄 Muat Ulang Audio &amp; Ayat</button>
-      <button type="button" id="exportMp4Btn" class="btn primary">🎬 Ekspor &amp; Unduh MP4</button>
-    </div>
-    <button type="button" id="cancelExportBtn" class="btn danger full hidden" style="margin-top:8px">✕ Batalkan Ekspor Video</button>
-
-    <div id="exportProgressWrap" class="hidden">
-      <div class="progressbar"><div id="exportProgressBar"></div></div>
-    </div>
-
-    <div id="videoStatusBox" class="status-box">Siap menyusun bacaan. Tekan kotak "Pilih Bacaan / Surat" di atas atau langsung tekan Putar Pratinjau.</div>
-
-    <div id="finalResultWrap" class="result-video-wrap hidden">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-        <strong style="color:#72e8a5;font-size:13px">✓ Video Konten Ngaji Selesai!</strong>
-        <span id="exportFormatPill" class="pill ok">MP4</span>
+  <!-- 4. ACTIVE TAB EDITOR CARD -->
+  <section class="card" id="mainEditorPanel">
+    <!-- TAB 1: SURAT -->
+    <div id="tabPanel_surat" class="tab-pane">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><path d="M2 4h8a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-8a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h9z"/></svg>
+          <span>Pilih Surat Al-Qur'an (1–114)</span>
+        </h2>
+        <span class="amber-badge" id="engineReadyBadge">WebAudio Siap</span>
       </div>
-      <div id="exportFallbackNote" class="subhint" style="margin:4px 0 0"></div>
-      <video id="finalResultVideo" controls playsinline></video>
-      <a id="downloadVideoAnchor" class="btn primary full" style="margin-top:10px" download="konten-ngaji.mp4">⬇ Unduh / Simpan Video</a>
-    </div>
-
-    <!-- Daftar Teks Arab RTL & Terjemahan Sinkron -->
-    <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <strong style="font-size:13px">Teks Arab Otomatis (RTL) &amp; Terjemahan Sinkron</strong>
-        <span id="ayahCountPill" class="pill gold">0 Ayat</span>
+      <div id="pickerSummaryText" class="selection-summary-line">
+        Al-Insyirah 1–8 · Qori L1 (Syekh Mishary Alafasy) · Jeda 0.8 dtk
       </div>
-      <div id="syncedAyahList" class="ayah-list">
-        <div class="subhint">Ayat &amp; terjemahan otomatis akan muncul di sini setelah bacaan dimuat.</div>
-      </div>
-    </div>
-  </section>
-</main>
 
-<!-- MODAL / DRAWER PILIHAN BACAAN & SUARA PEMBACA -->
-<div id="pickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-  <div class="modal-sheet">
-    <div class="modal-head">
-      <div>
-        <div style="font-weight:800;font-size:16px;font-family:'Space Grotesk',sans-serif">Pilih Bacaan, Surat &amp; Suara Qori</div>
-        <div style="font-size:11px;color:var(--muted)">Sambungkan berbagai surat, ayat &amp; qori berbeda dengan jeda teratur</div>
-      </div>
-      <button type="button" id="closePickerModalBtn" class="icon-btn" aria-label="Tutup">✕</button>
-    </div>
-
-    <div class="modal-body">
       <div class="label" style="margin-top:0">Paket Cepat Bacaan Tematik &amp; Populer</div>
       <div class="chips" id="paketChips">
         <button type="button" class="chip" data-paket="tenang">🌿 Penenang Jiwa (Al-Fatihah + Al-Insyirah)</button>
@@ -532,14 +506,14 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
         <button type="button" class="chip" data-paket="juzamma">🧒 Juz Amma Anak (Ad-Duha + At-Tin)</button>
       </div>
 
-      <label class="label" for="surahSelect">Pilih Surat Al-Qur'an Lengkap (114 Surat)</label>
+      <label class="label" for="surahSelect">Cari &amp; Pilih Surat (114 Surat)</label>
       <div class="chips" id="surahFilterChips" style="margin-top:0;margin-bottom:8px">
         <button type="button" class="chip active" data-sfilter="all">Semua (114)</button>
         <button type="button" class="chip" data-sfilter="popular">Populer</button>
         <button type="button" class="chip" data-sfilter="juz30">Juz 'Amma (78–114)</button>
         <button type="button" class="chip" data-sfilter="short">Surat Pendek</button>
       </div>
-      <input id="surahSearchInput" type="text" placeholder="Cari nama/nomor surat (misal: Al-Mulk, Ar-Rahman, Yasin, Al-Kahf, 36)..." style="margin-bottom:7px">
+      <input id="surahSearchInput" type="text" placeholder="Ketik nama/nomor surat (contoh: Al-Mulk, Ar-Rahman, Yasin, 36)..." style="margin-bottom:7px">
       <select id="surahSelect"></select>
       <div class="chips" id="quickSurahChips" style="margin-top:7px">
         <button type="button" class="chip" data-surah="1" data-from="1" data-to="7">1. Al-Fatihah</button>
@@ -561,7 +535,7 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
         </div>
         <div>
           <label class="label" for="ayatToInput" style="margin-top:0">Sampai Ayat</label>
-          <input id="ayatToInput" type="number" min="1" value="7">
+          <input id="ayatToInput" type="number" min="1" value="8">
         </div>
         <div>
           <label class="label" for="segGapInput" style="margin-top:0">Jeda Akhir (dtk)</label>
@@ -569,10 +543,41 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
         </div>
       </div>
 
-      <div class="label" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-        <span>Pilih Suara Qori / Qariah (21 Suara)</span>
-        <span class="pill gold" id="reciterActiveBadge">7 Laki · 7 Anak · 7 Perempuan</span>
+      <div class="row" style="margin-top:10px">
+        <button type="button" id="addSegmentBtn" class="btn primary sm">+ Tambah ke Rangkaian</button>
+        <button type="button" id="applySelectionBtn" class="btn gold sm">✓ Terapkan &amp; Muat Video</button>
       </div>
+
+      <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="label" style="margin:0">Rangkaian Surat Tersambung</span>
+          <span id="queueCountBadge" class="pill">1 Segmen</span>
+        </div>
+        <div id="segmentQueueList"></div>
+      </div>
+
+      <div style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <strong style="font-size:12.5px">Teks Arab RTL &amp; Terjemahan Sinkron</strong>
+          <span id="ayahCountPill" class="pill gold">0 Ayat</span>
+        </div>
+        <div id="syncedAyahList" class="ayah-list">
+          <div class="subhint">Memuat teks Arab &amp; terjemahan otomatis...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: QORI (21) -->
+    <div id="tabPanel_qori" class="tab-pane hidden">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          <span>Pilih Suara Qori / Qariah (21 Suara)</span>
+        </h2>
+        <span class="amber-badge" id="reciterActiveBadge">7 Laki · 7 Anak · 7 Perempuan</span>
+      </div>
+      <div class="selection-summary-line">Pilih 7 Qori Laki-laki, 7 Anak-anak, atau 7 Qariah Perempuan lalu tekan Uji Suara atau Terapkan.</div>
+
       <div class="reciter-tabs" id="reciterCategoryTabs">
         <button type="button" class="chip active" data-rcat="all">Semua (21)</button>
         <button type="button" class="chip" data-rcat="male">👨 Laki-laki (7)</button>
@@ -581,59 +586,206 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
       </div>
       <div class="reciter-grid" id="reciterGrid"></div>
 
-      <div class="row" style="margin-top:10px">
+      <div class="row" style="margin-top:11px">
         <button type="button" id="auditionReciterBtn" class="btn gold sm">▶ Uji Suara Qori</button>
-        <button type="button" id="addSegmentBtn" class="btn primary sm">+ Tambah ke Rangkaian</button>
+        <button type="button" id="applyReciterToAllBtn" class="btn primary sm">✓ Pakai &amp; Susun Ulang Video</button>
       </div>
+    </div>
 
-      <div style="margin-top:10px">
-        <input id="customAudioFileInput" type="file" accept="audio/*" class="hidden">
-        <button type="button" id="addCustomAudioBtn" class="btn sm full">🎵 + Tambah Audio Sendiri (MP3 / WAV / Rekaman)</button>
+    <!-- TAB 3: EFEK & LATAR -->
+    <div id="tabPanel_efek" class="tab-pane hidden">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          <span>Efek Visual &amp; Gambar Latar</span>
+        </h2>
+        <span class="amber-badge" id="globalCreditPill">Kredit: —</span>
       </div>
+      <div id="globalKeyBanner" class="selection-summary-line">Mode Ngaji Gratis Aktif · Sinkronisasi kunci global...</div>
 
-      <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-        <div style="display:flex;align-items:center;justify-content:space-between">
-          <span class="label" style="margin:0">Urutan Penyambungan Audio</span>
-          <span id="queueCountBadge" class="pill">0 Segmen</span>
+      <div class="upload-box" id="pasteZone" tabindex="0">
+        <div class="img-preview-wrap" id="imgPreviewWrap">
+          <img id="mainImgPreview" class="hidden" alt="Preview Gambar Utama">
+          <div id="imgEmptyHint" class="img-empty">
+            Belum ada gambar diunggah.<br>
+            Pilih gambar dari galeri, tempel dari clipboard, atau buat latar AI.
+          </div>
         </div>
-        <div id="segmentQueueList"></div>
-      </div>
-
-      <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-        <div class="label" style="margin-top:0">Pengaturan Jeda &amp; Teks Arab Otomatis (RTL)</div>
+        <input id="imageFileInput" type="file" accept="image/*" class="hidden">
         <div class="row">
-          <div>
-            <label class="label" for="ayahGapSelect" style="margin-top:0">Jeda Antar Ayat</label>
-            <select id="ayahGapSelect">
-              <option value="0">Tanpa jeda (0 dtk)</option>
-              <option value="0.5">0.5 detik</option>
-              <option value="0.8" selected>0.8 detik (Alami)</option>
-              <option value="1.5">1.5 detik</option>
-              <option value="2.5">2.5 detik</option>
-            </select>
-          </div>
-          <div>
-            <label class="label" for="arabicFontSelect" style="margin-top:0">Font Arab (RTL)</label>
-            <select id="arabicFontSelect">
-              <option value="Amiri" selected>Amiri (Klasik Mushaf)</option>
-              <option value="Noto Naskh Arabic">Noto Naskh Arabic (Rapi)</option>
-            </select>
-          </div>
+          <button type="button" id="uploadImageBtn" class="btn primary sm">🖼️ Upload Gambar</button>
+          <button type="button" id="pasteImageBtn" class="btn sm">📋 Tempel Gambar</button>
         </div>
+        <div class="row">
+          <button type="button" id="aiImageBgBtn" class="btn gold sm">✨ Latar Islami AI (Kie.ai)</button>
+          <button type="button" id="presetBgCycleBtn" class="btn sm">🎨 Ganti Latar Gradien</button>
+        </div>
+        <div id="bgStatusNote" class="subhint" style="margin:0"></div>
+      </div>
 
-        <div class="chips" style="margin-top:10px">
-          <button type="button" id="toggleArabicBtn" class="chip active">✓ Teks Arab RTL</button>
-          <button type="button" id="toggleTranslationBtn" class="chip active">✓ Terjemahan Indonesia</button>
-          <button type="button" id="toggleVisualizerBtn" class="chip active">✓ Gelombang Audio</button>
-        </div>
+      <label class="label">Elemen Efek Kanvas</label>
+      <div class="chips" style="margin-top:0">
+        <button type="button" id="toggleVisualizerBtn" class="chip active">✓ Gelombang Audio</button>
       </div>
     </div>
 
-    <div class="modal-foot">
-      <button type="button" id="applySelectionBtn" class="btn primary full">✓ Terapkan &amp; Susun Audio Video</button>
+    <!-- TAB 4: TEKS & TERJEMAHAN -->
+    <div id="tabPanel_teks" class="tab-pane hidden">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>
+          <span>Judul, Teks Arab RTL &amp; Terjemahan</span>
+        </h2>
+        <span class="amber-badge">RTL Aktif</span>
+      </div>
+      <div class="selection-summary-line">Sesuaikan judul motivasional, nama channel, dan gaya huruf Arab di video.</div>
+
+      <label class="label" for="videoTitleInput" style="margin-top:0">Judul Utama Video (Bisa Diedit)</label>
+      <div class="row">
+        <input id="videoTitleInput" type="text" value="Al-Qur'an Penenang Jiwa" placeholder="Masukkan judul motivasional...">
+        <button type="button" id="aiTitleBtn" class="btn gold sm" style="flex:0 0 auto">✨ Ide AI</button>
+      </div>
+
+      <div class="chips" id="titlePresetChips">
+        <button type="button" class="chip active" data-title="Al-Qur'an Penenang Jiwa">Al-Qur'an Penenang Jiwa</button>
+        <button type="button" class="chip" data-title="Penghilang Stres">Penghilang Stres</button>
+        <button type="button" class="chip" data-title="Penghilang Susah">Penghilang Susah</button>
+        <button type="button" class="chip" data-title="Penambah Rezeki">Penambah Rezeki</button>
+        <button type="button" class="chip" data-title="Pembersih Hati & Pikiran">Pembersih Hati &amp; Pikiran</button>
+        <button type="button" class="chip" data-title="Doa Perlindungan Diri">Doa Perlindungan Diri</button>
+      </div>
+
+      <label class="label" for="videoSubInput">Label Subjudul / Nama Channel</label>
+      <input id="videoSubInput" type="text" value="Murottal & Terjemahan · @kangbas.my.id" placeholder="Opsional: nama channel atau keterangan">
+
+      <label class="label" for="arabicFontSelect">Font Arab (RTL)</label>
+      <select id="arabicFontSelect">
+        <option value="Amiri" selected>Amiri (Klasik Mushaf)</option>
+        <option value="Noto Naskh Arabic">Noto Naskh Arabic (Rapi Modern)</option>
+      </select>
+
+      <div class="chips" style="margin-top:10px">
+        <button type="button" id="toggleArabicBtn" class="chip active">✓ Teks Arab RTL</button>
+        <button type="button" id="toggleTranslationBtn" class="chip active">✓ Terjemahan Indonesia</button>
+      </div>
     </div>
-  </div>
-</div>
+
+    <!-- TAB 5: KANVAS & EKSPOR -->
+    <div id="tabPanel_kanvas" class="tab-pane hidden">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+          <span>Kanvas &amp; Rasio Video</span>
+        </h2>
+        <span class="amber-badge">HD Output</span>
+      </div>
+      <div class="selection-summary-line">Pilih rasio layar untuk Shorts/Reels, YouTube Landscape, atau Feed Persegi.</div>
+
+      <label class="label" style="margin-top:0">Rasio Kanvas Video</label>
+      <div class="chips" id="ratioChips" style="margin-top:0">
+        <button type="button" class="chip active" data-ratio="9:16">9:16 Shorts / Reels</button>
+        <button type="button" class="chip" data-ratio="16:9">16:9 YouTube</button>
+        <button type="button" class="chip" data-ratio="1:1">1:1 Feed</button>
+      </div>
+
+      <label class="label">Bingkai Kanvas</label>
+      <div class="chips" id="frameStyleChips" style="margin-top:0">
+        <button type="button" class="chip active" data-frame="emerald">Garis Zamrud</button>
+        <button type="button" class="chip" data-frame="gold">Garis Emas</button>
+        <button type="button" class="chip" data-frame="none">Tanpa Bingkai</button>
+      </div>
+    </div>
+
+    <!-- TAB 6: AUDIO & REKAMAN -->
+    <div id="tabPanel_audio" class="tab-pane hidden">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>Pengaturan Audio Murottal &amp; Kustom</span>
+        </h2>
+        <span class="amber-badge">Stereo 44.1kHz</span>
+      </div>
+      <div class="selection-summary-line">Tambahkan audio rekaman sendiri (MP3/WAV) atau muat ulang audio surat Al-Qur'an.</div>
+
+      <input id="customAudioFileInput" type="file" accept="audio/*" class="hidden">
+      <div class="row">
+        <button type="button" id="addCustomAudioBtn" class="btn gold sm">🎵 + Tambah Audio Sendiri (MP3/WAV)</button>
+        <button type="button" id="rebuildAudioTabBtn" class="btn primary sm">🔄 Muat Ulang Audio</button>
+      </div>
+      <div class="subhint" style="margin-top:10px">Audio ayat diambil otomatis melalui proxy anti-CORS dan disambung rapi dengan durasi video identik 1:1.</div>
+    </div>
+
+    <!-- TAB 7: DURASI & JEDA -->
+    <div id="tabPanel_durasi" class="tab-pane hidden">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          <span>Durasi &amp; Jeda Antar Ayat</span>
+        </h2>
+        <span class="amber-badge">Durasi = Audio</span>
+      </div>
+      <div class="selection-summary-line">Panjang video otomatis mengikuti total durasi suara qori + jeda antar ayat.</div>
+
+      <label class="label" for="ayahGapSelect" style="margin-top:0">Jeda Antar Ayat (Nafas Qori)</label>
+      <select id="ayahGapSelect">
+        <option value="0">Tanpa jeda (0 dtk)</option>
+        <option value="0.5">0.5 detik</option>
+        <option value="0.8" selected>0.8 detik (Alami)</option>
+        <option value="1.5">1.5 detik</option>
+        <option value="2.5">2.5 detik</option>
+      </select>
+      <div style="margin-top:10px">
+        <button type="button" id="applyDurationGapBtn" class="btn primary full sm">✓ Terapkan Jeda &amp; Hitung Ulang Durasi</button>
+      </div>
+    </div>
+
+    <!-- TAB 8: TRANSISI & GERAK -->
+    <div id="tabPanel_transisi" class="tab-pane hidden">
+      <div class="panel-head-row">
+        <h2 class="heading">
+          <svg viewBox="0 0 24 24"><path d="M17 3l4 4-4 4"/><path d="M3 7h18"/><path d="M7 21l-4-4 4-4"/><path d="M21 17H3"/></svg>
+          <span>Transisi Ayat &amp; Gerak Latar</span>
+        </h2>
+        <span class="amber-badge">Ken Burns</span>
+      </div>
+      <div class="selection-summary-line">Atur animasi latar dan peralihan antar ayat di video konten ngaji.</div>
+
+      <label class="label" style="margin-top:0">Efek Gerak Gambar Latar</label>
+      <div class="chips" id="motionChips" style="margin-top:0">
+        <button type="button" class="chip active" data-motion="gentle">Zoom Halus (Ken Burns)</button>
+        <button type="button" class="chip" data-motion="static">Diam (Statis)</button>
+      </div>
+
+      <label class="label">Transisi Pergantian Ayat</label>
+      <div class="chips" id="transitionChips" style="margin-top:0">
+        <button type="button" class="chip active" data-trans="fade">Fade Halus</button>
+        <button type="button" class="chip" data-trans="instant">Langsung</button>
+      </div>
+    </div>
+
+    <!-- SHARED BOTTOM STATUS & EXPORT BAR -->
+    <div style="margin-top:12px;border-top:1px solid #1a261f;padding-top:11px">
+      <div class="row">
+        <button type="button" id="rebuildAudioBtn" class="btn sm">🔄 Muat Ulang</button>
+        <button type="button" id="exportMp4Btn" class="btn primary sm">🎬 Ekspor &amp; Unduh MP4</button>
+      </div>
+      <button type="button" id="cancelExportBtn" class="btn danger full sm hidden" style="margin-top:8px">✕ Batalkan Ekspor Video</button>
+      <div id="exportProgressWrap" class="hidden">
+        <div class="progressbar"><div id="exportProgressBar"></div></div>
+      </div>
+      <div id="videoStatusBox" class="status-box">Memuat bacaan awal QS. Al-Insyirah...</div>
+      <div id="finalResultWrap" class="result-video-wrap hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <strong style="color:#72e8a5;font-size:13px">✓ Video Konten Ngaji Selesai!</strong>
+          <span id="exportFormatPill" class="pill ok">MP4</span>
+        </div>
+        <div id="exportFallbackNote" class="subhint" style="margin:4px 0 0"></div>
+        <video id="finalResultVideo" controls playsinline></video>
+        <a id="downloadVideoAnchor" class="btn primary full" style="margin-top:10px" download="konten-ngaji.mp4">⬇ Unduh / Simpan Video</a>
+      </div>
+    </div>
+  </section>
+</main>
 
 <script>
 (() => {
@@ -729,6 +881,9 @@ const state = {
   selectedReciter: RECITERS[0],
   ayahGapSec: 0.8,
   arabicFont: "Amiri",
+  frameStyle: "emerald",
+  bgMotion: "gentle",
+  ayahTransition: "fade",
   showArabic: true,
   showTranslation: true,
   showVisualizer: true,
@@ -749,6 +904,43 @@ const state = {
   cancelExportRequested: false,
   activeRecorder: null
 };
+
+const PLAY_SVG_HTML = '<polygon points="6,4 20,12 6,20"></polygon>';
+const PAUSE_SVG_HTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+
+function setPlayFabPlaying(playing) {
+  const icon = $('playFabIcon');
+  if (icon) icon.innerHTML = playing ? PAUSE_SVG_HTML : PLAY_SVG_HTML;
+  const btn = $('playPreviewBtn');
+  if (btn) btn.title = playing ? 'Jeda Pratinjau' : 'Putar Pratinjau';
+}
+
+function updateTimecodeUi(curSec, totalSec) {
+  const tc = $('timecodeLabel');
+  if (tc) tc.innerHTML = `${formatTime(curSec)} /<br>${formatTime(totalSec)}`;
+}
+
+function setEngineBadge(text, isErr = false) {
+  const b = $('engineReadyBadge');
+  if (!b) return;
+  b.textContent = text;
+  b.style.background = isErr ? 'rgba(239,68,68,0.16)' : 'rgba(245,158,11,0.14)';
+  b.style.borderColor = isErr ? 'rgba(239,68,68,0.55)' : 'rgba(245,158,11,0.45)';
+  b.style.color = isErr ? '#fca5a5' : '#fbbf24';
+}
+
+function switchEditorTab(tabKey) {
+  document.querySelectorAll('#editorTabsStrip .ed-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabKey);
+  });
+  document.querySelectorAll('#mainEditorPanel .tab-pane').forEach(pane => {
+    pane.classList.toggle('hidden', pane.id !== `tabPanel_${tabKey}`);
+  });
+}
+
+$('editorTabsStrip').querySelectorAll('.ed-tab').forEach(btn => {
+  btn.onclick = () => switchEditorTab(btn.dataset.tab || 'surat');
+});
 
 // ================= GLOBAL KEY & KREDIT SYNC =================
 function readGlobalKeyInfo() {
@@ -909,6 +1101,8 @@ async function generateNgajiAiText(promptText) {
     const gemKey = (localStorage.getItem('kangbas_gemini_api_key_v1') || '').trim();
     if (gemKey) {
       let gemErrMsg = '';
+      const isAq = gemKey.startsWith('AQ.');
+      const enc = encodeURIComponent(gemKey);
       const modelCandidates = ['gemini-3.8-flash', 'gemini-2.5-flash'];
       for (const gemModel of modelCandidates) {
         const eps = isAq
@@ -1304,9 +1498,14 @@ function renderReciters() {
     b.onclick = () => {
       state.selectedReciter = r;
       renderReciters();
+      updatePickerTriggerSummary();
     };
     grid.appendChild(b);
   });
+  const badge = $('reciterActiveBadge');
+  if (badge && state.selectedReciter) {
+    badge.textContent = `Dipilih: ${state.selectedReciter.code}`;
+  }
 }
 
 function renderSegmentQueue() {
@@ -1371,29 +1570,19 @@ function renderSegmentQueue() {
 }
 
 function updatePickerTriggerSummary() {
-  const mini = $('pickerMiniTags');
-  mini.innerHTML = '';
+  const el = $('pickerSummaryText');
+  if (!el) return;
   if (!state.segments.length) {
-    $('pickerSummaryText').textContent = 'Belum ada bacaan dipilih. Tekan kotak ini untuk memilih surat, ayat & suara qori.';
+    el.textContent = 'Belum ada bacaan dipilih. Pilih surat, ayat & suara qori di bawah ini.';
     return;
   }
-  const totalAyatEst = state.segments.reduce((acc, s) => acc + (s.type === 'custom' ? 1 : (s.toAyah - s.fromAyah + 1)), 0);
-  $('pickerSummaryText').textContent = `${state.segments.length} segmen tersambung · ${totalAyatEst} bagian · Jeda ayat ${state.ayahGapSec} dtk · Font ${state.arabicFont} (RTL)`;
-  state.segments.forEach((s, i) => {
-    const tag = document.createElement('span');
-    tag.className = 'seg-mini-tag';
-    tag.textContent = s.type === 'custom'
-      ? `${i + 1}. ${s.label}`
-      : `${i + 1}. ${SURAHS[s.surahNum - 1][1]} ${s.fromAyah}-${s.toAyah} (${s.reciterName})`;
-    mini.appendChild(tag);
-  });
+  const first = state.segments[0];
+  const firstTxt = first.type === 'custom'
+    ? first.label
+    : `${SURAHS[first.surahNum - 1][1]} ${first.fromAyah}–${first.toAyah} · Qori ${first.reciterCode} (${first.reciterName})`;
+  const extraTxt = state.segments.length > 1 ? ` +${state.segments.length - 1} segmen` : '';
+  el.textContent = `${firstTxt}${extraTxt} · Jeda ${state.ayahGapSec} dtk`;
 }
-
-$('openPickerBox').onclick = () => {
-  renderSegmentQueue();
-  $('pickerModal').classList.remove('hidden');
-};
-$('closePickerModalBtn').onclick = () => $('pickerModal').classList.add('hidden');
 
 function makeSeg(surahNum, fromAyah, toAyah, reciter, gapAfterSec = 1.0) {
   return {
@@ -1640,9 +1829,80 @@ $('toggleVisualizerBtn').onclick = () => {
 };
 
 $('applySelectionBtn').onclick = async () => {
-  $('pickerModal').classList.add('hidden');
+  const sNum = Number($('surahSelect').value) || 1;
+  const maxA = SURAHS[sNum - 1][3];
+  const from = Math.max(1, Math.min(maxA, Number($('ayatFromInput').value) || 1));
+  const to = Math.max(from, Math.min(maxA, Number($('ayatToInput').value) || from));
+  const gap = Math.max(0, Math.min(15, Number($('segGapInput').value) || 0));
+  if (!state.segments.length) {
+    state.segments.push(makeSeg(sNum, from, to, state.selectedReciter, gap));
+  } else if (state.segments.length === 1 && state.segments[0].type === 'quran') {
+    state.segments[0] = makeSeg(sNum, from, to, state.selectedReciter, gap);
+  }
+  renderSegmentQueue();
+  updatePickerTriggerSummary();
   await buildStitchedRecitation();
 };
+
+$('applyReciterToAllBtn').onclick = async () => {
+  const r = state.selectedReciter || RECITERS[0];
+  if (!state.segments.length) {
+    const sNum = Number($('surahSelect').value) || 94;
+    const from = Math.max(1, Number($('ayatFromInput').value) || 1);
+    const to = Math.max(from, Number($('ayatToInput').value) || from);
+    state.segments.push(makeSeg(sNum, from, to, r, 1.0));
+  } else {
+    state.segments = state.segments.map(seg => seg.type === 'quran' ? {
+      ...seg,
+      reciterCode: r.code,
+      reciterId: r.id,
+      reciterEveryAyah: r.everyAyah || 'Alafasy_128kbps',
+      reciterEqCode: r.eqCode || '05',
+      reciterPitch: Number(r.pitch) || 0,
+      reciterName: r.name
+    } : seg);
+  }
+  renderSegmentQueue();
+  updatePickerTriggerSummary();
+  switchEditorTab('surat');
+  await buildStitchedRecitation();
+};
+
+$('rebuildAudioTabBtn').onclick = () => buildStitchedRecitation();
+
+$('applyDurationGapBtn').onclick = async () => {
+  state.ayahGapSec = Number($('ayahGapSelect').value) || 0;
+  updatePickerTriggerSummary();
+  switchEditorTab('surat');
+  await buildStitchedRecitation();
+};
+
+$('frameStyleChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    $('frameStyleChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    state.frameStyle = btn.dataset.frame || 'emerald';
+    drawVideoFrame(getCurrentPreviewTime());
+  };
+});
+
+$('motionChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    $('motionChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    state.bgMotion = btn.dataset.motion || 'gentle';
+    drawVideoFrame(getCurrentPreviewTime());
+  };
+});
+
+$('transitionChips').querySelectorAll('.chip').forEach(btn => {
+  btn.onclick = () => {
+    $('transitionChips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    state.ayahTransition = btn.dataset.trans || 'fade';
+    drawVideoFrame(getCurrentPreviewTime());
+  };
+});
 
 // ================= 3. FETCH, STITCH AUDIO & SYNC ARABIC RTL + TRANSLATION =================
 function ensureAudioCtx() {
@@ -1686,6 +1946,7 @@ async function buildStitchedRecitation() {
     return false;
   }
   stopPreview();
+  setEngineBadge('Memuat...');
   const ctx = ensureAudioCtx();
   const sampleRate = ctx.sampleRate || 44100;
   const parts = []; // { buffer, itemMeta, gapAfter }
@@ -1784,13 +2045,15 @@ async function buildStitchedRecitation() {
     state.playOffsetSec = 0;
 
     $('audioDurationBadge').textContent = `Durasi: ${formatTime(state.totalDurationSec)}`;
-    $('timecodeLabel').textContent = `00:00 / ${formatTime(state.totalDurationSec)}`;
+    updateTimecodeUi(0, state.totalDurationSec);
     $('timelineRange').value = 0;
+    setEngineBadge('WebAudio Siap');
     renderSyncedAyahList();
     drawVideoFrame(0);
     setStatus(`✓ Siap! ${timeline.length} ayat/segmen tersambung. Total durasi video & audio: ${formatTime(state.totalDurationSec)}.`, 'ok');
     return true;
   } catch (e) {
+    setEngineBadge('Cek Koneksi', true);
     setStatus(`Gagal memuat audio: ${e.message}. Pastikan koneksi internet aktif lalu coba lagi.`, 'err');
     return false;
   }
@@ -1885,7 +2148,7 @@ function drawVideoFrame(tSec, freqData = null) {
 
   if (state.uploadedImage) {
     const img = state.uploadedImage;
-    const zoom = 1 + 0.08 * Math.sin(progress * Math.PI);
+    const zoom = state.bgMotion === 'static' ? 1 : (1 + 0.08 * Math.sin(progress * Math.PI));
     const scale = Math.max(W / img.width, H / img.height) * zoom;
     const dw = img.width * scale, dh = img.height * scale;
     const dx = (W - dw) / 2, dy = (H - dh) / 2;
@@ -1912,10 +2175,12 @@ function drawVideoFrame(tSec, freqData = null) {
   ctx.fillStyle = scrim;
   ctx.fillRect(0, 0, W, H);
 
-  // Elegant thin outer frame (Green + Red accent)
-  ctx.strokeStyle = 'rgba(34,197,94,0.72)';
-  ctx.lineWidth = Math.max(2, W * 0.003);
-  ctx.strokeRect(W * 0.035, H * 0.03, W * 0.93, H * 0.94);
+  // Outer decorative frame (Emerald / Gold / None)
+  if (state.frameStyle !== 'none') {
+    ctx.strokeStyle = state.frameStyle === 'gold' ? 'rgba(255,179,0,0.78)' : 'rgba(34,197,94,0.72)';
+    ctx.lineWidth = Math.max(2, W * 0.003);
+    ctx.strokeRect(W * 0.035, H * 0.03, W * 0.93, H * 0.94);
+  }
 
   const padX = W * 0.08;
   const maxTextW = W - padX * 2;
@@ -1954,6 +2219,14 @@ function drawVideoFrame(tSec, freqData = null) {
       el.classList.toggle('playing', i === activeIdx && state.isPlaying);
     });
 
+    let ayahAlpha = 1;
+    if (state.ayahTransition === 'fade' && state.isPlaying) {
+      const localElapsed = Math.max(0, tSec - activeItem.startSec);
+      const localRemain = Math.max(0, activeItem.endSec - tSec);
+      ayahAlpha = Math.min(1, localElapsed / 0.28, localRemain / 0.25);
+      ayahAlpha = Math.max(0.15, ayahAlpha);
+    }
+
     // Surah & Qori pill
     const metaText = `${activeItem.surahLabel}  ·  ${activeItem.reciterLabel}`;
     const metaSize = Math.round((isLandscape ? H : W) * 0.025);
@@ -1966,6 +2239,7 @@ function drawVideoFrame(tSec, freqData = null) {
 
     if (state.showArabic && activeItem.arabic) {
       ctx.save();
+      ctx.globalAlpha = ayahAlpha;
       ctx.direction = 'rtl';
       ctx.textAlign = 'center';
       const arSize = Math.round((isLandscape ? H : W) * 0.056);
@@ -1984,6 +2258,7 @@ function drawVideoFrame(tSec, freqData = null) {
 
     if (state.showTranslation && activeItem.translation) {
       ctx.save();
+      ctx.globalAlpha = ayahAlpha;
       ctx.direction = 'ltr';
       ctx.textAlign = 'center';
       const trSize = Math.round((isLandscape ? H : W) * 0.029);
@@ -2045,9 +2320,9 @@ function stopPreview(resetOffset = true) {
   }
   state.isPlaying = false;
   if (resetOffset) state.playOffsetSec = 0;
-  $('playPreviewBtn').textContent = '▶ Putar Pratinjau';
+  setPlayFabPlaying(false);
   $('timelineRange').value = Math.round(((state.playOffsetSec || 0) / Math.max(1, state.totalDurationSec || 1)) * 1000);
-  $('timecodeLabel').textContent = `${formatTime(state.playOffsetSec)} / ${formatTime(state.totalDurationSec)}`;
+  updateTimecodeUi(state.playOffsetSec, state.totalDurationSec);
   drawVideoFrame(state.playOffsetSec);
 }
 
@@ -2057,7 +2332,7 @@ function seekToTime(sec) {
   stopPreview(false);
   state.playOffsetSec = clamped;
   $('timelineRange').value = Math.round((clamped / Math.max(1, state.totalDurationSec || 1)) * 1000);
-  $('timecodeLabel').textContent = `${formatTime(clamped)} / ${formatTime(state.totalDurationSec)}`;
+  updateTimecodeUi(clamped, state.totalDurationSec);
   drawVideoFrame(clamped);
   if (wasPlaying) startPreview();
 }
@@ -2083,7 +2358,7 @@ async function startPreview() {
   state.activeSource = src;
   state.analyser = analyser;
   state.isPlaying = true;
-  $('playPreviewBtn').textContent = '⏸ Jeda';
+  setPlayFabPlaying(true);
 
   src.onended = () => {
     if (state.isPlaying) stopPreview(true);
@@ -2097,7 +2372,7 @@ async function startPreview() {
     analyser.getByteFrequencyData(freq);
     drawVideoFrame(t, freq);
     $('timelineRange').value = Math.round((t / Math.max(1, state.totalDurationSec || 1)) * 1000);
-    $('timecodeLabel').textContent = `${formatTime(t)} / ${formatTime(state.totalDurationSec)}`;
+    updateTimecodeUi(t, state.totalDurationSec);
     state.rafId = requestAnimationFrame(tick);
   }
   tick();
@@ -2235,7 +2510,7 @@ $('exportMp4Btn').onclick = async () => {
     drawVideoFrame(elapsed, freq);
     const pct = Math.min(100, Math.round((elapsed / Math.max(0.1, state.totalDurationSec)) * 100));
     $('exportProgressBar').style.width = `${pct}%`;
-    $('timecodeLabel').textContent = `${formatTime(elapsed)} / ${formatTime(state.totalDurationSec)}`;
+    updateTimecodeUi(elapsed, state.totalDurationSec);
     exportRaf = requestAnimationFrame(renderLoop);
   }
   renderLoop();
@@ -2245,7 +2520,9 @@ $('exportMp4Btn').onclick = async () => {
 readGlobalKeyInfo();
 populateSurahDropdown();
 renderReciters();
+renderSegmentQueue();
 updatePickerTriggerSummary();
+switchEditorTab('surat');
 drawVideoFrame(0);
 // Auto-load initial Al-Insyirah sample cleanly so user can immediately preview or customize
 buildStitchedRecitation();
