@@ -672,8 +672,8 @@ export default {
   /* Simple Centered Header Card */
   .hero-card {
     position: relative;
-    border-radius: 20px;
-    padding: 20px 16px 18px;
+    border-radius: 18px;
+    padding: 16px 12px 13px;
     background:
       radial-gradient(circle at 50% 0%, rgba(0, 230, 118, 0.14), transparent 62%),
       var(--bg-elevated);
@@ -683,12 +683,12 @@ export default {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
   .hero-top-actions {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
     display: flex;
     gap: 6px;
   }
@@ -697,9 +697,9 @@ export default {
     border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.04);
     color: var(--text);
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -711,12 +711,12 @@ export default {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 5px 14px;
+    padding: 4px 12px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-fanta);
     color: var(--fanta-bright);
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
   }
   .hero-kicker-dot {
@@ -727,8 +727,8 @@ export default {
     box-shadow: 0 0 8px var(--fanta);
   }
   .hero-brand {
-    margin: 2px 0 0;
-    font-size: 27px;
+    margin: 0;
+    font-size: 25px;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #ffffff;
@@ -745,74 +745,61 @@ export default {
   .hero-brand span { color: var(--fanta); }
   .hero-sub {
     margin: 0;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--text-muted);
     font-weight: 600;
   }
-  .hero-typing-pill {
-    display: inline-flex;
+  .hero-meta-strip {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 6px 14px;
-    border-radius: 10px;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 4px 11px;
+    min-height: 24px;
+    border-radius: 999px;
     background: var(--bg-card);
     border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 12px;
+    font-size: 10.5px;
+    line-height: 1.2;
     font-weight: 600;
-    max-width: 100%;
+    color: var(--text-muted);
+  }
+  .hero-contact-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .hero-contact-link:hover { color: var(--fanta); }
+  .hero-typing-center {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--text);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .hero-typing-center #heroTypingText {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .hero-typing-cursor {
+    flex: 0 0 auto;
     display: inline-block;
-    width: 2px;
-    height: 13px;
+    width: 1.5px;
+    height: 11px;
     background: var(--fanta);
-    margin-left: 4px;
+    margin-left: 3px;
     animation: blinkCur 0.9s infinite;
   }
   @keyframes blinkCur { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-
-  .hero-contact-bar {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    font-size: 11.5px;
-    color: var(--text-muted);
-    font-weight: 600;
-  }
-  .hero-avatar-k {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--fanta);
-    color: #05070a;
-    font-weight: 800;
-    font-size: 12px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .hero-contact-sep { opacity: 0.35; }
-  .hero-contact-link:hover { color: var(--fanta); }
-  .hero-online-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: var(--fanta-soft);
-    border: 1px solid var(--border-fanta);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .hero-online-pill b { color: var(--fanta); }
   .status-dot {
     width: 7px;
     height: 7px;
@@ -2204,146 +2191,6 @@ export default {
     closeThemeModal();
   };
 
-  /* Deteksi Real Pengunjung & Sesi Aktif Masuk Web */
-  var presenceTabId = 'tab_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now();
-  var presenceState = {
-    activeTabs: 1,
-    deviceVisits: 1,
-    globalVisits: null,
-    labelIdx: 0,
-    isLiveRemote: false
-  };
-  var presenceChannel = null;
-
-  function readActiveTabsMap() {
-    var map = {};
-    try {
-      map = JSON.parse(localStorage.getItem('kangbas_active_tabs_v1') || '{}') || {};
-    } catch (e) { map = {}; }
-    var now = Date.now();
-    var clean = {};
-    var keys = Object.keys(map);
-    for (var i = 0; i < keys.length; i++) {
-      var k = keys[i];
-      if (now - Number(map[k] || 0) < 18000) clean[k] = map[k];
-    }
-    return clean;
-  }
-
-  function heartbeatPresence(broadcast) {
-    var map = readActiveTabsMap();
-    map[presenceTabId] = Date.now();
-    try { localStorage.setItem('kangbas_active_tabs_v1', JSON.stringify(map)); } catch (e) {}
-    presenceState.activeTabs = Math.max(1, Object.keys(map).length);
-    if (broadcast && presenceChannel) {
-      try { presenceChannel.postMessage({ type: 'ping', tabId: presenceTabId, count: presenceState.activeTabs }); } catch (e) {}
-    }
-    updatePresenceBadge();
-  }
-
-  function updatePresenceBadge() {
-    var countEl = document.getElementById('onlineUserCount');
-    var labelEl = document.getElementById('onlineUserLabel');
-    var shown = presenceState.globalVisits !== null
-      ? presenceState.globalVisits
-      : Math.max(presenceState.activeTabs, presenceState.deviceVisits);
-    if (countEl) countEl.textContent = new Intl.NumberFormat('id-ID').format(shown);
-    if (labelEl) {
-      if (presenceState.globalVisits !== null) {
-        labelEl.textContent = presenceState.labelIdx % 2 === 0 ? 'Pengguna Online · Terdeteksi' : 'Pengunjung Masuk Web';
-      } else {
-        labelEl.textContent = presenceState.labelIdx % 2 === 0
-          ? 'User Aktif Saat Ini (' + presenceState.activeTabs + ' tab)'
-          : 'Pengunjung Masuk (' + presenceState.deviceVisits + ' sesi)';
-      }
-    }
-  }
-
-  window.showPresenceInfo = function () {
-    var modeTxt = presenceState.isLiveRemote ? 'Sinkron Global + Perangkat' : 'Deteksi Perangkat & Tab Aktif';
-    var msg = modeTxt + ' · ' + presenceState.activeTabs + ' tab aktif · ' + presenceState.deviceVisits + ' kunjungan browser';
-    if (presenceState.globalVisits !== null) {
-      msg += ' · ' + new Intl.NumberFormat('id-ID').format(presenceState.globalVisits) + ' total masuk web';
-    }
-    showToast(msg);
-  };
-
-  function initVisitorDetection() {
-    try {
-      var vCount = Number(localStorage.getItem('kangbas_device_visits_v1') || '0');
-      if (!sessionStorage.getItem('kangbas_session_counted_v1')) {
-        vCount = vCount + 1;
-        localStorage.setItem('kangbas_device_visits_v1', String(vCount));
-        sessionStorage.setItem('kangbas_session_counted_v1', '1');
-      }
-      presenceState.deviceVisits = Math.max(1, vCount);
-    } catch (e) { presenceState.deviceVisits = 1; }
-
-    try {
-      if ('BroadcastChannel' in window) {
-        presenceChannel = new BroadcastChannel('kangbas_presence_v1');
-        presenceChannel.onmessage = function (ev) {
-          if (ev && ev.data && ev.data.type === 'ping') {
-            var map = readActiveTabsMap();
-            presenceState.activeTabs = Math.max(1, Object.keys(map).length);
-            updatePresenceBadge();
-          } else if (ev && ev.data && ev.data.type === 'leave') {
-            setTimeout(function () {
-              var map = readActiveTabsMap();
-              presenceState.activeTabs = Math.max(1, Object.keys(map).length);
-              updatePresenceBadge();
-            }, 60);
-          }
-        };
-      }
-    } catch (e) {}
-
-    window.addEventListener('storage', function (ev) {
-      if (ev && ev.key === 'kangbas_active_tabs_v1') {
-        var map = readActiveTabsMap();
-        presenceState.activeTabs = Math.max(1, Object.keys(map).length);
-        updatePresenceBadge();
-      }
-    });
-
-    window.addEventListener('beforeunload', function () {
-      try {
-        var map = readActiveTabsMap();
-        delete map[presenceTabId];
-        localStorage.setItem('kangbas_active_tabs_v1', JSON.stringify(map));
-        if (presenceChannel) presenceChannel.postMessage({ type: 'leave', tabId: presenceTabId });
-      } catch (e) {}
-    });
-
-    heartbeatPresence(true);
-    setInterval(function () {
-      presenceState.labelIdx++;
-      heartbeatPresence(true);
-    }, 5500);
-
-    try {
-      if (navigator.onLine && window.location && window.location.protocol && window.location.protocol.indexOf('http') === 0) {
-        var hitFlag = sessionStorage.getItem('kangbas_remote_hit_v1');
-        var apiUrl = hitFlag
-          ? 'https://api.counterapi.dev/v1/kangbas-my-id/lemari-visits'
-          : 'https://api.counterapi.dev/v1/kangbas-my-id/lemari-visits/up';
-        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        if (ctrl) setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 4000);
-        fetch(apiUrl, ctrl ? { signal: ctrl.signal } : {})
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (d && typeof d.count === 'number') {
-              presenceState.globalVisits = d.count;
-              presenceState.isLiveRemote = true;
-              try { sessionStorage.setItem('kangbas_remote_hit_v1', '1'); } catch (e) {}
-              updatePresenceBadge();
-            }
-          })
-          .catch(function () {});
-      }
-    } catch (e) {}
-  }
-
   function getFavorites() {
     try {
       var parsed = JSON.parse(localStorage.getItem('lemari_kangbas_favorites_v1') || '[]');
@@ -3416,15 +3263,10 @@ export default {
       '<div class="hero-kicker"><span class="hero-kicker-dot"></span><span>' + totalTools + '+ Tools AI Konten Kreator</span></div>' +
       '<h1 class="hero-brand">Lemari <span>Kangbas</span></h1>' +
       '<p class="hero-sub">Pusat Alat &amp; Sumber Daya Konten Kreator</p>' +
-      '<div class="hero-typing-pill"><span id="heroTypingText">' + escHtml(typingPhrases[0]) + '</span><span class="hero-typing-cursor"></span></div>' +
-      '<div class="hero-contact-bar">' +
-      '<span class="hero-avatar-k">K</span>' +
+      '<div class="hero-meta-strip">' +
       '<a href="https://kangbas.my.id" target="_blank" rel="noopener" class="hero-contact-link">kangbas.my.id</a>' +
-      '<span class="hero-contact-sep">|</span>' +
+      '<div class="hero-typing-center"><span id="heroTypingText">' + escHtml(typingPhrases[0]) + '</span><span class="hero-typing-cursor"></span></div>' +
       '<a href="mailto:admin@kangbas.my.id" class="hero-contact-link">admin@kangbas.my.id</a>' +
-      '</div>' +
-      '<div class="hero-online-pill" role="button" tabindex="0" onclick="showPresenceInfo()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showPresenceInfo();}" style="cursor:pointer" title="Klik untuk detail deteksi pengunjung">' +
-      '<span class="status-dot"></span><b id="onlineUserCount">1</b> <span id="onlineUserLabel">User Aktif Saat Ini</span>' +
       '</div>' +
       '</section>' +
       '<section class="search-card">' +
@@ -3443,7 +3285,6 @@ export default {
       '<footer class="portal-footer">Lemari Kangbas · kangbas.my.id · admin@kangbas.my.id</footer>' +
       '</div>';
 
-    updatePresenceBadge();
     startHeroTyping();
   }
 
@@ -4173,7 +4014,6 @@ export default {
   };
 
   applyTheme(getSavedTheme());
-  initVisitorDetection();
   openView('home');
   refreshTopbarCredits(false);
   document.addEventListener('visibilitychange', function () {
