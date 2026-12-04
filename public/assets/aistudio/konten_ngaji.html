@@ -69,6 +69,53 @@ body{
   padding:4px 9px;
   border-radius:99px;
   backdrop-filter:blur(6px);
+  z-index:2;
+}
+.stage-photo-controls{
+  position:absolute;
+  top:10px;
+  left:10px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  z-index:2;
+}
+.stage-upload-pill{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  background:rgba(8,22,14,.86);
+  border:1px solid rgba(34,197,94,.6);
+  color:#dcfce7;
+  font:800 11px/1 "Plus Jakarta Sans",sans-serif;
+  padding:6px 10px;
+  border-radius:99px;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  transition:border-color .15s,background .15s;
+}
+.stage-upload-pill:hover{border-color:#22c55e;background:rgba(14,42,26,.94)}
+.stage-upload-pill svg{width:13px;height:13px;stroke:#4ade80;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.stage-clear-pill{
+  appearance:none;
+  width:26px;
+  height:26px;
+  border-radius:99px;
+  border:1px solid rgba(255,123,133,.55);
+  background:rgba(61,9,16,.86);
+  color:#fda4af;
+  font-size:11px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+}
+.editor-stage-wrap.drag-over{
+  border-color:#22c55e;
+  box-shadow:inset 0 0 0 2px rgba(34,197,94,.4);
 }
 
 /* PLAYER / TRANSPORT BAR */
@@ -427,6 +474,13 @@ input:focus,textarea:focus,select:focus{border-color:#22c55e}
 <main class="wrap">
   <!-- 1. VIDEO PREVIEW STAGE -->
   <section class="editor-stage-wrap" id="editorStageWrap">
+    <div class="stage-photo-controls">
+      <button type="button" id="stageUploadPhotoBtn" class="stage-upload-pill" title="Upload Foto Latar dari Galeri">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+        <span id="stageUploadPhotoText">Upload Foto</span>
+      </button>
+      <button type="button" id="stageClearPhotoBtn" class="stage-clear-pill hidden" title="Hapus Foto Latar" aria-label="Hapus Foto Latar">✕</button>
+    </div>
     <span id="audioDurationBadge" class="stage-top-pill">Durasi: 00:00</span>
     <canvas id="ngajiCanvas" width="720" height="1280"></canvas>
   </section>
@@ -1175,6 +1229,22 @@ function setStatus(msg, kind = '') {
 }
 
 // ================= 1. IMAGE UPLOAD / PASTE / AI =================
+function syncStagePhotoButtons(hasPhoto) {
+  const txt = $('stageUploadPhotoText');
+  const clearBtn = $('stageClearPhotoBtn');
+  if (txt) txt.textContent = hasPhoto ? 'Ganti Foto' : 'Upload Foto';
+  if (clearBtn) clearBtn.classList.toggle('hidden', !hasPhoto);
+}
+
+function clearUploadedPhoto(noteText = '') {
+  state.uploadedImage = null;
+  $('mainImgPreview').classList.add('hidden');
+  $('imgEmptyHint').classList.remove('hidden');
+  syncStagePhotoButtons(false);
+  $('bgStatusNote').textContent = noteText || `Menggunakan latar gradien: ${BG_THEMES[state.bgThemeIdx].name}`;
+  drawVideoFrame(getCurrentPreviewTime());
+}
+
 function loadImageFromBlobOrFile(fileOrBlob) {
   if (!fileOrBlob) return;
   const reader = new FileReader();
@@ -1185,7 +1255,8 @@ function loadImageFromBlobOrFile(fileOrBlob) {
       $('mainImgPreview').src = reader.result;
       $('mainImgPreview').classList.remove('hidden');
       $('imgEmptyHint').classList.add('hidden');
-      $('bgStatusNote').textContent = `✓ Gambar dimuat (${img.width}×${img.height}). Durasi video otomatis mengikuti audio.`;
+      syncStagePhotoButtons(true);
+      $('bgStatusNote').textContent = `✓ Foto dimuat (${img.width}×${img.height}). Durasi video otomatis mengikuti audio.`;
       drawVideoFrame(getCurrentPreviewTime());
     };
     img.src = reader.result;
@@ -1194,10 +1265,32 @@ function loadImageFromBlobOrFile(fileOrBlob) {
 }
 
 $('uploadImageBtn').onclick = () => $('imageFileInput').click();
+$('stageUploadPhotoBtn').onclick = () => $('imageFileInput').click();
+$('stageClearPhotoBtn').onclick = () => clearUploadedPhoto('Foto latar dihapus. Menggunakan gradien bawaan.');
 $('imageFileInput').onchange = (e) => {
   const f = e.target.files && e.target.files[0];
   if (f) loadImageFromBlobOrFile(f);
+  e.target.value = '';
 };
+
+const stageWrapEl = $('editorStageWrap');
+if (stageWrapEl) {
+  stageWrapEl.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    stageWrapEl.classList.add('drag-over');
+  });
+  stageWrapEl.addEventListener('dragleave', () => {
+    stageWrapEl.classList.remove('drag-over');
+  });
+  stageWrapEl.addEventListener('drop', (e) => {
+    e.preventDefault();
+    stageWrapEl.classList.remove('drag-over');
+    const files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files[0] && files[0].type && files[0].type.startsWith('image/')) {
+      loadImageFromBlobOrFile(files[0]);
+    }
+  });
+}
 
 document.addEventListener('paste', (e) => {
   const items = e.clipboardData && e.clipboardData.items;
@@ -1230,12 +1323,8 @@ $('pasteImageBtn').onclick = async () => {
 };
 
 $('presetBgCycleBtn').onclick = () => {
-  state.uploadedImage = null;
-  $('mainImgPreview').classList.add('hidden');
-  $('imgEmptyHint').classList.remove('hidden');
   state.bgThemeIdx = (state.bgThemeIdx + 1) % BG_THEMES.length;
-  $('bgStatusNote').textContent = `Menggunakan latar gradien: ${BG_THEMES[state.bgThemeIdx].name}`;
-  drawVideoFrame(getCurrentPreviewTime());
+  clearUploadedPhoto(`Menggunakan latar gradien: ${BG_THEMES[state.bgThemeIdx].name}`);
 };
 
 $('aiTitleBtn').onclick = async () => {
@@ -1305,6 +1394,7 @@ $('aiImageBgBtn').onclick = async () => {
       $('mainImgPreview').src = dataUrl;
       $('mainImgPreview').classList.remove('hidden');
       $('imgEmptyHint').classList.add('hidden');
+      syncStagePhotoButtons(true);
       $('bgStatusNote').textContent = '✓ Latar Islami AI berhasil dibuat & diterapkan (kredit global disinkronkan).';
       drawVideoFrame(getCurrentPreviewTime());
     };
